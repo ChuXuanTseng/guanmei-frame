@@ -522,7 +522,6 @@ function createLineOrderMessage(quote, data) {
     row('姓名', data.name),
     row('電話', data.phone),
     row('Email', data.email),
-    row('方便聯絡時段', data.contactTime),
     '',
     row('裝裱項目', data.itemType),
     row('喜好風格', data.style),

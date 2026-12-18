@@ -51,3 +51,4 @@ html.has-frame-lightbox { overflow: hidden; }
 .success-message .line-qr-caption { margin: 12px auto 6px; font-size: 12px; line-height: 1.7; }
 .success-message .line-qr-short { margin: 0 auto 6px; font-size: 10px; color: #a0623f; }
 .line-qr-box .line-copy { margin-top: 4px; font-size: 11px; }
+.success-message .button-line[hidden] { display: none; }
