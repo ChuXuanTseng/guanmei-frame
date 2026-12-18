@@ -89,3 +89,11 @@ html.has-frame-lightbox { overflow: hidden; }
 .cart-total { margin: 10px 0 12px; font-size: 12px; color: #514a42; }
 .cart-go { width: 100%; padding: 12px 18px; color: #fff; background: #2f2a25; text-decoration: none; font-size: 13px; }
 .line-qr-canvas[hidden] { display: none; }
+
+/* 制式尺寸訂單：精簡表單 */
+.order-form.is-standard-order .item-selector,
+.order-form.is-standard-order .style-selector,
+.order-form.is-standard-order .reference-note:not(.cart-form-note),
+.order-form.is-standard-order label:has(> select[name="size"]) { display: none; }
+.order-form.is-standard-order .form-row:has(select[name="size"]) { grid-template-columns: 1fr; }
+.order-form.is-standard-order .cart-form-note { margin: 0 0 17px; }

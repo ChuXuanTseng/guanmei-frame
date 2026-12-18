@@ -31,6 +31,41 @@
   const total = box.querySelector('.cart-total');
   const addButton = box.querySelector('.cart-add');
 
+  const typeField = document.createElement('input');
+  typeField.type = 'hidden';
+  typeField.name = 'orderType';
+  form.append(typeField);
+  const heading = form.querySelector('.form-heading h3');
+  const submitButton = form.querySelector('.submit-button');
+  const footnote = form.querySelector('.form-footnote');
+  const success = document.querySelector('#success-message');
+  const customText = {
+    heading: heading?.textContent,
+    submit: submitButton?.innerHTML,
+    footnote: footnote?.textContent,
+    done: success?.querySelector('h3')?.textContent,
+    number: success?.querySelector('h3 + p')?.firstChild?.textContent
+  };
+  const requiredInputs = [...form.querySelectorAll('.item-selector input[required], .style-selector input[required]')];
+
+  // 清單裡全是制式款 → 用精簡的「制式尺寸訂單」；有需要報價的款式或沒用清單 → 原本的客製詢價單
+  function setOrderMode(standardOrder) {
+    form.classList.toggle('is-standard-order', standardOrder);
+    typeField.value = standardOrder ? '制式尺寸訂單' : '';
+    requiredInputs.forEach((input) => { input.required = !standardOrder; });
+    if (heading) heading.textContent = standardOrder ? '制式尺寸訂單' : customText.heading;
+    if (submitButton) submitButton.innerHTML = standardOrder ? '送出訂單（用 LINE 傳送）<span>→</span>' : customText.submit;
+    if (footnote) footnote.textContent = standardOrder ? '制式尺寸為固定價格；送出後我們會與您確認訂單與取件或寄送方式。' : customText.footnote;
+  }
+
+  form.addEventListener('submit', () => {
+    const standardOrder = form.classList.contains('is-standard-order');
+    const title = success?.querySelector('h3');
+    const numberText = success?.querySelector('h3 + p')?.firstChild;
+    if (title) title.textContent = standardOrder ? '訂單已建立' : customText.done;
+    if (numberText) numberText.textContent = standardOrder ? '感謝您的訂購！您的訂單編號是 ' : customText.number;
+  });
+
   const formNote = document.createElement('p');
   formNote.className = 'reference-note cart-form-note';
   formNote.hidden = true;
@@ -79,8 +114,9 @@
     total.textContent = `共 ${count} 個框${priced ? `，制式款小計 ${priced} 元` : ''}${unpriced ? `${priced ? '；其他' : '，'}款式由門市報價` : ''}。運費等其他費用由門市確認。`;
     field.value = cart.map(lineText).join('\n');
     if (sizeSelect) sizeSelect.required = cart.length === 0;
+    setOrderMode(cart.length > 0 && cart.every((item) => item.price));
     formNote.hidden = cart.length === 0;
-    formNote.textContent = cart.length ? `訂購清單已有 ${count} 個框，會跟這張單一起送出。` : '';
+    formNote.textContent = cart.length ? `訂購清單：${count} 個框${priced && !unpriced ? `，共 ${priced} 元` : ''}，會跟這張單一起送出。${unpriced && priced ? '清單裡有需要報價的款式，所以用詢價單送出。' : ''}` : '';
   }
 
   addButton.addEventListener('click', () => {

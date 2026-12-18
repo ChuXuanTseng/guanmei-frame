@@ -516,15 +516,14 @@ function createQuoteNumber() {
 function createLineOrderMessage(quote, data) {
   const row = (label, value) => `${label}：${value || '未填寫'}`;
   return [
-    '【冠美相框｜客製裝裱詢價】',
-    `詢價編號：${quote}`,
+    data.orderType ? `【冠美相框｜${data.orderType}】` : '【冠美相框｜客製裝裱詢價】',
+    `${data.orderType ? '訂單' : '詢價'}編號：${quote}`,
     '',
     row('姓名', data.name),
     row('電話', data.phone),
     row('Email', data.email),
     '',
-    row('裝裱項目', data.itemType),
-    row('喜好風格', data.style),
+    ...(data.orderType ? [] : [row('裝裱項目', data.itemType), row('喜好風格', data.style)]),
     ...(data.cartSummary
       ? ['訂購清單：', data.cartSummary]
       : [
@@ -534,12 +533,11 @@ function createLineOrderMessage(quote, data) {
         ...(data.previewMat ? [`預覽留白：${data.previewMat}`] : [])
       ]),
     row('取件方式', data.delivery),
-    row('參考案例', data.reference),
-    row('預覽圖片檔名', data.uploadedFileName),
+    ...(data.orderType ? [] : [row('參考案例', data.reference), row('預覽圖片檔名', data.uploadedFileName)]),
     '',
     row('補充需求', data.note),
     '',
-    '（由冠美相框網站詢價單帶入）'
+    data.orderType ? '（由冠美相框網站訂單帶入）' : '（由冠美相框網站詢價單帶入）'
   ].join('\n');
 }
 
