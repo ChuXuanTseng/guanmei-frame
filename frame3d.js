@@ -18,11 +18,50 @@ export const GRAIN_FRAMES = {
   '101-large-teak': { family: '101', step: 3.0, bead: 2.3 },
   '101-large-blue': { family: '101', step: 3.0, bead: 2.3 },
   '101-large-plain': { family: '101', step: 3.0, bead: 2.3 },
-  '102-black': { family: '102', step: 4.5 }
+  '102-black': { family: '102', step: 4.5 },
+  // 雕花框：shape 是從型錄剖面照估出來的輪廓，[離外緣的比例, 高度比例]
+  '842-white': { family: 'carved', shape: 'S842', gloss: 0.3 },
+  '842-silver': { family: 'carved', shape: 'S842', gloss: 0.55 },
+  '842-gold': { family: 'carved', shape: 'S842', gloss: 0.6 },
+  '705-blue': { family: 'carved', shape: 'S705', gloss: 0.55 },
+  '705-gold': { family: 'carved', shape: 'S705', gloss: 0.6 },
+  '802-gold': { family: 'carved', shape: 'S802', gloss: 0.6 },
+  '802-silver': { family: 'carved', shape: 'S802', gloss: 0.5 },
+  '704-gold': { family: 'carved', shape: 'S802', gloss: 0.6 }
 };
 
+const CARVED_SHAPES = {
+  // 842：外側一圈高起的扭葉雕花，往內一道凹弧、一條金線，最內是藤蔓雕花
+  S842: [[0, 0.62], [0.03, 0.86], [0.12, 1], [0.24, 0.97], [0.33, 0.84], [0.37, 0.7], [0.46, 0.56], [0.58, 0.5], [0.69, 0.5], [0.72, 0.56], [0.76, 0.56], [0.79, 0.47], [0.88, 0.45], [0.96, 0.38], [1, 0.3]],
+  // 705：外側寶石蓮花雕帶最高，兩道細線，往內斜下的雲紋平面，最內一條麻花
+  S705: [[0, 0.6], [0.03, 0.85], [0.1, 0.98], [0.2, 1], [0.3, 0.96], [0.37, 0.84], [0.4, 0.86], [0.44, 0.8], [0.47, 0.82], [0.52, 0.74], [0.65, 0.62], [0.8, 0.52], [0.87, 0.48], [0.91, 0.54], [0.96, 0.52], [1, 0.4]],
+  // 802 / 704：外緣一排珠子，寬的凹弧雲紋面，一道細階，內側波浪雕花
+  S802: [[0, 0.7], [0.02, 0.9], [0.06, 1], [0.105, 0.9], [0.13, 0.84], [0.25, 0.68], [0.4, 0.58], [0.56, 0.54], [0.6, 0.6], [0.65, 0.6], [0.68, 0.52], [0.76, 0.58], [0.86, 0.52], [0.95, 0.4], [1, 0.34]]
+};
+
+function smoothShape(ctrl, n) {
+  // Catmull-Rom 取樣，讓剖面是圓順的曲線
+  const out = [];
+  const P = (i) => ctrl[Math.max(0, Math.min(ctrl.length - 1, i))];
+  for (let i = 0; i < ctrl.length - 1; i += 1) {
+    const [p0, p1, p2, p3] = [P(i - 1), P(i), P(i + 1), P(i + 2)];
+    for (let k = 0; k < n; k += 1) {
+      const t = k / n;
+      const f = (a, b, c, d) => 0.5 * ((2 * b) + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (-a + 3 * b - 3 * c + d) * t * t * t);
+      out.push([Math.min(p2[0], Math.max(p1[0], f(p0[0], p1[0], p2[0], p3[0]))), f(p0[1], p1[1], p2[1], p3[1])]);
+    }
+  }
+  out.push(ctrl[ctrl.length - 1]);
+  return out;
+}
+
+export function isCarved(frameId) {
+  return GRAIN_FRAMES[frameId]?.family === 'carved';
+}
+
 // 木紋貼圖一整段代表的框條長度（mm），由貼圖寬高比與框面寬推得。
-export function grainRepeatMm(info, faceMm) {
+export function grainRepeatMm(info, faceMm, carved = false) {
+  if (carved) return (info.w / info.h) * faceMm;
   return (info.w / info.h) * faceMm * 0.92;
 }
 
@@ -45,6 +84,15 @@ export function frameProfile(frameId, W, H) {
   const info = GRAIN_FRAMES[frameId] || { family: '101', step: 4 };
   const pts = [];
   const push = (list, mat) => list.forEach(([u, z]) => pts.push([u, z, mat]));
+  if (info.family === 'carved') {
+    const shape = smoothShape(CARVED_SHAPES[info.shape], 3);
+    const lipZ = shape[shape.length - 1][1] * H;
+    const carvedArtZ = Math.max(1.5, lipZ - 5);
+    push([[0, 0]], MAT_WOOD);
+    push(shape.map(([u, z]) => [u * W, z * H]), MAT_WOOD);
+    push([[W, carvedArtZ]], MAT_WOOD);
+    return { pts, artZ: carvedArtZ, glassZ: carvedArtZ + 1.2, planV: true };
+  }
   if (info.family === '102') {
     // 102：外緣較低、往內緣斜升，內緣再下一個黑色小段差。
     const lowZ = H - 6.5;
@@ -93,6 +141,7 @@ function sideGeometry(THREE, profile, a, b, faceMm, repeatMm, offsetMm, flipU, t
   const faceStart = len[Math.max(0, topStart)];
   const faceSpan = Math.max(1, faceMm);
   const vOf = (i) => {
+    if (profile.planV) return 1 - Math.min(0.975, Math.max(0.012, pts[i][0] / faceSpan));
     const s = len[i] - faceStart;
     const t = s < 0 ? (s / faceSpan) * 0.25 : s / faceSpan;
     return 1 - Math.min(0.999, Math.max(0.001, 0.02 + t * 0.96));
@@ -103,6 +152,26 @@ function sideGeometry(THREE, profile, a, b, faceMm, repeatMm, offsetMm, flipU, t
   const color = [];
   const index = [];
   const groups = [];
+  const segNormal = (i) => {
+    const dy = -(pts[i + 1][0] - pts[i][0]);
+    const dz = pts[i + 1][1] - pts[i][1];
+    const l = Math.hypot(dy, dz) || 1;
+    let ny = dz / l;
+    let nz = -dy / l;
+    if (nz < -0.001 || (Math.abs(nz) < 0.001 && ny < 0)) { ny = -ny; nz = -nz; }
+    return [ny, nz];
+  };
+  // 雕花框的剖面是曲線：相鄰兩段夾角不大時共用法線，反光才會連續
+  const pointNormal = (i, seg) => {
+    const own = segNormal(seg);
+    if (!profile.planV) return own;
+    const other = i === seg ? seg - 1 : seg + 1;
+    if (other < 0 || other >= pts.length - 1) return own;
+    const o = segNormal(other);
+    if (own[0] * o[0] + own[1] * o[1] < 0.6) return own;
+    const l = Math.hypot(own[0] + o[0], own[1] + o[1]);
+    return [(own[0] + o[0]) / l, (own[1] + o[1]) / l];
+  };
   let v0 = 0;
   for (let i = 0; i < pts.length - 1; i += 1) {
     const [u1, z1, mat] = pts[i];
@@ -115,12 +184,14 @@ function sideGeometry(THREE, profile, a, b, faceMm, repeatMm, offsetMm, flipU, t
     let ny = dz / l;
     let nz = -dy / l;
     if (nz < -0.001 || (Math.abs(nz) < 0.001 && ny < 0)) { ny = -ny; nz = -nz; }
-    const ends = [[u1, z1, vOf(i)], [u2, z2, vOf(i + 1)]];
+    const nA = pointNormal(i, i);
+    const nB = pointNormal(i + 1, i);
+    const ends = [[u1, z1, vOf(i), nA], [u2, z2, vOf(i + 1), nB]];
     const startIndex = v0;
     // 長度方向切幾段；兩端各多一個點，讓 45 度接縫有一條細細的暗線。
     const mid = Math.max(1, Math.min(24, Math.round((2 * a) / 40)));
     const segs = mid + 2;
-    ends.forEach(([u, z, v]) => {
+    ends.forEach(([u, z, v, n]) => {
       const half = Math.max(0, a - u);
       const seam = Math.min(0.45, half * 0.5);
       const xs = [-half];
@@ -128,7 +199,7 @@ function sideGeometry(THREE, profile, a, b, faceMm, repeatMm, offsetMm, flipU, t
       xs.push(half);
       xs.forEach((x, k) => {
         position.push(x, b - u, z);
-        normal.push(0, ny, nz);
+        normal.push(0, profile.planV ? n[0] : ny, profile.planV ? n[1] : nz);
         uv.push(((flipU ? -x : x) + offsetMm) / repeatMm, v);
         const edge = k === 0 || k === xs.length - 1;
         const c = (edge ? 0.42 : 1) * tone;
@@ -252,8 +323,11 @@ export function createFramePreview3D(THREE, options) {
   function grainMaterial(frameId) {
     if (grainCache.has(frameId)) return grainCache.get(frameId);
     const isBlack = frameId === '102-black';
-    // 木紋漆面的反光比一般塑膠弱，黑框尤其不能有一層灰白的反光
-    const mat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: isBlack ? 0.6 : 0.58, metalness: 0, specularIntensity: isBlack ? 0.22 : 0.4, vertexColors: true });
+    const carved = isCarved(frameId);
+    // 木紋漆面的反光比一般塑膠弱，黑框尤其不能有一層灰白的反光；雕花框的金銀漆面則亮一些
+    const mat = carved
+      ? new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.46, metalness: 0, specularIntensity: GRAIN_FRAMES[frameId].gloss, vertexColors: true })
+      : new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: isBlack ? 0.6 : 0.58, metalness: 0, specularIntensity: isBlack ? 0.22 : 0.4, vertexColors: true });
     const entry = { mat, info: null, ready: false };
     grainCache.set(frameId, entry);
     loadGrain(frameId).then(({ texture, info }) => {
@@ -264,7 +338,7 @@ export function createFramePreview3D(THREE, options) {
       texture.needsUpdate = true;
       mat.map = texture;
       mat.bumpMap = texture;
-      mat.bumpScale = 0.9;
+      mat.bumpScale = carved ? 2.2 : 0.9;
       mat.needsUpdate = true;
       entry.info = info;
       entry.ready = true;
@@ -320,7 +394,7 @@ export function createFramePreview3D(THREE, options) {
     const profile = frameProfile(frameId, W, D);
     const Wo = artW + 2 * W;
     const Ho = artH + 2 * W;
-    const repeatMm = entry.info ? grainRepeatMm(entry.info, W) : 600;
+    const repeatMm = entry.info ? grainRepeatMm(entry.info, W, isCarved(frameId)) : 600;
     const rand = hash(`${frameId}|${Math.round(Wo)}|${Math.round(Ho)}`);
     const isBlack = GRAIN_FRAMES[frameId]?.family === '102';
     const mats = [entry.mat, silverMat, isBlack ? blackLipMat : darkMat, grooveMat];

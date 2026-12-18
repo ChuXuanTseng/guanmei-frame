@@ -39,8 +39,9 @@ const frameProfileIds = [
   '101-large-teak', '101-large-blue', '101-large-plain', '102-black'
 ];
 const frameTextureSources = Object.fromEntries(frameProfileIds.map((id) => [id, `assets/frames/textures/${id}-profile.webp`]));
-frameTextureSources['carved-test-1'] = 'assets/frames/textures/carved-test-1-face-tile.webp';
-frameTextureSources['carved-test-2'] = 'assets/frames/textures/carved-test-2-face-tile.webp';
+// 雕花框：2D 備援用的是同一張從實拍照整理出來的雕花貼圖
+const carvedFrameIds = ['842-white', '842-silver', '842-gold', '705-blue', '705-gold', '802-gold', '802-silver', '704-gold'];
+carvedFrameIds.forEach((id) => { frameTextureSources[id] = `assets/frames/textures/${id}-face-tile.webp`; });
 const frameTextureRevision = '20261218-1';
 
 // 小框的貼圖本身已含銀白內線；其餘框型由程式補上內緣的細邊與陰影。
@@ -50,7 +51,7 @@ const frameBaseColors = {
   '101-middle-red': '#7a2219', '101-middle-coffee': '#1f140f', '101-middle-teak': '#9f4d24',
   '101-large-coffee': '#262427', '101-large-green': '#5f9a72', '101-large-red': '#6f3c3c',
   '101-large-purple': '#665a78', '101-large-teak': '#b07434', '101-large-blue': '#4f8186',
-  '101-large-plain': '#efe08a', '102-black': '#0f0e0e', 'carved-test-1': '#9c7432', 'carved-test-2': '#4d3233'
+  '101-large-plain': '#efe08a', '102-black': '#0f0e0e', '842-white': '#e9e5da', '842-silver': '#aeb4b6', '842-gold': '#b9772c', '705-blue': '#b3bcc0', '705-gold': '#d9a326', '802-gold': '#c2a552', '802-silver': '#c9c7b8', '704-gold': '#b8912c'
 };
 
 const frameTextures = Object.fromEntries(Object.entries(frameTextureSources).map(([frame, source]) => {
