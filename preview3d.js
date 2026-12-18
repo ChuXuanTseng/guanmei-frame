@@ -1,7 +1,7 @@
 // 冠美相框｜把 3D 框接到網頁上的即時預覽區。
 // 先照常顯示 2D 預覽；瀏覽器支援 WebGL、預覽區快捲到畫面時才載入 three.js，
 // 木紋貼圖載好後才換成 3D，失敗就一直維持 2D，不會讓預覽區空白。
-const REV = '20261218-carved1';
+const REV = '20261218-catalog1';
 
 const stage = document.querySelector('#preview-stage');
 const frameEl = document.querySelector('#preview-frame');
@@ -29,6 +29,8 @@ async function start() {
     import('./assets/vendor/three.module.min.js'),
     import(`./frame3d.js?v=${REV}`)
   ]);
+  core.registerFrames(window.GUANMEI_FRAMES);
+  const grainUrl = (id) => (window.guanmeiGrainUrl && core.GRAIN_FRAMES[id]?.lazy ? window.guanmeiGrainUrl(id) : `assets/frames/grain/${id}-grain.jpg?v=${REV}`);
   const sizes = await fetch(`assets/frames/grain/sizes.json?v=${REV}`).then((r) => r.json());
 
   const canvas = document.createElement('canvas');
@@ -59,7 +61,7 @@ async function start() {
       t.anisotropy = 4;
       return t;
     },
-    loadGrain: (id) => loader.loadAsync(`assets/frames/grain/${id}-grain.jpg?v=${REV}`).then((texture) => ({ texture, info: sizes[id] }))
+    loadGrain: (id) => loader.loadAsync(grainUrl(id)).then((texture) => ({ texture, info: sizes[id] || { w: texture.image.width, h: texture.image.height } }))
   });
 
   const view = { yaw: 0, pitch: 0, tYaw: 0, tPitch: 0 };
@@ -73,7 +75,8 @@ async function start() {
   }
 
   function measure() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // 手機螢幕多半是 3 倍密度，照實際密度畫才不會糊；預覽區不大，畫 3 倍也不重
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
     const s = stage.getBoundingClientRect();
     const f = frameEl.getBoundingClientRect();
     if (s.width < 10 || f.width < 10) return null;
@@ -182,6 +185,10 @@ async function start() {
 
   preview.onChange(request);
   setTimeout(() => preview.preloadAll(), 1500);
+  // 型錄款式：滑鼠移到或手指碰到縮圖時先把貼圖載好，點下去就能馬上換
+  const warm = (event) => { const id = event.target.closest?.('.frame-option')?.dataset.frame; if (id) preview.preload(id); };
+  document.querySelector('.frame-options')?.addEventListener('pointerover', warm, { passive: true });
+  document.querySelector('.frame-options')?.addEventListener('focusin', warm);
   new ResizeObserver(request).observe(stage);
   window.guanmeiPreview3D = { sync: request };
   request();

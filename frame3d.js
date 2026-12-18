@@ -39,6 +39,24 @@ const CARVED_SHAPES = {
   S802: [[0, 0.7], [0.02, 0.9], [0.06, 1], [0.105, 0.9], [0.13, 0.84], [0.25, 0.68], [0.4, 0.58], [0.56, 0.54], [0.6, 0.6], [0.65, 0.6], [0.68, 0.52], [0.76, 0.58], [0.86, 0.52], [0.95, 0.4], [1, 0.34]]
 };
 
+// 型錄其餘款式沒有逐款量剖面，依類型套用三種常見輪廓
+Object.assign(CARVED_SHAPES, {
+  // GP 素面寬框：外緣圓角、框面微微往內斜下，內緣一道小階
+  GP: [[0, 0.72], [0.03, 0.93], [0.08, 1], [0.4, 0.98], [0.72, 0.93], [0.86, 0.87], [0.9, 0.78], [0.96, 0.76], [1, 0.66]],
+  // GB 窄而厚的框：方正、頂面略圓
+  GB: [[0, 0.78], [0.06, 0.95], [0.18, 1], [0.7, 1], [0.86, 0.95], [0.93, 0.86], [1, 0.74]],
+  // GC 雕花框：外緣高起，中段凹弧，內緣一道雕花邊
+  GC: [[0, 0.66], [0.03, 0.88], [0.1, 1], [0.2, 0.96], [0.32, 0.8], [0.48, 0.64], [0.64, 0.58], [0.72, 0.6], [0.78, 0.64], [0.86, 0.58], [0.95, 0.46], [1, 0.38]]
+});
+
+// 把型錄清單（assets/frames/catalog.js）登記進來；這些款式的貼圖點到才載入
+export function registerFrames(list) {
+  (list || []).forEach(([id, , , , cat, , gloss, shape]) => {
+    if (GRAIN_FRAMES[id]) return;
+    GRAIN_FRAMES[id] = { family: 'carved', shape, gloss: (gloss || 40) / 100, bump: cat === 'c' ? 2.2 : 0.9, rough: cat === 'c' ? 0.46 : 0.54, lazy: true };
+  });
+}
+
 function smoothShape(ctrl, n) {
   // Catmull-Rom 取樣，讓剖面是圓順的曲線
   const out = [];
@@ -326,7 +344,7 @@ export function createFramePreview3D(THREE, options) {
     const carved = isCarved(frameId);
     // 木紋漆面的反光比一般塑膠弱，黑框尤其不能有一層灰白的反光；雕花框的金銀漆面則亮一些
     const mat = carved
-      ? new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.46, metalness: 0, specularIntensity: GRAIN_FRAMES[frameId].gloss, vertexColors: true })
+      ? new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: GRAIN_FRAMES[frameId].rough || 0.46, metalness: 0, specularIntensity: GRAIN_FRAMES[frameId].gloss, vertexColors: true })
       : new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: isBlack ? 0.6 : 0.58, metalness: 0, specularIntensity: isBlack ? 0.22 : 0.4, vertexColors: true });
     const entry = { mat, info: null, ready: false };
     grainCache.set(frameId, entry);
@@ -334,11 +352,11 @@ export function createFramePreview3D(THREE, options) {
       texture.wrapS = THREE.RepeatWrapping;
       texture.wrapT = THREE.ClampToEdgeWrapping;
       texture.colorSpace = THREE.SRGBColorSpace;
-      texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      texture.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy());
       texture.needsUpdate = true;
       mat.map = texture;
       mat.bumpMap = texture;
-      mat.bumpScale = carved ? 2.2 : 0.9;
+      mat.bumpScale = GRAIN_FRAMES[frameId]?.bump || (carved ? 2.2 : 0.9);
       mat.needsUpdate = true;
       entry.info = info;
       entry.ready = true;
@@ -470,8 +488,9 @@ export function createFramePreview3D(THREE, options) {
     hasGrain: (frameId) => Boolean(GRAIN_FRAMES[frameId]),
     isReady: () => Boolean(state.frameId && grainCache.get(state.frameId)?.ready),
     onChange(fn) { onChange = fn; },
-    // 先在背景把所有框型的木紋載好，之後點哪一個都能馬上換
-    preloadAll() { Object.keys(GRAIN_FRAMES).forEach((id) => grainMaterial(id)); },
+    // 先在背景把常用框型的木紋載好，之後點哪一個都能馬上換；型錄其餘款式數量多，滑到或點到才載
+    preloadAll() { Object.keys(GRAIN_FRAMES).forEach((id) => { if (!GRAIN_FRAMES[id].lazy) grainMaterial(id); }); },
+    preload(frameId) { if (GRAIN_FRAMES[frameId]) grainMaterial(frameId); },
     update(next) {
       const prev = { ...state };
       Object.assign(state, next);

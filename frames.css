@@ -1,0 +1,30 @@
+/* 冠美相框｜型錄框條清單、型號搜尋與「看細節」放大檢視 */
+.frame-options { max-height: 478px; overflow-y: auto; overscroll-behavior: contain; padding: 4px 6px 4px 0; scrollbar-width: thin; scrollbar-color: #c9b9a8 transparent; align-content: start; }
+.frame-option.is-search-miss { display: none; }
+.frame-tools { grid-column: 3; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.frame-search { display: flex; align-items: center; gap: 8px; color: #796c5f; font-size: 11px; }
+.frame-search input { width: 150px; padding: 7px 9px; border: 1px solid #d5c8ba; border-radius: 0; color: var(--ink, #3a2f27); background: #fffaf4; font: inherit; font-size: 16px; line-height: 1.2; }
+.frame-search input:focus { outline: 2px solid var(--clay, #b2603f); outline-offset: 1px; }
+.frame-count { margin: 0; color: #8b8075; font-size: 10px; white-space: nowrap; }
+.preview-label { align-items: center; gap: 10px; }
+.preview-label b { margin-left: auto; }
+.frame-detail-button { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border: 1px solid var(--clay, #b2603f); color: var(--clay, #b2603f); background: #fffaf4; font: inherit; font-size: 12px; letter-spacing: .04em; cursor: pointer; transition: color .2s, background .2s; }
+.frame-detail-button:hover, .frame-detail-button:focus-visible { color: #fff; background: var(--clay, #b2603f); }
+.frame-detail-button svg { width: 13px; height: 13px; }
+html.has-frame-lightbox { overflow: hidden; }
+.frame-lightbox { position: fixed; inset: 0; z-index: 2000; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: rgba(34, 25, 18, .93); color: #f6efe5; }
+.frame-lightbox[hidden] { display: none; }
+.frame-lightbox-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; padding-top: max(10px, env(safe-area-inset-top)); }
+.frame-lightbox-bar p { margin: 0; min-width: 0; }
+.frame-lightbox-bar b { display: block; font: 500 17px var(--serif, serif); }
+.frame-lightbox-bar small { display: block; margin-top: 2px; color: #cfc2b3; font-size: 11px; }
+.frame-lightbox-actions { display: flex; gap: 6px; }
+.frame-lightbox-actions button { width: 40px; height: 40px; border: 1px solid rgba(246, 239, 229, .45); color: inherit; background: rgba(255, 255, 255, .06); font-size: 17px; line-height: 1; cursor: pointer; }
+.frame-lightbox-actions button:hover, .frame-lightbox-actions button:focus-visible { background: rgba(255, 255, 255, .2); outline: none; }
+.frame-lightbox-view { overflow: auto; display: grid; align-items: center; cursor: zoom-in; -webkit-overflow-scrolling: touch; }
+.frame-lightbox.is-zoomed .frame-lightbox-view { cursor: grab; align-items: start; }
+.frame-lightbox-view img { display: block; width: 100%; max-width: none; height: auto; margin: 0 auto; user-select: none; -webkit-user-select: none; }
+.frame-lightbox:not(.is-zoomed) .frame-lightbox-view img { max-height: 100%; width: auto !important; max-width: 100%; object-fit: contain; }
+.frame-lightbox-hint { margin: 0; padding: 9px 14px; padding-bottom: max(9px, env(safe-area-inset-bottom)); color: #cfc2b3; font-size: 11px; text-align: center; }
+@media (max-width: 850px) { .frame-tools { grid-column: 1 / -1; grid-row: 2; }.frame-options { grid-row: 3; max-height: min(64vh, 520px); } }
+@media (max-width: 500px) { .frame-tools { grid-column: auto; grid-row: auto; flex-wrap: wrap; }.frame-options { grid-row: auto; }.frame-search input { width: 132px; }.frame-detail-button { padding: 6px 9px; } }

@@ -70,7 +70,15 @@ function drawTexturedFramePreview() {
 
   const selected = document.querySelector('.frame-option.is-selected');
   const selectedFrame = selected?.dataset.frame;
-  const frameTexture = frameTextures[selectedFrame];
+  let frameTexture = frameTextures[selectedFrame];
+  if (!frameTexture && window.guanmeiFrameIndex?.[selectedFrame]) {
+    // 型錄款式數量多，貼圖選到才載入
+    frameTexture = new Image();
+    frameTexture.decoding = 'async';
+    frameTexture.addEventListener('load', () => drawTexturedFramePreview());
+    frameTexture.src = window.guanmeiGrainUrl(selectedFrame);
+    frameTextures[selectedFrame] = frameTexture;
+  }
   const usesRealTexture = Boolean(frameTexture?.complete && frameTexture.naturalWidth > 0);
   if (!usesRealTexture) {
     texturePreviewCanvas.hidden = true;
@@ -98,7 +106,7 @@ function drawTexturedFramePreview() {
     height: `${cssHeight}px`
   });
 
-  const deviceScale = Math.min(window.devicePixelRatio || 1, 2);
+  const deviceScale = Math.min(window.devicePixelRatio || 1, 3);
   const canvasWidth = Math.round(cssWidth * deviceScale);
   const canvasHeight = Math.round(cssHeight * deviceScale);
   if (texturePreviewCanvas.width !== canvasWidth || texturePreviewCanvas.height !== canvasHeight) {
@@ -119,7 +127,7 @@ function drawTexturedFramePreview() {
   const depthMm = Number(selected?.dataset.height) || 14;
   const pxPerMm = frameSize / faceMm;
   const depth = Math.max(3, depthMm * pxPerMm);
-  const base = frameBaseColors[selectedFrame] || '#5a3a2e';
+  const base = frameBaseColors[selectedFrame] || window.guanmeiFrameIndex?.[selectedFrame]?.[5] || '#5a3a2e';
   const innerX = frameSize;
   const innerY = frameSize;
   const innerWidth = width - frameSize * 2;
@@ -437,6 +445,7 @@ document.querySelectorAll('.frame-filter-button').forEach((filterButton) => {
     options.forEach((option) => {
       option.hidden = option.dataset.category !== frameFilter;
     });
+    document.dispatchEvent(new CustomEvent('guanmei:frame-filter'));
 
     const selected = document.querySelector('.frame-option.is-selected');
     if (selected?.hidden) {
