@@ -108,7 +108,8 @@ export function frameProfile(frameId, W, H) {
     const lipZ = shape[shape.length - 1][1] * H;
     const carvedArtZ = Math.max(1.5, lipZ - 5);
     push([[0, 0]], MAT_WOOD);
-    push(shape.slice(0, -1).map(([u, z]) => [u * W, z * H]), MAT_WOOD);
+    // 內緣最後一小段照片上多半是陰影，貼圖會被拉成一條條的，改用素面
+    shape.slice(0, -1).forEach(([u, z]) => pts.push([u * W, z * H, u >= 0.955 ? MAT_LIP : MAT_WOOD]));
     // 最內側往下貼到作品的那道直壁：用框條內緣的顏色素面處理，不把雕花貼圖拉長抹在上面
     push([[W, lipZ]], MAT_LIP);
     push([[W, carvedArtZ]], MAT_LIP);
