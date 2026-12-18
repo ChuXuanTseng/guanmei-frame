@@ -1,7 +1,7 @@
 // 冠美相框｜型錄框條清單、型號搜尋與「看細節」放大檢視。
 // 這個檔案要排在 script.js 前面：先把型錄款式的按鈕放進選框區，script.js 再一起綁定點選。
 (() => {
-  const REV = '20261218-catalog1';
+  const REV = '20261218-catalog2';
   const list = window.GUANMEI_FRAMES || [];
   const index = Object.fromEntries(list.map((row) => [row[0], row]));
   window.guanmeiFrameIndex = index;
@@ -15,7 +15,7 @@
   const html = list.map(([id, name, w, h, cat]) => {
     const category = cat === 'c' ? 'carved' : 'plain';
     const kind = cat === 'c' ? '雕花框' : '框';
-    return `<button class="frame-option" type="button" data-category="${category}" data-frame="${id}" data-code="${name}" data-width="${w}" data-height="${h}" aria-pressed="false"${category === activeFilter ? '' : ' hidden'}><img class="frame-option-image" src="assets/frames/options/${id}.webp?v=${REV}" alt="${name} ${kind}" loading="lazy" decoding="async" width="960" height="592" /><span class="frame-option-info"><b>${name}</b><small>W${w} · H${h} mm</small></span></button>`;
+    return `<button class="frame-option" type="button" data-category="${category}" data-frame="${id}" data-code="${name}" data-width="${w}" data-height="${h}" aria-pressed="false"${category === activeFilter ? '' : ' hidden'}><img class="frame-option-image" src="assets/frames/options/${id}.webp?v=${REV}" alt="${name} ${kind}" loading="lazy" decoding="async" /><span class="frame-option-info"><b>${name}</b><small>W${w} · H${h} mm</small></span></button>`;
   }).join('');
   options.insertAdjacentHTML('beforeend', html);
 

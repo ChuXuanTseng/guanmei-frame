@@ -1,6 +1,8 @@
 /* 冠美相框｜型錄框條清單、型號搜尋與「看細節」放大檢視 */
 .frame-options { max-height: 478px; overflow-y: auto; overscroll-behavior: contain; padding: 4px 6px 4px 0; scrollbar-width: thin; scrollbar-color: #c9b9a8 transparent; align-content: start; }
 .frame-option.is-search-miss { display: none; }
+.frame-option-image { height: auto; }
+.frame-search span { white-space: nowrap; }
 .frame-tools { grid-column: 3; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .frame-search { display: flex; align-items: center; gap: 8px; color: #796c5f; font-size: 11px; }
 .frame-search input { width: 150px; padding: 7px 9px; border: 1px solid #d5c8ba; border-radius: 0; color: var(--ink, #3a2f27); background: #fffaf4; font: inherit; font-size: 16px; line-height: 1.2; }
