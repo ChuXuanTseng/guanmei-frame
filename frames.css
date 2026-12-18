@@ -69,3 +69,23 @@ html.has-frame-lightbox { overflow: hidden; }
 .frame-picker:not(.is-standard) .standard-list,
 .frame-picker:not(.is-standard) .standard-more { display: none; }
 .frame-picker.is-standard .frame-standard-tag { display: block; margin-top: 4px; font-size: 10px; color: #a0623f; }
+
+/* 訂購清單 */
+.cart-box { margin: 14px 0 4px; }
+.cart-add { width: 100%; padding: 13px 18px; color: #fff; background: #a0623f; border: 0; cursor: pointer; font-size: 14px; }
+.cart-add:hover { background: #8a5234; }
+.cart-panel { margin-top: 12px; padding: 14px 16px; border: 1px solid #d5c8ba; background: #fffdf9; }
+.cart-panel[hidden] { display: none; }
+.cart-title { margin: 0 0 8px; font-size: 12px; font-weight: 600; color: #a0623f; letter-spacing: .06em; }
+.cart-list { margin: 0; padding: 0; list-style: none; }
+.cart-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid #ece3d8; }
+.cart-list li:first-child { border-top: 0; }
+.cart-item-text b { display: block; font-size: 13px; color: #2f2a25; }
+.cart-item-text small { font-size: 11px; color: #80786f; }
+.cart-qty { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.cart-qty button { min-width: 30px; height: 30px; border: 1px solid #d5c8ba; background: #fff; color: #2f2a25; cursor: pointer; font-size: 14px; }
+.cart-qty .cart-remove { padding: 0 8px; font-size: 11px; color: #80786f; }
+.cart-qty i { min-width: 18px; text-align: center; font-style: normal; font-size: 13px; }
+.cart-total { margin: 10px 0 12px; font-size: 12px; color: #514a42; }
+.cart-go { width: 100%; padding: 12px 18px; color: #fff; background: #2f2a25; text-decoration: none; font-size: 13px; }
+.line-qr-canvas[hidden] { display: none; }

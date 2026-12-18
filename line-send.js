@@ -26,6 +26,7 @@
   const intro = success.querySelector('.subtle');
   const note = document.querySelector('#line-send-note');
   let fullMessage = '';
+  const captionHtml = box.querySelector('.line-qr-caption').innerHTML;
 
   const urlFor = (message) => `${button.href.split('?')[0]}?${encodeURIComponent(message)}`;
 
@@ -73,14 +74,20 @@
       fullMessage = decodeURIComponent(href.slice(mark + 1));
       const { text, shortened } = compact(fullMessage);
       draw(urlFor(text));
+      canvas.hidden = false;
+      box.querySelector('.line-qr-caption').innerHTML = captionHtml;
       shortNote.hidden = !shortened;
       box.hidden = false;
       button.hidden = true;
       if (intro) intro.textContent = '這台電腦不需要登入 LINE：請拿手機開 LINE 掃描下方 QR code，會開啟冠美官方 LINE 並帶入本次詢價內容，再按傳送，方便我們一對一回覆與報價。';
       if (note) note.textContent = '若尚未加入好友，LINE 會先請你加入冠美相框。';
     } catch (error) {
-      box.hidden = true;
-      button.hidden = false;
+      // 內容太長放不進 QR code：改請客人複製內容
+      canvas.hidden = true;
+      shortNote.hidden = true;
+      box.querySelector('.line-qr-caption').textContent = '這張單內容較長，放不進 QR code。請按下方複製內容，貼到 LINE 的冠美相框（@gmgm）聊天室；或改用手機開這個網站送出。';
+      box.hidden = false;
+      button.hidden = true;
     }
   }
 

@@ -525,10 +525,14 @@ function createLineOrderMessage(quote, data) {
     '',
     row('裝裱項目', data.itemType),
     row('喜好風格', data.style),
-    row('選擇框型', data.frameCode),
-    row('框條規格', data.frameSpec),
-    row('作品尺寸', data.size),
-    ...(data.previewMat ? [`預覽留白：${data.previewMat}`] : []),
+    ...(data.cartSummary
+      ? ['訂購清單：', data.cartSummary]
+      : [
+        row('選擇框型', data.frameCode),
+        row('框條規格', data.frameSpec),
+        row('作品尺寸', data.size),
+        ...(data.previewMat ? [`預覽留白：${data.previewMat}`] : [])
+      ]),
     row('取件方式', data.delivery),
     row('參考案例', data.reference),
     row('預覽圖片檔名', data.uploadedFileName),
