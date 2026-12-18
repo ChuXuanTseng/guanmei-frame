@@ -30,3 +30,16 @@ html.has-frame-lightbox { overflow: hidden; }
 .frame-lightbox-hint { margin: 0; padding: 9px 14px; padding-bottom: max(9px, env(safe-area-inset-bottom)); color: #cfc2b3; font-size: 11px; text-align: center; }
 @media (max-width: 850px) { .frame-tools { grid-column: 1 / -1; grid-row: 2; }.frame-options { grid-row: 3; max-height: min(64vh, 520px); } }
 @media (max-width: 500px) { .frame-tools { grid-column: auto; grid-row: auto; flex-wrap: wrap; }.frame-options { grid-row: auto; }.frame-search input { width: 132px; }.frame-detail-button { padding: 6px 9px; } }
+/* 3D 預覽放大看細節 */
+.preview-zoom { position: absolute; z-index: 3; top: 10px; right: 10px; display: none; gap: 5px; }
+.preview-stage.is-3d .preview-zoom { display: flex; }
+.preview-zoom button { min-width: 36px; height: 36px; padding: 0 8px; border: 1px solid #cbbcab; color: #5d5046; background: rgba(250, 246, 239, .9); font: inherit; font-size: 16px; line-height: 1; cursor: pointer; }
+.preview-zoom button:hover, .preview-zoom button:focus-visible { color: #fff; background: var(--clay, #b2603f); border-color: var(--clay, #b2603f); outline: none; }
+.preview-zoom .preview-zoom-reset { font-size: 12px; letter-spacing: .04em; }
+.preview-zoom button[hidden] { display: none; }
+.preview-stage.is-zoomed .preview-3d-canvas { touch-action: none; cursor: move; }
+.preview-stage.is-zoomed .preview-measure { visibility: hidden; }
+
+/* 框內留白（卡紙）寬度 */
+.preview-mat-controls { border-top: 0; padding-top: 12px; }
+.preview-mat-controls .mat-range { flex: 1 1 120px; min-width: 100px; width: auto; padding: 0; border: 0; background: transparent; accent-color: var(--clay); }

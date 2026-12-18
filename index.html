@@ -11,7 +11,7 @@
     <!-- 部署 Google Apps Script 後，將 /exec 網址貼入 content；網址本身不是密碼。 -->
     <meta name="guanmei-order-notification-endpoint" content="" />
     <link rel="stylesheet" href="styles.css?v=20260810-1605-service-order" />
-    <link rel="stylesheet" href="frames.css?v=20261218-catalog3" />
+    <link rel="stylesheet" href="frames.css?v=20261218-mat1" />
   </head>
   <body>
     <a class="skip-link" href="#order">直接前往下單表單</a>
@@ -111,10 +111,15 @@
                 <b aria-hidden="true">×</b>
                 <label>高 <input id="artwork-height" type="number" value="30" min="5" max="200" step="0.1" inputmode="decimal" /> <em>cm</em></label>
               </div>
+              <div class="preview-size-controls preview-mat-controls" aria-label="設定框內留白">
+                <span>框內留白（每邊）</span>
+                <input id="artwork-mat-range" class="mat-range" type="range" value="0" min="0" max="15" step="0.5" aria-label="留白寬度" />
+                <label><input id="artwork-mat" type="number" value="0" min="0" max="30" step="0.5" inputmode="decimal" aria-label="留白寬度（公分）" /> <em>cm</em></label>
+              </div>
               <div class="catalog-hint"><span>預覽會依作品尺寸與框面寬換算</span><p>尺寸僅為視覺比例示意；實際開口、卡紙與作品留邊會由門市確認。</p></div>
             </div>
             <div class="live-preview-panel">
-              <div class="preview-label"><span>即時預覽</span><b id="selected-frame-name">101 小・紅</b><button class="frame-detail-button" id="frame-detail-button" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>看細節</button></div>
+              <div class="preview-label"><span>即時預覽</span><b id="selected-frame-name">101 小・紅</b><button class="frame-detail-button" id="frame-detail-button" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>看實拍照</button></div>
               <div class="preview-stage" id="preview-stage">
                 <div class="preview-measure preview-measure-height"><span id="preview-height-measure">成品高約 34.2 cm</span></div>
                 <div class="preview-frame-wrap">
@@ -133,7 +138,7 @@
                 <div class="preview-measure preview-measure-width"><span id="preview-width-measure">成品寬約 44.2 cm</span></div>
               </div>
               <p class="preview-size-summary" id="preview-size-summary" aria-live="polite">作品 40 × 30 cm · 成品約 44.2 × 34.2 cm</p>
-              <p class="preview-disclaimer">預覽的木紋取自實拍框條，可拖曳轉動看厚度；實際色澤與尺寸請以正式報價及門市樣品為準。</p>
+              <p class="preview-disclaimer">預覽的木紋取自實拍框條，可拖曳轉動看厚度，也可放大看細節；實際色澤與尺寸請以正式報價及門市樣品為準。</p>
             </div>
           </div>
           <div class="frame-picker" aria-label="選擇框型">
@@ -260,6 +265,7 @@
             <input id="reference-example" type="hidden" name="reference" />
             <input id="frame-code" type="hidden" name="frameCode" value="101 小・紅" />
             <input id="frame-spec" type="hidden" name="frameSpec" value="W21 × H14 mm" />
+            <input id="preview-mat" type="hidden" name="previewMat" value="" />
             <input id="uploaded-file-name" type="hidden" name="uploadedFileName" />
             <p class="reference-note" id="reference-note" hidden>已選擇案例：<b id="reference-name"></b></p>
             <div class="form-row two-columns">
@@ -279,8 +285,9 @@
     <footer class="site-footer section-shell"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><b></b></span><span>冠美相框<small>GUAN MEI FRAME</small></span></a><p>把美好留在眼前，把故事留在心裡。</p><a href="#top" class="back-top">回到頂端 ↑</a></footer>
     <a class="line-float" href="https://line.me/R/ti/p/@gmgm" target="_blank" rel="noopener noreferrer" aria-label="掃描 QR Code 或開啟冠美相框官方 LINE（@gmgm）"><img src="assets/line-qr.png" alt="冠美相框官方 LINE QR Code" /><span><b>官方 LINE</b><small>@gmgm</small><em>點擊立即加入</em></span></a>
     <script src="assets/frames/catalog.js?v=20261218-catalog2"></script>
+    <script src="assets/frames/hd.js?v=20261218-mat1"></script>
     <script src="frames-extra.js?v=20261218-catalog2"></script>
-    <script src="script.js?v=20261218-catalog2"></script>
-    <script type="module" src="preview3d.js?v=20261218-catalog2"></script>
+    <script src="script.js?v=20261218-mat1"></script>
+    <script type="module" src="preview3d.js?v=20261218-mat1"></script>
   </body>
 </html>

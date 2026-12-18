@@ -21,6 +21,9 @@ const texturePreviewContext = texturePreviewCanvas?.getContext('2d');
 const selectedFrameName = document.querySelector('#selected-frame-name');
 const artworkWidthInput = document.querySelector('#artwork-width');
 const artworkHeightInput = document.querySelector('#artwork-height');
+const artworkMatInput = document.querySelector('#artwork-mat');
+const artworkMatRange = document.querySelector('#artwork-mat-range');
+const previewMatField = document.querySelector('#preview-mat');
 const previewWidthMeasure = document.querySelector('#preview-width-measure');
 const previewHeightMeasure = document.querySelector('#preview-height-measure');
 const previewSizeSummary = document.querySelector('#preview-size-summary');
@@ -149,18 +152,28 @@ function drawTexturedFramePreview() {
   ctx.restore();
 
   // 2. 作品：依作品比例完整放進框內，不拉伸、不變形。
-  ctx.fillStyle = '#f6f3ec';
+  const matPx = Math.max(0, Number(previewFrame.dataset.matRatio) || 0) * innerWidth;
+  ctx.fillStyle = matPx > 0 ? '#fbfaf6' : '#f6f3ec';
   ctx.fillRect(innerX, innerY, innerWidth, innerHeight);
+  const artX = innerX + matPx;
+  const artY = innerY + matPx;
+  const artBoxWidth = Math.max(4, innerWidth - matPx * 2);
+  const artBoxHeight = Math.max(4, innerHeight - matPx * 2);
+  if (matPx > 0) {
+    // 卡紙開窗：作品範圍底色略深，邊緣一圈細細的斜切線
+    ctx.fillStyle = '#f1ede4';
+    ctx.fillRect(artX, artY, artBoxWidth, artBoxHeight);
+  }
   const hasArtwork = previewArtworkImage && !previewArtworkImage.hidden && previewArtworkImage.complete && previewArtworkImage.naturalWidth > 0;
   if (hasArtwork) {
     const imageRatio = previewArtworkImage.naturalWidth / previewArtworkImage.naturalHeight;
-    const targetRatio = innerWidth / innerHeight;
-    let drawWidth = innerWidth;
-    let drawHeight = innerHeight;
-    if (imageRatio > targetRatio) drawHeight = innerWidth / imageRatio;
-    else drawWidth = innerHeight * imageRatio;
-    const drawX = innerX + (innerWidth - drawWidth) / 2;
-    const drawY = innerY + (innerHeight - drawHeight) / 2;
+    const targetRatio = artBoxWidth / artBoxHeight;
+    let drawWidth = artBoxWidth;
+    let drawHeight = artBoxHeight;
+    if (imageRatio > targetRatio) drawHeight = artBoxWidth / imageRatio;
+    else drawWidth = artBoxHeight * imageRatio;
+    const drawX = artX + (artBoxWidth - drawWidth) / 2;
+    const drawY = artY + (artBoxHeight - drawHeight) / 2;
     ctx.drawImage(previewArtworkImage, drawX, drawY, drawWidth, drawHeight);
   } else {
     ctx.fillStyle = '#8c8175';
@@ -170,6 +183,12 @@ function drawTexturedFramePreview() {
     ctx.font = `${Math.max(9, Math.min(10, innerWidth / 26))}px "Noto Sans TC", sans-serif`;
     ctx.fillStyle = '#9b9187';
     ctx.fillText('先上傳一張照片或作品圖', width / 2, height / 2 + 18);
+  }
+
+  if (matPx > 0) {
+    ctx.strokeStyle = 'rgba(120, 104, 86, .38)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(artX + .5, artY + .5, artBoxWidth - 1, artBoxHeight - 1);
   }
 
   // 3. 框條厚度投在作品上的內陰影：上緣與左緣較深，下緣與右緣只有一點點。
@@ -392,6 +411,13 @@ function clampArtworkDimension(input, fallback) {
   return Math.min(200, Math.max(5, value));
 }
 
+// 框內留白（卡紙）每邊寬度，公分；0 代表作品直接貼到框邊
+function currentMatCm() {
+  const value = Number(artworkMatInput?.value);
+  if (!Number.isFinite(value)) return 0;
+  return Math.min(30, Math.max(0, value));
+}
+
 function formatCentimeters(value) {
   return Number.isInteger(value) ? String(value) : value.toFixed(1);
 }
@@ -405,8 +431,11 @@ function updatePreviewDimensions() {
   const artworkWidth = clampArtworkDimension(artworkWidthInput, 40);
   const artworkHeight = clampArtworkDimension(artworkHeightInput, 30);
   const frameFaceWidth = Number(selected.dataset.width) / 10;
-  const outerWidth = artworkWidth + frameFaceWidth * 2;
-  const outerHeight = artworkHeight + frameFaceWidth * 2;
+  const mat = currentMatCm();
+  const outerWidth = artworkWidth + mat * 2 + frameFaceWidth * 2;
+  const outerHeight = artworkHeight + mat * 2 + frameFaceWidth * 2;
+  previewFrame.dataset.matRatio = String(mat / (artworkWidth + mat * 2));
+  if (previewMatField) previewMatField.value = mat > 0 ? `每邊 ${formatCentimeters(mat)} cm（作品 ${formatCentimeters(artworkWidth)} × ${formatCentimeters(artworkHeight)} cm）` : '';
   const stageRect = previewStage.getBoundingClientRect();
   const maxWidth = Math.max(160, stageRect.width - 76);
   const maxHeight = Math.max(170, stageRect.height - 50);
@@ -422,12 +451,22 @@ function updatePreviewDimensions() {
   if (previewWidthMeasure) previewWidthMeasure.textContent = widthText;
   if (previewHeightMeasure) previewHeightMeasure.textContent = heightText;
   if (previewSizeSummary) {
-    previewSizeSummary.textContent = `作品 ${formatCentimeters(artworkWidth)} × ${formatCentimeters(artworkHeight)} cm · 成品約 ${formatCentimeters(outerWidth)} × ${formatCentimeters(outerHeight)} cm`;
+    previewSizeSummary.textContent = `作品 ${formatCentimeters(artworkWidth)} × ${formatCentimeters(artworkHeight)} cm${mat > 0 ? ` · 留白每邊 ${formatCentimeters(mat)} cm` : ''} · 成品約 ${formatCentimeters(outerWidth)} × ${formatCentimeters(outerHeight)} cm`;
   }
   drawTexturedFramePreview();
 }
 
-[artworkWidthInput, artworkHeightInput].forEach((input) => {
+artworkMatRange?.addEventListener('input', () => {
+  if (artworkMatInput) artworkMatInput.value = artworkMatRange.value;
+  updatePreviewDimensions();
+  document.dispatchEvent(new CustomEvent('guanmei:mat-change'));
+});
+artworkMatInput?.addEventListener('input', () => {
+  if (artworkMatRange) artworkMatRange.value = String(Math.min(15, currentMatCm()));
+  document.dispatchEvent(new CustomEvent('guanmei:mat-change'));
+});
+
+[artworkWidthInput, artworkHeightInput, artworkMatInput].forEach((input) => {
   input?.addEventListener('input', updatePreviewDimensions);
   input?.addEventListener('change', updatePreviewDimensions);
 });
@@ -490,6 +529,7 @@ function createLineOrderMessage(quote, data) {
     row('選擇框型', data.frameCode),
     row('框條規格', data.frameSpec),
     row('作品尺寸', data.size),
+    ...(data.previewMat ? [`預覽留白：${data.previewMat}`] : []),
     row('取件方式', data.delivery),
     row('參考案例', data.reference),
     row('預覽圖片檔名', data.uploadedFileName),

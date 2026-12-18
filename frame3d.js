@@ -333,7 +333,7 @@ export function createFramePreview3D(THREE, options) {
   world.add(glass);
 
   const state = {
-    frameId: null, faceMm: 45, depthMm: 15, artW: 400, artH: 300, image: null,
+    frameId: null, faceMm: 45, depthMm: 15, artW: 400, artH: 300, matMm: 0, image: null,
     yaw: 0, pitch: 0, viewW: 600, viewH: 400, pxPerMm: 1, cx: 0, cy: 0, imageKey: ''
   };
   let onChange = () => {};
@@ -369,27 +369,35 @@ export function createFramePreview3D(THREE, options) {
   function drawArtwork() {
     const W = state.artW;
     const H = state.artH;
-    const scale = Math.min(1024 / W, 1024 / H);
+    const scale = Math.min(2048 / W, 2048 / H);
     const cw = Math.max(8, Math.round(W * scale));
     const ch = Math.max(8, Math.round(H * scale));
     artCanvas.width = cw;
     artCanvas.height = ch;
     const c = artCanvas.getContext('2d');
-    c.fillStyle = '#f7f5f0';
+    // 留白（卡紙）：開口四周留一圈白邊，作品放在中間的開窗裡
+    const mat = Math.max(0, Math.min(state.matMm || 0, Math.min(W, H) / 2 - 10)) * scale;
+    c.fillStyle = mat > 0 ? '#fbfaf6' : '#f7f5f0';
     c.fillRect(0, 0, cw, ch);
+    const bw = cw - mat * 2;
+    const bh = ch - mat * 2;
+    if (mat > 0) {
+      c.fillStyle = '#f1ede4';
+      c.fillRect(mat, mat, bw, bh);
+    }
     const img = state.image;
     if (img && img.width > 0) {
-      const r = Math.min(cw / img.width, ch / img.height);
+      const r = Math.min(bw / img.width, bh / img.height);
       const w = img.width * r;
       const h = img.height * r;
       c.drawImage(img.source || img, (cw - w) / 2, (ch - h) / 2, w, h);
     } else {
       c.fillStyle = '#efebe3';
-      c.fillRect(0, 0, cw, ch);
+      c.fillRect(mat, mat, bw, bh);
       c.fillStyle = '#b2603f';
       c.textAlign = 'center';
       c.textBaseline = 'middle';
-      const fs = Math.max(14, Math.round(Math.min(cw, ch) * 0.06));
+      const fs = Math.max(14, Math.round(Math.min(bw, bh) * 0.06));
       c.font = `${Math.round(fs * 1.2)}px serif`;
       c.fillText('✦', cw / 2, ch / 2 - fs * 1.4);
       c.fillStyle = '#7d7268';
@@ -397,6 +405,15 @@ export function createFramePreview3D(THREE, options) {
       c.fillText('你的作品會顯示在這裡', cw / 2, ch / 2);
       c.font = `${Math.round(fs * 0.62)}px sans-serif`;
       c.fillText('先上傳一張照片或作品圖', cw / 2, ch / 2 + fs * 1.2);
+    }
+    if (mat > 0) {
+      // 卡紙開窗的斜切邊：一圈細線，左上稍暗、右下稍亮
+      const lw = Math.max(1.5, scale * 1.4);
+      c.lineWidth = lw;
+      c.strokeStyle = 'rgba(110, 96, 80, .45)';
+      c.strokeRect(mat - lw / 2, mat - lw / 2, bw + lw, bh + lw);
+      c.strokeStyle = 'rgba(255, 255, 255, .9)';
+      c.strokeRect(mat - lw * 1.5, mat - lw * 1.5, bw + lw * 3, bh + lw * 3);
     }
     if (artTex) artTex.dispose();
     artTex = makeCanvasTexture(artCanvas, true);
@@ -491,6 +508,25 @@ export function createFramePreview3D(THREE, options) {
     // 先在背景把常用框型的木紋載好，之後點哪一個都能馬上換；型錄其餘款式數量多，滑到或點到才載
     preloadAll() { Object.keys(GRAIN_FRAMES).forEach((id) => { if (!GRAIN_FRAMES[id].lazy) grainMaterial(id); }); },
     preload(frameId) { if (GRAIN_FRAMES[frameId]) grainMaterial(frameId); },
+    // 換上更細的貼圖（選到的那一款才載）；舊貼圖留到新的準備好才換掉，畫面不會閃
+    upgrade(frameId, texture) {
+      const entry = grainCache.get(frameId);
+      if (!entry?.ready || entry.hd) return;
+      const old = entry.mat.map;
+      texture.wrapS = THREE.RepeatWrapping;
+      texture.wrapT = THREE.ClampToEdgeWrapping;
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy());
+      texture.needsUpdate = true;
+      entry.mat.map = texture;
+      entry.mat.bumpMap = texture;
+      entry.mat.needsUpdate = true;
+      entry.hd = true;
+      if (old) old.dispose();
+      onChange();
+    },
+    isGrainReady: (frameId) => Boolean(grainCache.get(frameId)?.ready),
+    isHd: (frameId) => Boolean(grainCache.get(frameId)?.hd),
     update(next) {
       const prev = { ...state };
       Object.assign(state, next);
@@ -502,7 +538,7 @@ export function createFramePreview3D(THREE, options) {
         state.depthMm = prev.depthMm;
       }
       const geomChanged = prev.frameId !== state.frameId || prev.faceMm !== state.faceMm || prev.depthMm !== state.depthMm || prev.artW !== state.artW || prev.artH !== state.artH;
-      const imgChanged = prev.imageKey !== state.imageKey || prev.artW !== state.artW || prev.artH !== state.artH || !artTex;
+      const imgChanged = prev.imageKey !== state.imageKey || prev.artW !== state.artW || prev.artH !== state.artH || prev.matMm !== state.matMm || !artTex;
       if (imgChanged) drawArtwork();
       if (geomChanged) rebuild();
     },
