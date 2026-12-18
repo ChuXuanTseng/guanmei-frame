@@ -30,50 +30,37 @@ const uploadedFileNameField = document.querySelector('#uploaded-file-name');
 let previewImageUrl = null;
 let pendingOrderNotification = null;
 let orderNotificationQueued = false;
-const frameTextureSources = {
-  '101-small-coffee': 'assets/frames/textures/101-small-coffee-face-tile.webp',
-  '101-small-teak': 'assets/frames/textures/101-small-teak-face-tile.webp',
-  '101-small-red': 'assets/frames/textures/101-small-red-face-tile.webp',
-  '101-middle-red': 'assets/frames/textures/101-middle-red-face-tile.webp',
-  '101-middle-coffee': 'assets/frames/textures/101-middle-coffee-face-tile.webp',
-  '101-middle-teak': 'assets/frames/textures/101-middle-teak-face-tile.webp',
-  '101-large-coffee': 'assets/frames/textures/101-large-coffee-face-tile.webp',
-  '101-large-green': 'assets/frames/textures/101-large-green-face-tile.webp',
-  '101-large-red': 'assets/frames/textures/101-large-red-face-tile.webp',
-  '101-large-purple': 'assets/frames/textures/101-large-purple-face-tile.webp',
-  '101-large-teak': 'assets/frames/textures/101-large-teak-face-tile.webp',
-  '101-large-blue': 'assets/frames/textures/101-large-blue-face-tile.webp',
-  '101-large-plain': 'assets/frames/textures/101-large-plain-face-tile.webp',
-  '102-black': 'assets/frames/textures/102-black-face-tile.webp',
-  'carved-test-1': 'assets/frames/textures/carved-test-1-face-tile.webp',
-  'carved-test-2': 'assets/frames/textures/carved-test-2-face-tile.webp'
-};
-const frameTextureRevision = '20260810-1735';
+// 每個框型的框條「剖面貼圖」：從 assets/frames/options 的實物轉角照片轉正後取出，
+// 第 0 列是框的外緣、最後一列是靠作品的內緣（含小框的銀白內線），木紋沿著框條方向延伸。
+const frameProfileIds = [
+  '101-small-coffee', '101-small-teak', '101-small-red',
+  '101-middle-red', '101-middle-coffee', '101-middle-teak',
+  '101-large-coffee', '101-large-green', '101-large-red', '101-large-purple',
+  '101-large-teak', '101-large-blue', '101-large-plain', '102-black'
+];
+const frameTextureSources = Object.fromEntries(frameProfileIds.map((id) => [id, `assets/frames/textures/${id}-profile.webp`]));
+frameTextureSources['carved-test-1'] = 'assets/frames/textures/carved-test-1-face-tile.webp';
+frameTextureSources['carved-test-2'] = 'assets/frames/textures/carved-test-2-face-tile.webp';
+const frameTextureRevision = '20261218-1';
 
-const frameTexturePalettes = {
-  '101-small-coffee': { base: '#33221f', light: 'rgba(244, 224, 199, .20)', shadow: 'rgba(8, 5, 4, .48)', edge: 'rgba(29, 16, 13, .84)' },
-  '101-small-teak': { base: '#a86426', light: 'rgba(255, 229, 178, .25)', shadow: 'rgba(73, 35, 9, .42)', edge: 'rgba(93, 50, 17, .74)' },
-  '101-small-red': { base: '#7e302c', light: 'rgba(255, 229, 205, .26)', shadow: 'rgba(44, 10, 8, .42)', edge: 'rgba(58, 20, 15, .78)' },
-  '101-middle-red': { base: '#78271f', light: 'rgba(255, 223, 192, .25)', shadow: 'rgba(48, 8, 6, .46)', edge: 'rgba(61, 17, 12, .80)' },
-  '101-middle-coffee': { base: '#241816', light: 'rgba(225, 203, 179, .18)', shadow: 'rgba(4, 3, 2, .56)', edge: 'rgba(17, 10, 9, .88)' },
-  '101-middle-teak': { base: '#ad5722', light: 'rgba(255, 220, 164, .25)', shadow: 'rgba(74, 28, 6, .43)', edge: 'rgba(95, 41, 13, .76)' },
-  '101-large-coffee': { base: '#1f1e20', light: 'rgba(220, 215, 213, .15)', shadow: 'rgba(1, 1, 1, .60)', edge: 'rgba(12, 10, 11, .90)' },
-  '101-large-green': { base: '#4d8c60', light: 'rgba(224, 255, 203, .24)', shadow: 'rgba(11, 55, 25, .43)', edge: 'rgba(23, 74, 41, .78)' },
-  '101-large-red': { base: '#79322e', light: 'rgba(255, 220, 195, .23)', shadow: 'rgba(52, 12, 10, .44)', edge: 'rgba(67, 23, 19, .78)' },
-  '101-large-purple': { base: '#62536e', light: 'rgba(242, 224, 255, .24)', shadow: 'rgba(35, 23, 46, .44)', edge: 'rgba(47, 34, 60, .80)' },
-  '101-large-teak': { base: '#bd7b26', light: 'rgba(255, 230, 170, .26)', shadow: 'rgba(79, 41, 6, .42)', edge: 'rgba(104, 61, 14, .77)' },
-  '101-large-blue': { base: '#4e8790', light: 'rgba(211, 251, 255, .23)', shadow: 'rgba(10, 48, 57, .45)', edge: 'rgba(24, 70, 76, .79)' },
-  '101-large-plain': { base: '#d8b954', light: 'rgba(255, 252, 203, .33)', shadow: 'rgba(99, 77, 14, .31)', edge: 'rgba(130, 104, 24, .66)' },
-  '102-black': { base: '#141414', light: 'rgba(226, 231, 229, .16)', shadow: 'rgba(0, 0, 0, .64)', edge: 'rgba(6, 6, 6, .92)' },
-  'carved-test-1': { base: '#b6822c', light: 'rgba(255, 239, 172, .38)', shadow: 'rgba(71, 38, 6, .47)', edge: 'rgba(93, 54, 12, .84)' },
-  'carved-test-2': { base: '#523534', light: 'rgba(232, 206, 202, .24)', shadow: 'rgba(31, 15, 15, .53)', edge: 'rgba(48, 27, 27, .88)' }
+// 小框的貼圖本身已含銀白內線；其餘框型由程式補上內緣的細邊與陰影。
+const frameProfileHasLip = new Set(['101-small-coffee', '101-small-teak', '101-small-red']);
+const frameBaseColors = {
+  '101-small-coffee': '#463f3a', '101-small-teak': '#a2713f', '101-small-red': '#7e3a38',
+  '101-middle-red': '#7a2219', '101-middle-coffee': '#1f140f', '101-middle-teak': '#9f4d24',
+  '101-large-coffee': '#262427', '101-large-green': '#5f9a72', '101-large-red': '#6f3c3c',
+  '101-large-purple': '#665a78', '101-large-teak': '#b07434', '101-large-blue': '#4f8186',
+  '101-large-plain': '#efe08a', '102-black': '#0f0e0e', 'carved-test-1': '#9c7432', 'carved-test-2': '#4d3233'
 };
 
 const frameTextures = Object.fromEntries(Object.entries(frameTextureSources).map(([frame, source]) => {
   const texture = new Image();
+  texture.decoding = 'async';
   texture.src = `${source}?v=${frameTextureRevision}`;
   return [frame, texture];
 }));
+
+const PREVIEW_SHADOW_PAD = 44;
 
 function drawTexturedFramePreview() {
   if (!previewFrame || !texturePreviewCanvas || !texturePreviewContext) return;
@@ -81,7 +68,6 @@ function drawTexturedFramePreview() {
   const selected = document.querySelector('.frame-option.is-selected');
   const selectedFrame = selected?.dataset.frame;
   const frameTexture = frameTextures[selectedFrame];
-  const palette = frameTexturePalettes[selectedFrame] || frameTexturePalettes['101-small-red'];
   const usesRealTexture = Boolean(frameTexture?.complete && frameTexture.naturalWidth > 0);
   if (!usesRealTexture) {
     texturePreviewCanvas.hidden = true;
@@ -89,112 +75,252 @@ function drawTexturedFramePreview() {
     return;
   }
 
-  const rect = previewFrame.getBoundingClientRect();
-  if (rect.width < 1 || rect.height < 1) return;
+  previewFrame.classList.add('is-texture-preview');
+  const frameStyle = getComputedStyle(previewFrame);
+  const width = previewFrame.offsetWidth;
+  const height = previewFrame.offsetHeight;
+  if (width < 1 || height < 1) return;
+  const borderLeft = Number.parseFloat(frameStyle.borderLeftWidth) || 0;
+  const borderTop = Number.parseFloat(frameStyle.borderTopWidth) || 0;
+
+  // 畫布比框大一圈，讓掛在牆上的投影不會被切掉。
+  const pad = PREVIEW_SHADOW_PAD;
+  const cssWidth = width + pad * 2;
+  const cssHeight = height + pad * 2;
+  Object.assign(texturePreviewCanvas.style, {
+    inset: 'auto',
+    left: `${-borderLeft - pad}px`,
+    top: `${-borderTop - pad}px`,
+    width: `${cssWidth}px`,
+    height: `${cssHeight}px`
+  });
 
   const deviceScale = Math.min(window.devicePixelRatio || 1, 2);
-  const canvasWidth = Math.round(rect.width * deviceScale);
-  const canvasHeight = Math.round(rect.height * deviceScale);
+  const canvasWidth = Math.round(cssWidth * deviceScale);
+  const canvasHeight = Math.round(cssHeight * deviceScale);
   if (texturePreviewCanvas.width !== canvasWidth || texturePreviewCanvas.height !== canvasHeight) {
     texturePreviewCanvas.width = canvasWidth;
     texturePreviewCanvas.height = canvasHeight;
   }
-
   texturePreviewCanvas.hidden = false;
-  previewFrame.classList.add('is-texture-preview');
 
   const ctx = texturePreviewContext;
-  const width = rect.width;
-  const height = rect.height;
+  ctx.setTransform(deviceScale, 0, 0, deviceScale, 0, 0);
+  ctx.clearRect(0, 0, cssWidth, cssHeight);
+  ctx.translate(pad, pad);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+
   const frameSize = Math.max(9, Number.parseFloat(previewFrame.style.getPropertyValue('--frame-size')) || 18);
+  const faceMm = Number(selected?.dataset.width) || 21;
+  const depthMm = Number(selected?.dataset.height) || 14;
+  const pxPerMm = frameSize / faceMm;
+  const depth = Math.max(3, depthMm * pxPerMm);
+  const base = frameBaseColors[selectedFrame] || '#5a3a2e';
+  const innerX = frameSize;
+  const innerY = frameSize;
   const innerWidth = width - frameSize * 2;
   const innerHeight = height - frameSize * 2;
-  ctx.setTransform(deviceScale, 0, 0, deviceScale, 0, 0);
-  ctx.clearRect(0, 0, width, height);
 
-  const paintStrip = (points, rotation, shadeStart, shadeEnd) => {
-    ctx.save();
-    ctx.beginPath();
-    ctx.moveTo(points[0][0], points[0][1]);
-    points.slice(1).forEach(([x, y]) => ctx.lineTo(x, y));
-    ctx.closePath();
-    ctx.clip();
-    ctx.save();
-    ctx.translate(width / 2, height / 2);
-    ctx.rotate(rotation);
-    const texture = ctx.createPattern(frameTexture, 'repeat');
-    ctx.fillStyle = texture || palette.base;
-    // 將原始框條照片的完整面寬縮放到目前選取框型的面寬，
-    // 保留木紋與雕紋的實際比例，不把紋路拉成單色平面。
-    const textureScale = Math.max(.08, frameSize / frameTexture.naturalHeight);
-    const textureSpan = Math.max(width, height) * 2 / textureScale;
-    ctx.scale(textureScale, textureScale);
-    ctx.fillRect(-textureSpan, -textureSpan, textureSpan * 2, textureSpan * 2);
-    ctx.restore();
-    const gradient = ctx.createLinearGradient(shadeStart[0], shadeStart[1], shadeEnd[0], shadeEnd[1]);
-    gradient.addColorStop(0, palette.light);
-    gradient.addColorStop(.45, 'rgba(255,255,255,0)');
-    gradient.addColorStop(1, palette.shadow);
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0, 0, width, height);
-    ctx.restore();
-
-    ctx.save();
-    ctx.beginPath();
-    ctx.moveTo(points[0][0], points[0][1]);
-    points.slice(1).forEach(([x, y]) => ctx.lineTo(x, y));
-    ctx.closePath();
-    ctx.strokeStyle = palette.edge;
-    ctx.lineWidth = 1;
-    ctx.stroke();
-    ctx.restore();
-  };
-
+  // 1. 牆面投影：一層貼牆的接觸陰影，加一層依框厚度放大的柔和落影（光從左上方來）。
   ctx.save();
-  ctx.shadowColor = 'rgba(55, 37, 25, .36)';
-  ctx.shadowBlur = 18;
-  ctx.shadowOffsetY = 10;
-  ctx.fillStyle = palette.base;
+  ctx.fillStyle = base;
+  ctx.shadowColor = 'rgba(38, 26, 17, .46)';
+  ctx.shadowBlur = 12 + depth * 1.3;
+  ctx.shadowOffsetX = depth * .22;
+  ctx.shadowOffsetY = 6 + depth * .7;
+  ctx.fillRect(0, 0, width, height);
+  ctx.shadowColor = 'rgba(30, 20, 12, .42)';
+  ctx.shadowBlur = 3;
+  ctx.shadowOffsetX = .5;
+  ctx.shadowOffsetY = 1.5;
   ctx.fillRect(0, 0, width, height);
   ctx.restore();
 
-  ctx.fillStyle = '#faf9f6';
-  ctx.fillRect(frameSize, frameSize, innerWidth, innerHeight);
-  if (previewArtworkImage && !previewArtworkImage.hidden && previewArtworkImage.complete && previewArtworkImage.naturalWidth > 0) {
+  // 2. 作品：依作品比例完整放進框內，不拉伸、不變形。
+  ctx.fillStyle = '#f6f3ec';
+  ctx.fillRect(innerX, innerY, innerWidth, innerHeight);
+  const hasArtwork = previewArtworkImage && !previewArtworkImage.hidden && previewArtworkImage.complete && previewArtworkImage.naturalWidth > 0;
+  if (hasArtwork) {
     const imageRatio = previewArtworkImage.naturalWidth / previewArtworkImage.naturalHeight;
     const targetRatio = innerWidth / innerHeight;
     let drawWidth = innerWidth;
     let drawHeight = innerHeight;
     if (imageRatio > targetRatio) drawHeight = innerWidth / imageRatio;
     else drawWidth = innerHeight * imageRatio;
-    const drawX = frameSize + (innerWidth - drawWidth) / 2;
-    const drawY = frameSize + (innerHeight - drawHeight) / 2;
+    const drawX = innerX + (innerWidth - drawWidth) / 2;
+    const drawY = innerY + (innerHeight - drawHeight) / 2;
     ctx.drawImage(previewArtworkImage, drawX, drawY, drawWidth, drawHeight);
   } else {
     ctx.fillStyle = '#8c8175';
     ctx.textAlign = 'center';
-    ctx.font = '500 15px "Noto Serif TC", serif';
+    ctx.font = `500 ${Math.max(11, Math.min(15, innerWidth / 18))}px "Noto Serif TC", serif`;
     ctx.fillText('你的作品會顯示在這裡', width / 2, height / 2 - 2);
-    ctx.font = '10px "Noto Sans TC", sans-serif';
+    ctx.font = `${Math.max(9, Math.min(10, innerWidth / 26))}px "Noto Sans TC", sans-serif`;
     ctx.fillStyle = '#9b9187';
-    ctx.fillText('先上傳一張照片或作品圖', width / 2, height / 2 + 20);
+    ctx.fillText('先上傳一張照片或作品圖', width / 2, height / 2 + 18);
   }
 
-  paintStrip([[0, 0], [width, 0], [width - frameSize, frameSize], [frameSize, frameSize]], 0, [0, 0], [0, frameSize]);
-  paintStrip([[width, 0], [width, height], [width - frameSize, height - frameSize], [width - frameSize, frameSize]], Math.PI / 2, [width, 0], [width - frameSize, 0]);
-  paintStrip([[width, height], [0, height], [frameSize, height - frameSize], [width - frameSize, height - frameSize]], 0, [0, height], [0, height - frameSize]);
-  paintStrip([[0, height], [0, 0], [frameSize, frameSize], [frameSize, height - frameSize]], Math.PI / 2, [0, 0], [frameSize, 0]);
+  // 3. 框條厚度投在作品上的內陰影：上緣與左緣較深，下緣與右緣只有一點點。
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(innerX, innerY, innerWidth, innerHeight);
+  ctx.clip();
+  const shadowReach = Math.min(Math.max(4, depth * .75), Math.min(innerWidth, innerHeight) / 4);
+  const innerShadow = (x0, y0, x1, y1, alpha) => {
+    const g = ctx.createLinearGradient(x0, y0, x1, y1);
+    g.addColorStop(0, `rgba(25, 17, 10, ${alpha})`);
+    g.addColorStop(.35, `rgba(25, 17, 10, ${alpha * .35})`);
+    g.addColorStop(1, 'rgba(25, 17, 10, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(innerX, innerY, innerWidth, innerHeight);
+  };
+  innerShadow(0, innerY, 0, innerY + shadowReach, .55);
+  innerShadow(innerX, 0, innerX + shadowReach * .8, 0, .40);
+  innerShadow(innerX + innerWidth, 0, innerX + innerWidth - shadowReach * .35, 0, .12);
+  innerShadow(0, innerY + innerHeight, 0, innerY + innerHeight - shadowReach * .3, .10);
+  // 玻璃的淡淡反光。
+  const glass = ctx.createLinearGradient(innerX, innerY, innerX + innerWidth, innerY + innerHeight);
+  glass.addColorStop(0, 'rgba(255,255,255,.10)');
+  glass.addColorStop(.28, 'rgba(255,255,255,.02)');
+  glass.addColorStop(.5, 'rgba(255,255,255,0)');
+  glass.addColorStop(.62, 'rgba(255,255,255,.05)');
+  glass.addColorStop(.7, 'rgba(255,255,255,0)');
+  ctx.fillStyle = glass;
+  ctx.fillRect(innerX, innerY, innerWidth, innerHeight);
+  ctx.restore();
 
-  ctx.strokeStyle = 'rgba(255, 244, 223, .76)';
-  ctx.lineWidth = 1.3;
-  ctx.strokeRect(frameSize + .65, frameSize + .65, innerWidth - 1.3, innerHeight - 1.3);
-  ctx.strokeStyle = 'rgba(57, 24, 17, .72)';
+  // 4. 四支框條：45 度斜接，木紋沿各自方向延伸，外緣朝外。
+  const textureScale = frameSize / frameTexture.naturalHeight;
+  const pattern = ctx.createPattern(frameTexture, 'repeat-x');
+  const sides = [
+    { // 上
+      points: [[0, 0], [width, 0], [width - frameSize, frameSize], [frameSize, frameSize]],
+      origin: [0, 0], rotation: 0, length: width, offset: .13, light: 'rgba(255, 250, 240, .07)'
+    },
+    { // 右
+      points: [[width, 0], [width, height], [width - frameSize, height - frameSize], [width - frameSize, frameSize]],
+      origin: [width, 0], rotation: Math.PI / 2, length: height, offset: .58, light: 'rgba(0, 0, 0, .10)'
+    },
+    { // 下
+      points: [[width, height], [0, height], [frameSize, height - frameSize], [width - frameSize, height - frameSize]],
+      origin: [width, height], rotation: Math.PI, length: width, offset: .31, light: 'rgba(0, 0, 0, .17)'
+    },
+    { // 左
+      points: [[0, height], [0, 0], [frameSize, frameSize], [frameSize, height - frameSize]],
+      origin: [0, height], rotation: -Math.PI / 2, length: height, offset: .82, light: 'rgba(255, 250, 240, .02)'
+    }
+  ];
+  const tracePolygon = (points) => {
+    ctx.beginPath();
+    ctx.moveTo(points[0][0], points[0][1]);
+    points.slice(1).forEach(([x, y]) => ctx.lineTo(x, y));
+    ctx.closePath();
+  };
+  sides.forEach((side) => {
+    ctx.save();
+    tracePolygon(side.points);
+    ctx.clip();
+    ctx.fillStyle = base;
+    ctx.fillRect(-1, -1, width + 2, height + 2);
+    ctx.save();
+    ctx.translate(side.origin[0], side.origin[1]);
+    ctx.rotate(side.rotation);
+    ctx.scale(textureScale, textureScale);
+    const tileWidth = frameTexture.naturalWidth;
+    ctx.translate(-tileWidth * side.offset, 0);
+    ctx.fillStyle = pattern || base;
+    ctx.fillRect(0, 0, (side.length / textureScale) + tileWidth * 2, frameTexture.naturalHeight);
+    ctx.restore();
+    // 各邊受光不同：上、左亮，右、下暗，像門市照片裡的實物。
+    ctx.fillStyle = side.light;
+    ctx.fillRect(-1, -1, width + 2, height + 2);
+    ctx.restore();
+  });
+
+  // 5. 斜接縫：一條細暗線加一點反光。
+  const miters = [
+    [[0, 0], [frameSize, frameSize]],
+    [[width, 0], [width - frameSize, frameSize]],
+    [[width, height], [width - frameSize, height - frameSize]],
+    [[0, height], [frameSize, height - frameSize]]
+  ];
+  ctx.save();
+  ctx.lineCap = 'round';
+  miters.forEach(([a, b]) => {
+    ctx.strokeStyle = 'rgba(12, 6, 3, .42)';
+    ctx.lineWidth = .9;
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255, 248, 235, .10)';
+    ctx.lineWidth = .6;
+    ctx.beginPath(); ctx.moveTo(a[0] + .8, a[1]); ctx.lineTo(b[0] + .8, b[1]); ctx.stroke();
+  });
+  ctx.restore();
+
+  // 6. 外緣倒角：最外圈一條暗邊，上、左再壓一條細亮線。
+  ctx.save();
+  ctx.strokeStyle = 'rgba(15, 9, 5, .62)';
   ctx.lineWidth = 1;
   ctx.strokeRect(.5, .5, width - 1, height - 1);
+  ctx.strokeStyle = 'rgba(255, 250, 240, .20)';
+  ctx.beginPath();
+  ctx.moveTo(1.5, height - 2); ctx.lineTo(1.5, 1.5); ctx.lineTo(width - 2, 1.5);
+  ctx.stroke();
+  ctx.restore();
+
+  // 7. 內緣：門市照片裡 101、102 框靠作品那一圈都有一道銀白色的內線。
+  //    小框的貼圖已經含這道線；其他框型依實際約 1.8 mm 的寬度畫上去。
+  ctx.save();
+  if (!frameProfileHasLip.has(selectedFrame)) {
+    const lip = Math.max(1.6, 1.8 * pxPerMm);
+    const ringPath = (grow) => {
+      ctx.beginPath();
+      ctx.rect(innerX - grow, innerY - grow, innerWidth + grow * 2, innerHeight + grow * 2);
+      ctx.rect(innerX, innerY, innerWidth, innerHeight);
+    };
+    // 銀白內線（上、左稍亮，下、右稍暗）
+    ringPath(lip);
+    const lipShade = ctx.createLinearGradient(innerX - lip, innerY - lip, innerX + innerWidth + lip, innerY + innerHeight + lip);
+    lipShade.addColorStop(0, '#f7f6f1');
+    lipShade.addColorStop(.5, '#e3e4e0');
+    lipShade.addColorStop(1, '#b9bcba');
+    ctx.fillStyle = lipShade;
+    ctx.fill('evenodd');
+    // 內線外側與框面交界的細暗縫
+    ctx.strokeStyle = 'rgba(15, 9, 5, .55)';
+    ctx.lineWidth = .8;
+    ctx.strokeRect(innerX - lip - .4, innerY - lip - .4, innerWidth + lip * 2 + .8, innerHeight + lip * 2 + .8);
+    // 內線中間一道很細的灰線，讓它像照片裡有階梯的銀邊
+    if (lip >= 2.6) {
+      ctx.strokeStyle = 'rgba(90, 92, 90, .45)';
+      ctx.lineWidth = .6;
+      const mid = lip * .45;
+      ctx.strokeRect(innerX - mid, innerY - mid, innerWidth + mid * 2, innerHeight + mid * 2);
+    }
+  }
+  ctx.strokeStyle = 'rgba(20, 12, 6, .6)';
+  ctx.lineWidth = .8;
+  ctx.strokeRect(innerX + .4, innerY + .4, innerWidth - .8, innerHeight - .8);
+  ctx.restore();
 }
 
 Object.values(frameTextures).forEach((texture) => texture.addEventListener('load', drawTexturedFramePreview));
-previewArtworkImage?.addEventListener('load', drawTexturedFramePreview);
+let fitArtworkSizeOnLoad = false;
+previewArtworkImage?.addEventListener('load', () => {
+  // 第一次載入照片時，保留目前的寬度，把高度換成照片本身的比例，
+  // 讓框內開口跟照片一樣比例，照片不會被拉伸也不會留大片空白。
+  if (fitArtworkSizeOnLoad && artworkWidthInput && artworkHeightInput && previewArtworkImage.naturalWidth > 0) {
+    fitArtworkSizeOnLoad = false;
+    const widthCm = clampArtworkDimension(artworkWidthInput, 40);
+    const ratio = previewArtworkImage.naturalHeight / previewArtworkImage.naturalWidth;
+    const fittedHeight = Math.min(200, Math.max(5, Math.round(widthCm * ratio * 10) / 10));
+    artworkHeightInput.value = String(fittedHeight);
+    if (uploadStatus) uploadStatus.textContent += `　已依照片比例把高度設為 ${formatCentimeters(fittedHeight)} cm，可再自行修改。`;
+    updatePreviewDimensions();
+    return;
+  }
+  drawTexturedFramePreview();
+});
 
 menuButton?.addEventListener('click', () => {
   const isOpen = mainNav.classList.toggle('open');
@@ -321,6 +447,7 @@ artworkUpload?.addEventListener('change', () => {
   if (!file) return;
   if (previewImageUrl) URL.revokeObjectURL(previewImageUrl);
   previewImageUrl = URL.createObjectURL(file);
+  fitArtworkSizeOnLoad = true;
   previewArtworkImage.src = previewImageUrl;
   previewArtworkImage.hidden = false;
   previewPlaceholder.hidden = true;

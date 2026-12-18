@@ -160,7 +160,7 @@ h2 { font-size: clamp(30px, 3.25vw, 47px); line-height: 1.45; }
 /* 101 小紅先採用真實框條照片的平鋪材質，畫布依作品尺寸即時重繪四邊框條。 */
 .texture-preview-canvas { position: absolute; z-index: 20; inset: 0; display: block; width: 100%; height: 100%; }
 .texture-preview-canvas[hidden] { display: none; }
-.preview-frame.is-texture-preview { padding: 0; background: transparent; box-shadow: none; }
+.preview-frame.is-texture-preview { padding: 0; background: transparent; box-shadow: none; transition: none; }
 .preview-frame.is-texture-preview::before, .preview-frame.is-texture-preview::after { display: none; }
 .preview-frame.is-texture-preview > :not(.texture-preview-canvas) { visibility: hidden; }
 /* 預覽框的四個實體面：讓木紋、倒角、內唇與雕花不只是一片色塊。 */
