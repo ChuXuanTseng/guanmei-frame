@@ -358,7 +358,7 @@ export function createFramePreview3D(THREE, options) {
         const y0 = Math.floor(h * 0.03); const y1 = Math.max(y0 + 1, Math.floor(h * 0.06));
         for (let y = y0; y < y1; y += 1) for (let x = 0; x < w; x += 7) { const i = (y * w + x) * 4; r += data[i]; g += data[i + 1]; b += data[i + 2]; n += 1; }
       }
-      const k = 0.78 / (255 * Math.max(1, n));
+      const k = 0.9 / (255 * Math.max(1, n));
       return new THREE.Color().setRGB(r * k, g * k, b * k, THREE.SRGBColorSpace);
     } catch (error) {
       return new THREE.Color(0x6f6457);
