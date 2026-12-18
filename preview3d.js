@@ -1,7 +1,7 @@
 // 冠美相框｜把 3D 框接到網頁上的即時預覽區。
 // 先照常顯示 2D 預覽；瀏覽器支援 WebGL、預覽區快捲到畫面時才載入 three.js，
 // 木紋貼圖載好後才換成 3D，失敗就一直維持 2D，不會讓預覽區空白。
-const REV = '20261218-3d1';
+const REV = '20261218-3d2';
 
 const stage = document.querySelector('#preview-stage');
 const frameEl = document.querySelector('#preview-frame');
@@ -181,6 +181,7 @@ async function start() {
   canvas.addEventListener('webglcontextrestored', () => request());
 
   preview.onChange(request);
+  setTimeout(() => preview.preloadAll(), 1500);
   new ResizeObserver(request).observe(stage);
   window.guanmeiPreview3D = { sync: request };
   request();

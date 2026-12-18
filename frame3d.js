@@ -396,9 +396,18 @@ export function createFramePreview3D(THREE, options) {
     hasGrain: (frameId) => Boolean(GRAIN_FRAMES[frameId]),
     isReady: () => Boolean(state.frameId && grainCache.get(state.frameId)?.ready),
     onChange(fn) { onChange = fn; },
+    // 先在背景把所有框型的木紋載好，之後點哪一個都能馬上換
+    preloadAll() { Object.keys(GRAIN_FRAMES).forEach((id) => grainMaterial(id)); },
     update(next) {
       const prev = { ...state };
       Object.assign(state, next);
+      // 換框型時，新框的木紋還沒載好就先留著舊框，等載好再換，避免中間閃一個白框
+      const want = state.frameId;
+      if (want && prev.frameId && want !== prev.frameId && grainCache.get(prev.frameId)?.ready && !grainMaterial(want).ready && !grainCache.get(want).failed) {
+        state.frameId = prev.frameId;
+        state.faceMm = prev.faceMm;
+        state.depthMm = prev.depthMm;
+      }
       const geomChanged = prev.frameId !== state.frameId || prev.faceMm !== state.faceMm || prev.depthMm !== state.depthMm || prev.artW !== state.artW || prev.artH !== state.artH;
       const imgChanged = prev.imageKey !== state.imageKey || prev.artW !== state.artW || prev.artH !== state.artH || !artTex;
       if (imgChanged) drawArtwork();
