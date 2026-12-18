@@ -11,27 +11,44 @@
   const labelText = picker.querySelector('.picker-label span');
   const labelHint = picker.querySelector('.picker-label p');
   const fullLabel = [labelText?.textContent, labelHint?.textContent];
-  const itemOf = new Map();
-
-  options.querySelectorAll('.frame-option').forEach((option) => {
+  const matches = (option, item) => {
     const code = option.dataset.code || '';
-    const item = items.find((entry) => code === entry.match || code.startsWith(`${entry.match}・`));
-    if (!item) return;
-    itemOf.set(option, item);
-    option.classList.add('is-standard-item');
+    return code === item.match || code.startsWith(`${item.match}・`);
+  };
+  const allOptions = [...options.querySelectorAll('.frame-option')];
+  const usable = items.filter((item) => allOptions.some((option) => matches(option, item)));
+  if (!usable.length) return;
+  let active = usable[0];
+  const tags = new Map();
+  allOptions.forEach((option) => {
+    if (!usable.some((item) => matches(option, item))) return;
     const tag = document.createElement('span');
     tag.className = 'frame-standard-tag';
-    tag.textContent = `${item.w} × ${item.h} 公分 · ${item.price} 元`;
     option.append(tag);
+    tags.set(option, tag);
   });
-  if (!itemOf.size) return;
+  // itemOf：目前選的尺寸可以用的框
+  const itemOf = { has: (option) => !!option && tags.has(option) && matches(option, active), get: (option) => (itemOf.has(option) ? active : null), keys: () => [...tags.keys()].filter((option) => matches(option, active)) };
 
   const bar = document.createElement('div');
   bar.className = 'standard-bar';
-  bar.innerHTML = '<ul class="standard-list">' + items.map((item) => `<li><b>${item.match}</b><span>${item.w} × ${item.h} 公分</span><em>${item.price} 元</em></li>`).join('') + '</ul>'
+  bar.innerHTML = '<div class="standard-list" role="group" aria-label="選擇制式尺寸">' + usable.map((item, index) => `<button type="button" class="standard-size" data-index="${index}" aria-pressed="false"><b>${item.w} × ${item.h} 公分</b><em>${item.price} 元</em><span>${item.match}</span></button>`).join('') + '</div>'
     + '<button class="button standard-more" type="button">需要其他尺寸或框款 <span>→</span></button>'
     + '<button class="text-link standard-back" type="button">← 回到制式尺寸</button>';
   picker.querySelector('.picker-label').after(bar);
+
+  function showActive() {
+    bar.querySelectorAll('.standard-size').forEach((button) => {
+      const on = usable[Number(button.dataset.index)] === active;
+      button.classList.toggle('is-active', on);
+      button.setAttribute('aria-pressed', String(on));
+    });
+    tags.forEach((tag, option) => {
+      const on = matches(option, active);
+      option.classList.toggle('is-standard-item', on);
+      tag.textContent = `${active.w} × ${active.h} 公分 · ${active.price} 元`;
+    });
+  }
 
   const standardValue = (item) => `制式 ${item.w} × ${item.h} 公分（${item.match}，${item.price} 元）`;
 
@@ -58,12 +75,13 @@
     if (labelText) labelText.textContent = standard ? '制式尺寸・可直接下單' : fullLabel[0];
     if (labelHint) labelHint.textContent = standard ? '固定尺寸與價格，選顏色就能預覽' : fullLabel[1];
     if (standard) {
+      showActive();
       const plainTab = document.querySelector('.frame-filter-button[data-frame-filter="plain"]');
       if (plainTab && !plainTab.classList.contains('is-active')) plainTab.click();
       const search = document.querySelector('#frame-search');
       if (search && search.value) { search.value = ''; search.dispatchEvent(new Event('input', { bubbles: true })); }
       const selected = options.querySelector('.frame-option.is-selected');
-      const target = itemOf.has(selected) ? selected : [...itemOf.keys()].find((option) => !option.hidden) || [...itemOf.keys()][0];
+      const target = itemOf.has(selected) ? selected : itemOf.keys().find((option) => !option.hidden) || itemOf.keys()[0];
       if (target !== selected) target.click();
       applyItem(target);
     } else if (sizeSelect?.selectedOptions[0]?.dataset.standard) {
@@ -77,6 +95,9 @@
   options.addEventListener('click', (event) => {
     const option = event.target.closest('.frame-option');
     if (option) setTimeout(() => applyItem(option), 0);
+  });
+  bar.querySelectorAll('.standard-size').forEach((button) => {
+    button.addEventListener('click', () => { active = usable[Number(button.dataset.index)]; setMode(true); });
   });
   bar.querySelector('.standard-more').addEventListener('click', () => setMode(false));
   bar.querySelector('.standard-back').addEventListener('click', () => setMode(true));

@@ -97,3 +97,10 @@ html.has-frame-lightbox { overflow: hidden; }
 .order-form.is-standard-order label:has(> select[name="size"]) { display: none; }
 .order-form.is-standard-order .form-row:has(select[name="size"]) { grid-template-columns: 1fr; }
 .order-form.is-standard-order .cart-form-note { margin: 0 0 17px; }
+
+/* 制式尺寸：多個尺寸可以切換 */
+.standard-size { display: flex; align-items: baseline; gap: 10px; padding: 9px 14px; border: 1px solid #d5c8ba; background: #fffdf9; font-size: 13px; color: #514a42; cursor: pointer; }
+.standard-size b { font-weight: 600; color: #2f2a25; }
+.standard-size em { font-style: normal; font-weight: 600; color: #a0623f; }
+.standard-size span { font-size: 11px; color: #80786f; }
+.standard-size.is-active { border-color: #a0623f; box-shadow: inset 0 0 0 1px #a0623f; background: #f7ede6; }
