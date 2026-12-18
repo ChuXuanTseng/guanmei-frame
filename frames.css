@@ -52,3 +52,20 @@ html.has-frame-lightbox { overflow: hidden; }
 .success-message .line-qr-short { margin: 0 auto 6px; font-size: 10px; color: #a0623f; }
 .line-qr-box .line-copy { margin-top: 4px; font-size: 11px; }
 .success-message .button-line[hidden] { display: none; }
+
+/* 制式尺寸：預覽區先只列可直接下單的框 */
+.standard-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 12px 0 14px; }
+.standard-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; flex: 1 1 260px; }
+.standard-list li { display: flex; align-items: baseline; gap: 10px; padding: 8px 14px; border: 1px solid #d5c8ba; background: #fffdf9; font-size: 13px; color: #514a42; }
+.standard-list b { font-weight: 600; color: #2f2a25; }
+.standard-list em { font-style: normal; font-weight: 600; color: #a0623f; }
+.standard-more { padding: 11px 18px; font-size: 13px; color: #fff; background: #2f2a25; border: 0; cursor: pointer; }
+.standard-back { font-size: 12px; }
+.frame-standard-tag { display: none; }
+.frame-picker.is-standard .frame-filter,
+.frame-picker.is-standard .frame-tools,
+.frame-picker.is-standard .standard-back,
+.frame-picker.is-standard .frame-option:not(.is-standard-item) { display: none !important; }
+.frame-picker:not(.is-standard) .standard-list,
+.frame-picker:not(.is-standard) .standard-more { display: none; }
+.frame-picker.is-standard .frame-standard-tag { display: block; margin-top: 4px; font-size: 10px; color: #a0623f; }
