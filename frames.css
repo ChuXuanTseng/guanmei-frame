@@ -104,3 +104,6 @@ html.has-frame-lightbox { overflow: hidden; }
 .standard-size em { font-style: normal; font-weight: 600; color: #a0623f; }
 .standard-size span { font-size: 11px; color: #80786f; }
 .standard-size.is-active { border-color: #a0623f; box-shadow: inset 0 0 0 1px #a0623f; background: #f7ede6; }
+.frame-picker.is-standard { display: block; }
+.frame-picker.is-standard .picker-label { margin-bottom: 4px; }
+.frame-picker.is-standard .frame-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); max-height: none; margin-top: 4px; }
