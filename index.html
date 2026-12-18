@@ -11,7 +11,7 @@
     <!-- 部署 Google Apps Script 後，將 /exec 網址貼入 content；網址本身不是密碼。 -->
     <meta name="guanmei-order-notification-endpoint" content="" />
     <link rel="stylesheet" href="styles.css?v=20260810-1605-service-order" />
-    <link rel="stylesheet" href="frames.css?v=20261218-sharp6" />
+    <link rel="stylesheet" href="frames.css?v=20261218-line1" />
   </head>
   <body>
     <a class="skip-link" href="#order">直接前往下單表單</a>
@@ -274,7 +274,7 @@
             </div>
             <label class="full-width">補充需求 <textarea name="note" rows="3" placeholder="例如：作品實際尺寸、希望使用的顏色、預算或送禮日期…"></textarea></label>
             <label class="privacy"><input required type="checkbox" name="privacy" /><span>我同意冠美相框依本次詢價目的使用我的聯絡資訊。</span></label>
-            <button class="button button-cream submit-button" type="submit">送出詢價單 <span>→</span></button>
+            <button class="button button-cream submit-button" type="submit">詢問或報價（用 LINE 傳送）<span>→</span></button>
             <p class="form-footnote">送出後我們會主動與您確認需求，正式製作前皆會先提供報價。</p>
           </form>
           <div class="success-message" id="success-message" hidden aria-live="polite"><span>✓</span><h3>詢價單已建立</h3><p>感謝您的填寫！您的詢價編號是 <b id="quote-number"></b>。</p><p class="subtle">請按下方按鈕開啟冠美官方 LINE；系統會帶入本次詢價內容。請再於 LINE 完成送出，方便我們一對一回覆。</p><a class="button button-line" id="send-order-line" href="https://line.me/R/ti/p/%40gmgm" target="_blank" rel="noopener noreferrer">傳送詢價單到官方 LINE <span>↗</span></a><p class="line-send-note" id="line-send-note">若尚未加入好友，LINE 會先請你加入冠美相框；請再於 LINE 完成送出，方便我們一對一回覆。</p><button class="text-link" id="new-order" type="button">再填一份詢價單 <span>→</span></button></div>
@@ -284,10 +284,12 @@
 
     <footer class="site-footer section-shell"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><b></b></span><span>冠美相框<small>GUAN MEI FRAME</small></span></a><p>把美好留在眼前，把故事留在心裡。</p><a href="#top" class="back-top">回到頂端 ↑</a></footer>
     <a class="line-float" href="https://line.me/R/ti/p/@gmgm" target="_blank" rel="noopener noreferrer" aria-label="掃描 QR Code 或開啟冠美相框官方 LINE（@gmgm）"><img src="assets/line-qr.png" alt="冠美相框官方 LINE QR Code" /><span><b>官方 LINE</b><small>@gmgm</small><em>點擊立即加入</em></span></a>
-    <script src="assets/frames/catalog.js?v=20261218-sharp6"></script>
-    <script src="assets/frames/hd.js?v=20261218-sharp6"></script>
-    <script src="frames-extra.js?v=20261218-sharp6"></script>
-    <script src="script.js?v=20261218-sharp6"></script>
-    <script type="module" src="preview3d.js?v=20261218-sharp6"></script>
+    <script src="assets/frames/catalog.js?v=20261218-line1"></script>
+    <script src="assets/frames/hd.js?v=20261218-line1"></script>
+    <script src="frames-extra.js?v=20261218-line1"></script>
+    <script src="script.js?v=20261218-line1"></script>
+    <script src="vendor/qrcode.js?v=20261218-line1"></script>
+    <script src="line-send.js?v=20261218-line1"></script>
+    <script type="module" src="preview3d.js?v=20261218-line1"></script>
   </body>
 </html>

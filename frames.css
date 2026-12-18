@@ -43,3 +43,11 @@ html.has-frame-lightbox { overflow: hidden; }
 /* 框內留白（卡紙）寬度 */
 .preview-mat-controls { border-top: 0; padding-top: 12px; }
 .preview-mat-controls .mat-range { flex: 1 1 120px; min-width: 100px; width: auto; padding: 0; border: 0; background: transparent; accent-color: var(--clay); }
+
+/* 電腦版：用 QR code 把詢價單帶到手機 LINE */
+.line-qr-box { margin: 18px auto 0; max-width: 360px; text-align: center; }
+.line-qr-box[hidden] { display: none; }
+.line-qr-canvas { display: block; width: min(100%, 340px); height: auto; margin: 0 auto; border: 1px solid #e6ded4; background: #fff; image-rendering: pixelated; }
+.success-message .line-qr-caption { margin: 12px auto 6px; font-size: 12px; line-height: 1.7; }
+.success-message .line-qr-short { margin: 0 auto 6px; font-size: 10px; color: #a0623f; }
+.line-qr-box .line-copy { margin-top: 4px; font-size: 11px; }

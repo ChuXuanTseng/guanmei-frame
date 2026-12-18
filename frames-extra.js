@@ -1,11 +1,11 @@
 // 冠美相框｜型錄框條清單、型號搜尋與「看細節」放大檢視。
 // 這個檔案要排在 script.js 前面：先把型錄款式的按鈕放進選框區，script.js 再一起綁定點選。
 (() => {
-  const REV = '20261218-sharp6';
+  const REV = '20261218-line1';
   const list = window.GUANMEI_FRAMES || [];
   const index = Object.fromEntries(list.map((row) => [row[0], row]));
   window.guanmeiFrameIndex = index;
-  window.guanmeiGrainUrl = (id) => `assets/frames/grain/${id}-grain.jpg?v=20261218-sharp6`;
+  window.guanmeiGrainUrl = (id) => `assets/frames/grain/${id}-grain.jpg?v=20261218-line1`;
 
   const options = document.querySelector('.frame-options');
   if (!options) return;
