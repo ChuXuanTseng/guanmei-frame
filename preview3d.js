@@ -1,7 +1,7 @@
 // 冠美相框｜把 3D 框接到網頁上的即時預覽區。
 // 先照常顯示 2D 預覽；瀏覽器支援 WebGL、預覽區快捲到畫面時才載入 three.js，
 // 木紋貼圖載好後才換成 3D，失敗就一直維持 2D，不會讓預覽區空白。
-const REV = '20261218-mat1';
+const REV = '20261218-sharp1';
 
 const stage = document.querySelector('#preview-stage');
 const frameEl = document.querySelector('#preview-frame');
@@ -121,8 +121,10 @@ async function start() {
       viewW: m.s.width,
       viewH: m.s.height,
       pxPerMm: (m.f.width / outerW) * zoom.z,
-      cx: (base.cx = m.f.left + m.f.width / 2 - m.s.left) + zoom.x,
-      cy: (base.cy = m.f.top + m.f.height / 2 - m.s.top) + zoom.y,
+      cx: (base.cx = m.s.width / 2),
+      cy: (base.cy = m.s.height / 2),
+      panX: zoom.x,
+      panY: zoom.y,
       yaw: view.yaw,
       pitch: view.pitch
     });

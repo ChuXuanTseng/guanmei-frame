@@ -87,6 +87,7 @@ const MAT_WOOD = 0;
 const MAT_SILVER = 1;
 const MAT_DARK = 2;
 const MAT_GROOVE = 3;
+const MAT_LIP = 4;
 
 function arc(cx, cz, r, a0, a1, n) {
   const pts = [];
@@ -107,8 +108,10 @@ export function frameProfile(frameId, W, H) {
     const lipZ = shape[shape.length - 1][1] * H;
     const carvedArtZ = Math.max(1.5, lipZ - 5);
     push([[0, 0]], MAT_WOOD);
-    push(shape.map(([u, z]) => [u * W, z * H]), MAT_WOOD);
-    push([[W, carvedArtZ]], MAT_WOOD);
+    push(shape.slice(0, -1).map(([u, z]) => [u * W, z * H]), MAT_WOOD);
+    // 最內側往下貼到作品的那道直壁：用框條內緣的顏色素面處理，不把雕花貼圖拉長抹在上面
+    push([[W, lipZ]], MAT_LIP);
+    push([[W, carvedArtZ]], MAT_LIP);
     return { pts, artZ: carvedArtZ, glassZ: carvedArtZ + 1.2, planV: true };
   }
   if (info.family === '102') {
@@ -159,7 +162,7 @@ function sideGeometry(THREE, profile, a, b, faceMm, repeatMm, offsetMm, flipU, t
   const faceStart = len[Math.max(0, topStart)];
   const faceSpan = Math.max(1, faceMm);
   const vOf = (i) => {
-    if (profile.planV) return 1 - Math.min(0.975, Math.max(0.012, pts[i][0] / faceSpan));
+    if (profile.planV) return 1 - Math.min(0.955, Math.max(0.012, pts[i][0] / faceSpan));
     const s = len[i] - faceStart;
     const t = s < 0 ? (s / faceSpan) * 0.25 : s / faceSpan;
     return 1 - Math.min(0.999, Math.max(0.001, 0.02 + t * 0.96));
@@ -338,6 +341,29 @@ export function createFramePreview3D(THREE, options) {
   };
   let onChange = () => {};
 
+  // 取貼圖最內緣幾列的平均色，給雕花框內側直壁用
+  function lipColor(texture) {
+    try {
+      const img = texture.image;
+      let r = 0; let g = 0; let b = 0; let n = 0;
+      let data = img.data; let w = img.width; let h = img.height;
+      if (!data) {
+        const cv = makeCanvas(32, 4);
+        const c = cv.getContext('2d');
+        c.drawImage(img, 0, Math.floor(img.height * 0.94), img.width, Math.max(1, Math.floor(img.height * 0.04)), 0, 0, 32, 4);
+        data = c.getImageData(0, 0, 32, 4).data; w = 32; h = 4;
+        for (let i = 0; i < data.length; i += 4) { r += data[i]; g += data[i + 1]; b += data[i + 2]; n += 1; }
+      } else {
+        const y0 = Math.floor(h * 0.03); const y1 = Math.max(y0 + 1, Math.floor(h * 0.06));
+        for (let y = y0; y < y1; y += 1) for (let x = 0; x < w; x += 7) { const i = (y * w + x) * 4; r += data[i]; g += data[i + 1]; b += data[i + 2]; n += 1; }
+      }
+      const k = 0.78 / (255 * Math.max(1, n));
+      return new THREE.Color().setRGB(r * k, g * k, b * k, THREE.SRGBColorSpace);
+    } catch (error) {
+      return new THREE.Color(0x6f6457);
+    }
+  }
+
   function grainMaterial(frameId) {
     if (grainCache.has(frameId)) return grainCache.get(frameId);
     const isBlack = frameId === '102-black';
@@ -358,6 +384,7 @@ export function createFramePreview3D(THREE, options) {
       mat.bumpMap = texture;
       mat.bumpScale = GRAIN_FRAMES[frameId]?.bump || (carved ? 2.2 : 0.9);
       mat.needsUpdate = true;
+      entry.lipMat = new THREE.MeshStandardMaterial({ color: lipColor(texture), roughness: 0.7 });
       entry.info = info;
       entry.ready = true;
       if (state.frameId === frameId) rebuild();
@@ -432,7 +459,7 @@ export function createFramePreview3D(THREE, options) {
     const repeatMm = entry.info ? grainRepeatMm(entry.info, W, isCarved(frameId)) : 600;
     const rand = hash(`${frameId}|${Math.round(Wo)}|${Math.round(Ho)}`);
     const isBlack = GRAIN_FRAMES[frameId]?.family === '102';
-    const mats = [entry.mat, silverMat, isBlack ? blackLipMat : darkMat, grooveMat];
+    const mats = [entry.mat, silverMat, isBlack ? blackLipMat : darkMat, grooveMat, entry.lipMat || darkMat];
     const sides = [
       // tone：實拍照裡左右兩支框條因木紋方向不同，反光亮度略有差異
       { a: Wo / 2, b: Ho / 2, rot: 0, flip: false, tone: 1 },
@@ -497,6 +524,14 @@ export function createFramePreview3D(THREE, options) {
     camera.far = d * 4;
     camera.lookAt(target);
     camera.updateProjectionMatrix();
+    // 放大後的平移：直接把投影畫面往旁邊移（單位是畫面像素），不動鏡頭角度
+    const panX = state.panX || 0;
+    const panY = state.panY || 0;
+    if (panX || panY) {
+      camera.projectionMatrix.elements[8] = -2 * panX / viewW;
+      camera.projectionMatrix.elements[9] = 2 * panY / viewH;
+      camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+    }
   }
 
   return {

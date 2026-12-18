@@ -5,7 +5,7 @@
   const list = window.GUANMEI_FRAMES || [];
   const index = Object.fromEntries(list.map((row) => [row[0], row]));
   window.guanmeiFrameIndex = index;
-  window.guanmeiGrainUrl = (id) => `assets/frames/grain/${id}-grain.jpg?v=${REV}`;
+  window.guanmeiGrainUrl = (id) => `assets/frames/grain/${id}-grain.jpg?v=20261218-sharp1`;
 
   const options = document.querySelector('.frame-options');
   if (!options) return;
