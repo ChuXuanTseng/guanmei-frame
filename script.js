@@ -63,6 +63,8 @@ const frameTextures = Object.fromEntries(Object.entries(frameTextureSources).map
 const PREVIEW_SHADOW_PAD = 44;
 
 function drawTexturedFramePreview() {
+  // 3D 預覽（preview3d.js）載入後會接手畫面；這裡通知它跟著更新。
+  window.guanmeiPreview3D?.sync();
   if (!previewFrame || !texturePreviewCanvas || !texturePreviewContext) return;
 
   const selected = document.querySelector('.frame-option.is-selected');
