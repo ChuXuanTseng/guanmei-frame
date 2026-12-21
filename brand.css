@@ -187,6 +187,7 @@ html.gm-sans {
   --serif: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
   --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
 }
-html.gm-sans .hero h1, html.gm-sans h2 { font-weight: 500; letter-spacing: .04em; }
+/* 字距維持原本的 .025em：加寬的話「裝裱項目」的標題會多折一行 */
+html.gm-sans .hero h1, html.gm-sans h2 { font-weight: 500; }
 html.gm-sans .hero h1 em, html.gm-sans h2 strong { font-weight: 700; }
 html.gm-sans .image-tag { font-weight: 500; }
