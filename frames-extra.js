@@ -80,7 +80,7 @@
     const id = selected.dataset.frame;
     const thumb = selected.querySelector('img')?.getAttribute('src') || '';
     image.onerror = () => { image.onerror = null; image.src = thumb; };
-    image.src = `assets/frames/detail/${id}.webp?v=${REV}`;
+    image.src = `assets/frames/detail/${id}.webp?v=20261221-sharp`;
     image.alt = `${selected.dataset.code} 實拍框角`;
     box.querySelector('#frame-lightbox-name').textContent = selected.dataset.code;
     box.querySelector('#frame-lightbox-spec').textContent = `面寬 ${selected.dataset.width} mm · 厚 ${selected.dataset.height} mm`;
