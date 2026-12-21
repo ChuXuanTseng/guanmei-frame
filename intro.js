@@ -33,7 +33,7 @@
   ];
   // 幾種排法（每一欄由上到下放哪幾張），依螢幕挑照片能排最大的那一種
   var layouts = [
-    [['kpop-poster', 'whale-puzzle', 'red-poster', 'fuji-puzzle'], ['wave-puzzle', 'cat-puzzle', 'certificate', 'color-poster', 'illustration-poster']],
+    [['kpop-poster', 'fuji-puzzle', 'illustration-poster', 'red-poster'], ['wave-puzzle', 'cat-puzzle', 'certificate', 'color-poster', 'whale-puzzle']],
     [['cat-puzzle', 'wave-puzzle', 'red-poster'], ['whale-puzzle', 'kpop-poster', 'certificate'], ['illustration-poster', 'fuji-puzzle', 'color-poster']],
     [['cat-puzzle', 'whale-puzzle'], ['wave-puzzle', 'kpop-poster'], ['illustration-poster'], ['color-poster', 'fuji-puzzle'], ['certificate', 'red-poster']]
   ];
@@ -115,7 +115,7 @@
     var width = overlay.clientWidth, height = overlay.clientHeight;
     var live = {};
     photos.forEach(function (photo) { if (!photo.dropped) live[photo.id] = photo; });
-    var side = Math.max(16, width * 0.035);
+    var side = Math.max(14, width * 0.035);
     var top = 70, bottom = Math.max(20, height * 0.035);
     var gap = Math.max(8, Math.min(16, width * 0.012));
     var best = null;
@@ -192,6 +192,10 @@
     timers.forEach(clearTimeout);
     window.removeEventListener('resize', place);
     document.removeEventListener('keydown', onKey, true);
+    if (overlay) { // 捲軸位置回來時畫面寬度會變，先把動畫層的寬度固定住，店名才不會跳一下
+      overlay.style.width = overlay.offsetWidth + 'px';
+      overlay.style.right = 'auto';
+    }
     root.classList.remove('gm-intro-on', 'gm-intro-run');
     if (!overlay) return;
     if (skipped) overlay.classList.add('is-skipped');

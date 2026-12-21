@@ -1,7 +1,8 @@
 /* 開場動畫：實作案例一張一張掛上來，最後出現「冠美相框」。搭配 intro.js，其他檔案不需要這份樣式。 */
 
 /* intro.js 一開始就在 <html> 加上 gm-intro-on，先用一層米色蓋住，網站內容不會先閃一下 */
-html.gm-intro-on, html.gm-intro-run { overflow: hidden; }
+/* 網站平常會預留捲軸的位置（pages.css），動畫期間先收起來，畫面才不會右邊空一條 */
+html.gm-intro-on, html.gm-intro-run { overflow: hidden !important; scrollbar-gutter: auto !important; }
 html.gm-intro-on::before { content: ""; position: fixed; inset: 0; z-index: 2999; background: #f5f0e8; }
 
 .gm-intro {
@@ -72,11 +73,11 @@ html.gm-intro-on::before { content: ""; position: fixed; inset: 0; z-index: 2999
 
 /* 米白薄紗，讓店名浮在案例牆上面 */
 .gm-intro__veil { position: absolute; inset: 0; z-index: 2; background: #fbfaf7; opacity: 0; transition: opacity .7s ease; pointer-events: none; }
-.gm-intro.is-brand .gm-intro__veil { opacity: .84; }
+.gm-intro.is-brand .gm-intro__veil { opacity: .8; }
 
 /* 結尾：冠美相框，外面一圈框線像相框一樣畫出來 */
 .gm-intro__brand {
-  position: absolute; z-index: 3; left: 50%; top: 50%;
+  position: absolute; z-index: 3; left: 50%; top: calc(50% + 20px);
   padding: clamp(26px, 6.4vw, 46px) clamp(30px, 8vw, 64px) clamp(22px, 5.4vw, 38px);
   transform: translate(-50%, -50%);
   text-align: center; white-space: nowrap; visibility: hidden;
