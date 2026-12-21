@@ -364,6 +364,12 @@ mainNav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', 
   menuButton?.setAttribute('aria-expanded', 'false');
 }));
 
+// 帶著選好的案例或項目前往詢價單；分頁版會切到「詢價」那一頁
+function goToOrder() {
+  if (location.hash === '#order') document.querySelector('#order').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  else location.hash = 'order';
+}
+
 document.querySelectorAll('.case-card').forEach((card) => {
   card.querySelector('button').addEventListener('click', () => {
     const reference = card.dataset.reference;
@@ -372,7 +378,7 @@ document.querySelectorAll('.case-card').forEach((card) => {
       referenceName.textContent = reference;
       referenceNote.hidden = false;
     }
-    document.querySelector('#order').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    goToOrder();
   });
 });
 
@@ -381,7 +387,7 @@ document.querySelectorAll('[data-order-type]').forEach((card) => {
     const itemType = card.dataset.orderType;
     const matchingChoice = document.querySelector(`input[name="itemType"][value="${itemType}"]`);
     if (matchingChoice) matchingChoice.checked = true;
-    document.querySelector('#order').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    goToOrder();
   });
 });
 

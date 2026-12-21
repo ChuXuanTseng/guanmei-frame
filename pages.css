@@ -1,0 +1,45 @@
+/* 分頁：一次只顯示一頁，上方選單切換。沒有 JavaScript 時維持原本的一長頁。 */
+html.js-pages:not([data-page="home"]) main > [data-page="home"],
+html.js-pages:not([data-page="services"]) main > [data-page="services"],
+html.js-pages:not([data-page="preview"]) main > [data-page="preview"],
+html.js-pages:not([data-page="cases"]) main > [data-page="cases"],
+html.js-pages:not([data-page="about"]) main > [data-page="about"],
+html.js-pages:not([data-page="order"]) main > [data-page="order"] { display: none !important; }
+
+.site-bar { position: sticky; top: 0; z-index: 60; background: var(--paper); border-bottom: 1px solid rgba(47, 42, 37, .1); }
+.tab-long { display: inline; }
+.main-nav > a { white-space: nowrap; }
+.main-nav > a.is-current:not(.nav-order) { font-weight: 600; }
+.main-nav > a.is-current:not(.nav-order)::after { right: 0; height: 2px; background: var(--clay); }
+.main-nav > a.nav-order.is-current { background: var(--clay); }
+main > [id] { scroll-margin-top: 96px; }
+
+html.js-pages main { min-height: calc(100vh - 180px); }
+html.js-pages .intro-section { padding-top: 84px; }
+html.js-pages .service-section { padding-top: 78px; }
+html.js-pages .process-section { padding-top: 40px; }
+@media (min-width: 851px) { html.js-pages .hero { min-height: max(650px, calc(100vh - 180px)); } }
+
+@media (max-width: 850px) {
+  /* 手機：店名一列、分頁一列；往下捲時店名收起，分頁列留在最上面 */
+  .site-bar { top: -54px; }
+  .site-header { display: block; height: auto; padding: 0; }
+  .site-header .brand { height: 54px; padding: 0 20px; }
+  .site-header .menu-button { display: none; }
+  .main-nav, .main-nav.open { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); position: static; padding: 0; gap: 0; background: var(--paper); box-shadow: none; border-top: 1px solid rgba(47, 42, 37, .1); font-size: 13px; letter-spacing: .02em; }
+  .main-nav > a { display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 2px; color: var(--muted); text-align: center; }
+  .main-nav > a:not(.nav-order)::after { left: 22%; right: 22%; bottom: 0; height: 2px; background: var(--clay); opacity: 0; transition: opacity .2s; }
+  .main-nav > a:not(.nav-order):hover::after { right: 22%; }
+  .main-nav > a.is-current:not(.nav-order) { color: var(--ink); }
+  .main-nav > a.is-current:not(.nav-order)::after { right: 22%; opacity: 1; }
+  .main-nav > a.nav-order { color: #fff; padding: 0 2px; }
+  main > [id] { scroll-margin-top: 58px; }
+  html.js-pages main { min-height: calc(100vh - 220px); }
+  html.js-pages .intro-section { padding-top: 56px; }
+  html.js-pages .service-section { padding-top: 52px; }
+  html.js-pages .process-section { padding-top: 20px; }
+}
+@media (max-width: 560px) {
+  .tab-long { display: none; }
+  .main-nav { font-size: 14px; }
+}
