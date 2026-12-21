@@ -49,3 +49,13 @@ html.js-pages { scrollbar-gutter: stable; }
 /* 訂購清單移到選框區下面 */
 .cart-box.is-below-picker { margin: 26px 0 0; max-width: 640px; }
 @media (max-width: 850px) { .cart-box.is-below-picker { max-width: none; margin-top: 20px; } }
+
+/* 相框案例：依裝裱項目篩選 */
+.case-card[hidden] { display: none !important; }
+.case-filter { margin-top: 34px; margin-bottom: -8px; }
+.case-filter-list { display: flex; flex-wrap: wrap; gap: 10px; }
+.case-filter-button { padding: 8px 18px; border: 1px solid rgba(248, 242, 233, .4); background: none; color: #f8f2e9; font-size: 13px; letter-spacing: .04em; cursor: pointer; }
+.case-filter-button:hover { border-color: #f8f2e9; }
+.case-filter-button.is-active { background: #f8f2e9; border-color: #f8f2e9; color: #332d28; font-weight: 600; }
+.case-filter-note { margin: 16px 0 0; padding: 12px 16px; border-left: 2px solid var(--clay); background: rgba(248, 242, 233, .08); color: #f1e6d8; font-size: 13px; }
+.case-filter-note[hidden] { display: none; }

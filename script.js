@@ -387,7 +387,9 @@ document.querySelectorAll('[data-order-type]').forEach((card) => {
     const itemType = card.dataset.orderType;
     const matchingChoice = document.querySelector(`input[name="itemType"][value="${itemType}"]`);
     if (matchingChoice) matchingChoice.checked = true;
-    goToOrder();
+    // 先帶客人去看這個項目的案例；詢價單裡的項目也先幫忙選好
+    if (window.guanmeiCases) window.guanmeiCases.show(itemType, card.querySelector('b')?.textContent);
+    else goToOrder();
   });
 });
 
