@@ -142,3 +142,7 @@ html.js-pages .preview-section { overflow-x: clip; }
   .pv2 .frame-picker.is-standard .frame-option-info small { display: none; }
 }
 @media (max-width: 400px) { .pv2 .standard-size b { font-size: 12px; } }
+html.js-pages { overflow-x: hidden; }
+.pv2 .frame-picker.is-standard { align-items: stretch; }
+.pv2 .frame-picker .standard-list { flex: none; width: 100%; }
+.pv2 .frame-picker.is-standard .frame-standard-tag { line-height: 1.4; }
