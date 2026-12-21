@@ -184,7 +184,7 @@ function drawTexturedFramePreview() {
   } else {
     ctx.fillStyle = '#8c8175';
     ctx.textAlign = 'center';
-    ctx.font = `500 ${Math.max(11, Math.min(15, innerWidth / 18))}px "Noto Serif TC", serif`;
+    ctx.font = `500 ${Math.max(11, Math.min(15, innerWidth / 18))}px ${document.documentElement.classList.contains('gm-sans') ? '"Noto Sans TC", sans-serif' : '"Noto Serif TC", serif'}`;
     ctx.fillText('你的作品會顯示在這裡', width / 2, height / 2 - 2);
     ctx.font = `${Math.max(9, Math.min(10, innerWidth / 26))}px "Noto Sans TC", sans-serif`;
     ctx.fillStyle = '#9b9187';

@@ -434,7 +434,8 @@ export function createFramePreview3D(THREE, options) {
       c.font = `${Math.round(fs * 1.2)}px serif`;
       c.fillText('✦', cw / 2, ch / 2 - fs * 1.4);
       c.fillStyle = '#7d7268';
-      c.font = `500 ${fs}px "Noto Serif TC", serif`;
+      // <html class="gm-sans">：全站改用思源黑體時，這行字也跟著換
+      c.font = `500 ${fs}px ${document.documentElement.classList.contains('gm-sans') ? '"Noto Sans TC", sans-serif' : '"Noto Serif TC", serif'}`;
       c.fillText('你的作品會顯示在這裡', cw / 2, ch / 2);
       c.font = `${Math.round(fs * 0.62)}px sans-serif`;
       c.fillText('先上傳一張照片或作品圖', cw / 2, ch / 2 + fs * 1.2);

@@ -179,3 +179,14 @@ html.gm-brand .gm-intro__brand { padding: 0; top: 50%; }
 .gm-intro__logo { display: block; width: min(72vw, 500px); height: auto; opacity: 0; }
 .gm-intro.is-brand .gm-intro__logo { animation: gm-intro-rise .9s cubic-bezier(.2, .7, .2, 1) .35s both; }
 @media (orientation: landscape) and (max-height: 480px) { .gm-intro__logo { width: min(52vw, 420px); } }
+
+/* ── 字體：全站用思源黑體 ───────────────────────────
+   Noto Sans TC 就是思源黑體（同一套字，Google 的名稱）。內文本來就是它，
+   這裡把原本用思源宋體的標題、小標也換成思源黑體。只有 <html class="gm-sans"> 會套用。 */
+html.gm-sans {
+  --serif: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+html.gm-sans .hero h1, html.gm-sans h2 { font-weight: 500; letter-spacing: .04em; }
+html.gm-sans .hero h1 em, html.gm-sans h2 strong { font-weight: 700; }
+html.gm-sans .image-tag { font-weight: 500; }
