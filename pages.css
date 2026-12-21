@@ -43,3 +43,5 @@ html.js-pages .process-section { padding-top: 40px; }
   .tab-long { display: none; }
   .main-nav { font-size: 14px; }
 }
+
+html.js-pages { scrollbar-gutter: stable; }

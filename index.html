@@ -12,29 +12,30 @@
     <meta name="guanmei-order-notification-endpoint" content="" />
     <link rel="stylesheet" href="styles.css?v=20260810-1605-service-order" />
     <link rel="stylesheet" href="frames.css?v=20261218-std3" />
+    <link rel="stylesheet" href="pages.css?v=20261221-tabs" />
+    <script>(function(){var m={about:"about",process:"about",services:"services","frame-preview":"preview",collection:"cases",order:"order"},h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}var d=document.documentElement;d.classList.add("js-pages");d.setAttribute("data-page",m[h]||"home")})();</script>
   </head>
   <body>
     <a class="skip-link" href="#order">直接前往下單表單</a>
-    <header class="site-header" id="top">
-      <a class="brand" href="#top" aria-label="冠美相框首頁">
-        <span class="brand-mark" aria-hidden="true"><i></i><b></b></span>
-        <span>冠美相框<small>GUAN MEI FRAME</small></span>
-      </a>
-      <button class="menu-button" type="button" aria-label="開啟選單" aria-expanded="false">
-        <span></span><span></span>
-      </button>
-      <nav class="main-nav" aria-label="主要選單">
-        <a href="#services">裝裱項目</a>
-        <a href="#frame-preview">框型預覽</a>
-        <a href="#collection">相框案例</a>
-        <a href="#process">訂製流程</a>
-        <a href="#about">關於冠美</a>
-        <a class="nav-order" href="#order">立即詢價</a>
-      </nav>
-    </header>
+    <div class="site-bar" id="top">
+      <header class="site-header">
+        <a class="brand" href="#top" aria-label="冠美相框首頁">
+          <span class="brand-mark" aria-hidden="true"><i></i><b></b></span>
+          <span>冠美相框<small>GUAN MEI FRAME</small></span>
+        </a>
+        <nav class="main-nav" aria-label="主要選單">
+          <a href="#top" data-tab="home">首頁</a>
+          <a href="#services" data-tab="services"><span class="tab-long">裝裱</span>項目</a>
+          <a href="#frame-preview" data-tab="preview"><span class="tab-long">框型</span>預覽</a>
+          <a href="#collection" data-tab="cases"><span class="tab-long">相框</span>案例</a>
+          <a href="#about" data-tab="about">關於<span class="tab-long">冠美</span></a>
+          <a class="nav-order" href="#order" data-tab="order"><span class="tab-long">立即</span>詢價</a>
+        </nav>
+      </header>
+    </div>
 
     <main>
-      <section class="hero">
+      <section class="hero" data-page="home">
         <div class="hero-copy">
           <p class="eyebrow">FRAME THE MOMENT</p>
           <h1>把每一段珍藏<br /><em>好好框起來</em></h1>
@@ -54,7 +55,7 @@
         </div>
       </section>
 
-      <section class="intro-section section-shell" id="about">
+      <section class="intro-section section-shell" id="about" data-page="about">
         <div class="section-kicker"><span>01</span> 關於冠美</div>
         <div class="intro-grid">
           <h2>一個好相框，<br />讓記憶有了<strong>溫度。</strong></h2>
@@ -71,7 +72,7 @@
         </div>
       </section>
 
-      <section class="service-section section-shell" id="services">
+      <section class="service-section section-shell" id="services" data-page="services">
         <div class="service-heading">
           <div class="section-kicker"><span>02</span> 可裝裱類型</div>
           <h2>不只相框，<br />每一份心意都能<strong>好好呈現。</strong></h2>
@@ -89,7 +90,7 @@
         </div>
       </section>
 
-      <section class="preview-section" id="frame-preview">
+      <section class="preview-section" id="frame-preview" data-page="preview">
         <div class="section-shell">
           <div class="preview-heading">
             <div class="section-kicker"><span>03</span> 線上框型預覽</div>
@@ -175,7 +176,7 @@
         </div>
       </section>
 
-      <section class="collection-section" id="collection">
+      <section class="collection-section" id="collection" data-page="cases">
         <div class="section-shell collection-heading">
           <div class="section-kicker light"><span>04</span> 相框實作案例</div>
           <div class="heading-row">
@@ -228,7 +229,7 @@
         <div class="section-shell collection-footer"><p>喜歡某一個案例的感覺嗎？<br />點選照片，就能把它帶進詢價單。</p><a class="button button-outline" href="#order">請我們推薦 <span>→</span></a></div>
       </section>
 
-      <section class="process-section section-shell" id="process">
+      <section class="process-section section-shell" id="process" data-page="about">
         <div class="process-image"><img src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=1000&q=85" alt="客廳展示牆上的畫作與相框" /><span class="image-tag">Made for<br />your home</span></div>
         <div class="process-copy">
           <div class="section-kicker"><span>05</span> 簡單四步驟</div>
@@ -242,7 +243,7 @@
         </div>
       </section>
 
-      <section class="order-section" id="order">
+      <section class="order-section" id="order" data-page="order">
         <div class="section-shell order-grid">
           <div class="order-copy">
             <div class="section-kicker light"><span>06</span> 開始詢價</div>
@@ -286,12 +287,13 @@
     <script src="assets/frames/catalog.js?v=20261218-std3"></script>
     <script src="assets/frames/hd.js?v=20261218-std3"></script>
     <script src="frames-extra.js?v=20261218-std3"></script>
-    <script src="script.js?v=20261218-std3"></script>
+    <script src="script.js?v=20261221-tabs"></script>
     <script src="assets/frames/standard.js?v=20261218-std3"></script>
     <script src="standard.js?v=20261218-std3"></script>
     <script src="cart.js?v=20261218-std3"></script>
     <script src="vendor/qrcode.js?v=20261218-std3"></script>
     <script src="line-send.js?v=20261218-std3"></script>
     <script type="module" src="preview3d.js?v=20261218-std3"></script>
+    <script src="pages.js?v=20261221-tabs"></script>
   </body>
 </html>
