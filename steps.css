@@ -106,3 +106,12 @@
   .pv3 .standard-size b { font-size: 12px; }
   .pv3 .standard-size { padding: 8px 7px; }
 }
+/* 預覽分頁裡有個看不到的元素會把頁面撐寬，點選時畫面可能往旁邊跑：把它關在這一區裡（只在新排版生效） */
+.preview-section:has(.pv3) { position: relative; overflow-x: clip; }
+html:has(.pv3) body { overflow-x: clip; }
+/* 這個分頁的 LINE 浮動按鈕縮小，不要蓋到選項 */
+@media (min-width: 851px) {
+  html[data-page="preview"]:has(.pv3) .line-float { grid-template-columns: 52px; min-width: 0; padding: 5px; }
+  html[data-page="preview"]:has(.pv3) .line-float img { width: 52px; height: 52px; }
+  html[data-page="preview"]:has(.pv3) .line-float > span { display: none; }
+}

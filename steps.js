@@ -105,6 +105,8 @@
     big.textContent = on ? '縮小預覽' : '放大預覽';
     setTimeout(redraw, 30);
   });
+  const intro = document.querySelector('.preview-section .preview-heading p');
+  if (intro) intro.textContent = '照 1 到 5 的順序選，預覽會馬上跟著變。每一步都可以隨時回頭改。';
   const disclaimer = workspace.querySelector('.preview-disclaimer');
   if (disclaimer) disclaimer.textContent = '可拖曳轉動看厚度；＋／－只是放大預覽看細節，不會改變尺寸。實際色澤與尺寸以門市樣品和報價為準。';
 
