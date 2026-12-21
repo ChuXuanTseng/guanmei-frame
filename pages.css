@@ -146,3 +146,10 @@ html.js-pages { overflow-x: hidden; }
 .pv2 .frame-picker.is-standard { align-items: stretch; }
 .pv2 .frame-picker .standard-list { flex: none; width: 100%; }
 .pv2 .frame-picker.is-standard .frame-standard-tag { line-height: 1.4; }
+.pv2 .frame-picker.is-standard .frame-standard-tag { display: none; }
+@media (max-width: 850px) {
+  .preview-workspace.pv2 { align-items: stretch; }
+  .pv2 .preview-workspace > *, .preview-workspace.pv2 .frame-picker, .preview-workspace.pv2 .upload-column, .preview-workspace.pv2 .cart-box { min-width: 0; max-width: 100%; }
+  .pv2 .preview-label b { margin-left: auto; }
+  .pv2 .preview-size-summary { text-align: center; }
+}
