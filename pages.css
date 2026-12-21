@@ -59,3 +59,31 @@ html.js-pages { scrollbar-gutter: stable; }
 .case-filter-button.is-active { background: #f8f2e9; border-color: #f8f2e9; color: #332d28; font-weight: 600; }
 .case-filter-note { margin: 16px 0 0; padding: 12px 16px; border-left: 2px solid var(--clay); background: rgba(248, 242, 233, .08); color: #f1e6d8; font-size: 13px; }
 .case-filter-note[hidden] { display: none; }
+
+/* 框型預覽分頁重新排版：預覽固定在旁邊（手機固定在上面），選框、加入清單都在同一個畫面 */
+html.js-pages .preview-section { padding-top: 54px; padding-bottom: 72px; }
+.preview-workspace.pv2 { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 26px; margin-top: 32px; align-items: start; }
+.pv2 .live-preview-panel { position: sticky; top: 102px; max-height: calc(100vh - 116px); overflow-y: auto; scrollbar-width: thin; }
+.pv2 .preview-stage { min-height: 0; height: clamp(280px, 44vh, 430px); grid-template-rows: minmax(0, 1fr) 26px; }
+.pv2 .preview-side { display: grid; gap: 22px; min-width: 0; }
+.pv2 .frame-picker { display: block; margin: 0; padding: 22px; border: 0; background: #faf7f1; }
+.pv2 .frame-picker > * + * { margin-top: 12px; }
+.pv2 .frame-picker .standard-bar { margin-bottom: 0; }
+.pv2 .frame-picker .frame-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+.pv2 .frame-picker:not(.is-standard) .frame-options { max-height: 54vh; }
+.pv2 .frame-tools { flex-wrap: wrap; }
+.pv2 .upload-dropzone { min-height: 132px; }
+.pv2 .cart-box { margin-top: 12px; }
+@media (max-width: 850px) {
+  html.js-pages .preview-section { padding-top: 34px; padding-bottom: 60px; }
+  .preview-workspace.pv2 { display: flex; flex-direction: column; gap: 0; margin-top: 24px; }
+  .pv2 .live-preview-panel, .pv2 .preview-side { display: contents; }
+  .pv2 .preview-label { order: 1; margin: 0; padding: 10px 14px; background: #faf7f1; }
+  .pv2 .preview-stage { order: 2; position: sticky; top: 47px; z-index: 5; height: min(40vh, 330px); box-shadow: 0 6px 14px rgba(47, 42, 37, .12); }
+  .pv2 .preview-size-summary { order: 3; margin: 0; padding: 8px 10px; background: #faf7f1; }
+  .pv2 .frame-picker { order: 4; margin-top: 14px; padding: 16px 14px; }
+  .pv2 .frame-picker:not(.is-standard) .frame-options { max-height: none; }
+  .pv2 .cart-box { order: 5; margin: 14px 0 0; }
+  .pv2 .upload-column { order: 6; margin-top: 16px; }
+  .pv2 .preview-disclaimer { order: 7; margin: 12px 2px 0; }
+}
