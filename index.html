@@ -12,7 +12,7 @@
     <meta name="guanmei-order-notification-endpoint" content="" />
     <link rel="stylesheet" href="styles.css?v=20260810-1605-service-order" />
     <link rel="stylesheet" href="frames.css?v=20261218-std3" />
-    <link rel="stylesheet" href="pages.css?v=20261221-top" />
+    <link rel="stylesheet" href="pages.css?v=20261221-pv2e" />
     <script>(function(){var m={about:"about",process:"about",services:"services","frame-preview":"preview",collection:"cases",order:"order"},h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}var d=document.documentElement;d.classList.add("js-pages");d.setAttribute("data-page",m[h]||"home")})();</script>
   </head>
   <body>
@@ -97,28 +97,7 @@
             <h2>先看一眼，<br />作品掛上牆的樣子。</h2>
             <p>上傳你的照片或作品圖，輸入作品長寬並選擇框型，就能立即查看接近成品比例的示意。<br />W 為框面寬、H 為框條厚度，單位皆為 mm。</p>
           </div>
-          <div class="preview-workspace">
-            <div class="upload-column">
-              <label class="upload-dropzone" for="artwork-upload">
-                <input id="artwork-upload" type="file" accept="image/png,image/jpeg,image/webp" />
-                <span class="upload-icon" aria-hidden="true">↑</span>
-                <b>上傳你的圖片</b>
-                <small>支援 JPG、PNG、WEBP</small>
-              </label>
-              <p class="upload-status" id="upload-status">圖片只會在目前裝置上預覽，不會上傳到網站。</p>
-              <div class="preview-size-controls" aria-label="設定作品尺寸">
-                <span>作品尺寸</span>
-                <label>寬 <input id="artwork-width" type="number" value="40" min="5" max="200" step="0.1" inputmode="decimal" /> <em>cm</em></label>
-                <b aria-hidden="true">×</b>
-                <label>高 <input id="artwork-height" type="number" value="30" min="5" max="200" step="0.1" inputmode="decimal" /> <em>cm</em></label>
-              </div>
-              <div class="preview-size-controls preview-mat-controls" aria-label="設定框內留白">
-                <span>框內留白（每邊）</span>
-                <input id="artwork-mat-range" class="mat-range" type="range" value="0" min="0" max="15" step="0.5" aria-label="留白寬度" />
-                <label><input id="artwork-mat" type="number" value="0" min="0" max="30" step="0.5" inputmode="decimal" aria-label="留白寬度（公分）" /> <em>cm</em></label>
-              </div>
-              <div class="catalog-hint"><span>預覽會依作品尺寸與框面寬換算</span><p>尺寸僅為視覺比例示意；實際開口、卡紙與作品留邊會由門市確認。</p></div>
-            </div>
+          <div class="preview-workspace pv2">
             <div class="live-preview-panel">
               <div class="preview-label"><span>即時預覽</span><b id="selected-frame-name">101 小・紅</b><button class="frame-detail-button" id="frame-detail-button" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>看實拍照</button></div>
               <div class="preview-stage" id="preview-stage">
@@ -141,7 +120,7 @@
               <p class="preview-size-summary" id="preview-size-summary" aria-live="polite">作品 40 × 30 cm · 成品約 44.2 × 34.2 cm</p>
               <p class="preview-disclaimer">預覽的木紋取自實拍框條，可拖曳轉動看厚度，也可放大看細節；實際色澤與尺寸請以正式報價及門市樣品為準。</p>
             </div>
-          </div>
+            <div class="preview-side">
           <div class="frame-picker" aria-label="選擇框型">
             <div class="picker-label"><span>選擇框型</span><p>點選實物圖，即可更新預覽</p></div>
             <div class="frame-filter" role="tablist" aria-label="框型分類">
@@ -171,6 +150,29 @@
               <button class="frame-option" type="button" data-category="carved" data-frame="802-gold" data-code="802・金" data-width="61" data-height="32" aria-pressed="false" hidden><img class="frame-option-image" src="assets/frames/options/802-gold.webp?v=20261218-carved1" alt="802 金色雕花框" /><span class="frame-option-info"><b>802・金</b><small>W61 · H32 mm</small></span></button>
               <button class="frame-option" type="button" data-category="carved" data-frame="802-silver" data-code="802・銀" data-width="61" data-height="32" aria-pressed="false" hidden><img class="frame-option-image" src="assets/frames/options/802-silver.webp?v=20261218-carved1" alt="802 銀色雕花框" /><span class="frame-option-info"><b>802・銀</b><small>W61 · H32 mm</small></span></button>
               <button class="frame-option" type="button" data-category="carved" data-frame="704-gold" data-code="704・金" data-width="59" data-height="25" aria-pressed="false" hidden><img class="frame-option-image" src="assets/frames/options/704-gold.webp?v=20261218-carved1" alt="704 金色雕花框" /><span class="frame-option-info"><b>704・金</b><small>W59 · H25 mm</small></span></button>
+            </div>
+          </div>
+            <div class="upload-column">
+              <label class="upload-dropzone" for="artwork-upload">
+                <input id="artwork-upload" type="file" accept="image/png,image/jpeg,image/webp" />
+                <span class="upload-icon" aria-hidden="true">↑</span>
+                <b>上傳你的圖片</b>
+                <small>支援 JPG、PNG、WEBP</small>
+              </label>
+              <p class="upload-status" id="upload-status">圖片只會在目前裝置上預覽，不會上傳到網站。</p>
+              <div class="preview-size-controls" aria-label="設定作品尺寸">
+                <span>作品尺寸</span>
+                <label>寬 <input id="artwork-width" type="number" value="40" min="5" max="200" step="0.1" inputmode="decimal" /> <em>cm</em></label>
+                <b aria-hidden="true">×</b>
+                <label>高 <input id="artwork-height" type="number" value="30" min="5" max="200" step="0.1" inputmode="decimal" /> <em>cm</em></label>
+              </div>
+              <div class="preview-size-controls preview-mat-controls" aria-label="設定框內留白">
+                <span>框內留白（每邊）</span>
+                <input id="artwork-mat-range" class="mat-range" type="range" value="0" min="0" max="15" step="0.5" aria-label="留白寬度" />
+                <label><input id="artwork-mat" type="number" value="0" min="0" max="30" step="0.5" inputmode="decimal" aria-label="留白寬度（公分）" /> <em>cm</em></label>
+              </div>
+              <div class="catalog-hint"><span>預覽會依作品尺寸與框面寬換算</span><p>尺寸僅為視覺比例示意；實際開口、卡紙與作品留邊會由門市確認。</p></div>
+            </div>
             </div>
           </div>
         </div>
@@ -290,7 +292,7 @@
     <script src="script.js?v=20261221-cases"></script>
     <script src="assets/frames/standard.js?v=20261218-std3"></script>
     <script src="standard.js?v=20261218-std3"></script>
-    <script src="cart.js?v=20261221-below"></script>
+    <script src="cart.js?v=20261221-pv2"></script>
     <script src="vendor/qrcode.js?v=20261218-std3"></script>
     <script src="line-send.js?v=20261218-std3"></script>
     <script type="module" src="preview3d.js?v=20261218-std3"></script>
