@@ -8,7 +8,7 @@
 var q = new URLSearchParams(location.search), h = q.get('h') || '', s = q.get('s') || '', y = +(q.get('y') || 0);
 ['a','b'].forEach(function (id) {
   var f = document.getElementById(id);
-  f.src = 'brand-preview.html' + (s ? '?' + s : '') + (h ? '#' + h : '');
+  f.src = './' + (s ? '?' + s : '') + (h ? '#' + h : '');
   f.onload = function () { if (y) setTimeout(function () { f.contentWindow.scrollTo(0, y); }, 600); };
 });
 </script>
