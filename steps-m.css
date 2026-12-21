@@ -1,0 +1,18 @@
+/* 手機版：框款和顏色那一步，預覽和選項排在同一個畫面（預覽版用） */
+@media (max-width: 850px) {
+  .preview-workspace.pv3.pv3m .live-preview-panel { order: 31; margin-top: 4px; }
+  .preview-workspace.pv3.pv3m .preview-stage { height: min(30vh, 240px); }
+  .preview-workspace.pv3.pv3m.is-big .preview-stage { height: 70vh; }
+  .preview-workspace.pv3.pv3m .live-preview-header { padding: 4px 0 6px; }
+  .preview-workspace.pv3.pv3m .frame-picker .frame-options,
+  .preview-workspace.pv3.pv3m .frame-picker:not(.is-standard) .frame-options {
+    display: flex; flex-wrap: nowrap; gap: 8px; max-height: none; margin-top: 8px; padding: 2px 2px 10px;
+    overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+  }
+  .preview-workspace.pv3.pv3m .frame-option { flex: 0 0 98px; scroll-snap-align: start; }
+  .preview-workspace.pv3.pv3m .frame-option[hidden] { display: none; }
+  .preview-workspace.pv3.pv3m .frame-option-info b { font-size: 12px; }
+  .preview-workspace.pv3.pv3m .frame-count { font-size: 0; }
+  .preview-workspace.pv3.pv3m .frame-count::after { content: "左右滑動看更多"; font-size: 12px; }
+  .preview-workspace.pv3.pv3m .pv3-swipe { order: 34; margin: 0; font-size: 12px; color: #8a7d70; }
+}
