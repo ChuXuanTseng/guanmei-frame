@@ -4,15 +4,22 @@
   .preview-workspace.pv3.pv3m .preview-stage { height: min(30vh, 240px); }
   .preview-workspace.pv3.pv3m.is-big .preview-stage { height: 70vh; }
   .preview-workspace.pv3.pv3m .live-preview-header { padding: 4px 0 6px; }
-  .preview-workspace.pv3.pv3m .frame-picker .frame-options,
+  /* 制式七色：四欄小卡，兩排就排完，不用滑 */
+  .preview-workspace.pv3.pv3m .frame-picker.is-standard .frame-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; max-height: none; margin-top: 8px; padding: 2px; }
+  /* 全部框款：一排左右滑 */
   .preview-workspace.pv3.pv3m .frame-picker:not(.is-standard) .frame-options {
     display: flex; flex-wrap: nowrap; gap: 8px; max-height: none; margin-top: 8px; padding: 2px 2px 10px;
     overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
   }
-  .preview-workspace.pv3.pv3m .frame-option { flex: 0 0 98px; scroll-snap-align: start; }
+  .preview-workspace.pv3.pv3m .frame-picker:not(.is-standard) .frame-option { flex: 0 0 86px; scroll-snap-align: start; }
+  .preview-workspace.pv3.pv3m .frame-option { padding: 5px; }
+  .preview-workspace.pv3.pv3m .frame-option-image { height: 42px; object-fit: cover; }
+  .preview-workspace.pv3.pv3m .frame-option.is-selected::after { width: 18px; height: 18px; font-size: 11px; top: 3px; right: 3px; }
   .preview-workspace.pv3.pv3m .frame-option[hidden] { display: none; }
-  .preview-workspace.pv3.pv3m .frame-option-info b { font-size: 12px; }
+  .preview-workspace.pv3.pv3m .frame-option-info b { font-size: 11px; line-height: 1.35; }
   .preview-workspace.pv3.pv3m .frame-count { font-size: 0; }
+  .preview-workspace.pv3.pv3m .pv3-big { margin-top: 6px; padding: 4px 12px; }
+  html[data-page="preview"]:has(.pv3m) .line-float { transform: scale(.72); transform-origin: bottom right; }
   .preview-workspace.pv3.pv3m .frame-count::after { content: "左右滑動看更多"; font-size: 12px; }
   .preview-workspace.pv3.pv3m .pv3-swipe { order: 34; margin: 0; font-size: 12px; color: #8a7d70; }
 }
