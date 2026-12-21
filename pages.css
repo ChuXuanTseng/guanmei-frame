@@ -87,3 +87,58 @@ html.js-pages .preview-section { padding-top: 54px; padding-bottom: 72px; }
   .pv2 .upload-column { order: 6; margin-top: 16px; }
   .pv2 .preview-disclaimer { order: 7; margin: 12px 2px 0; }
 }
+
+/* 每個分頁最上面的編號標題不要離選單太遠 */
+html.js-pages .preview-section,
+html.js-pages .collection-section,
+html.js-pages .order-section { padding-top: 40px; }
+html.js-pages .intro-section,
+html.js-pages .service-section { padding-top: 40px; }
+html.js-pages .intro-section { padding-bottom: 56px; }
+html.js-pages .process-section { padding-top: 8px; padding-bottom: 80px; }
+html.js-pages .case-grid { margin-top: 30px; }
+@media (max-width: 850px) {
+  html.js-pages .preview-section,
+  html.js-pages .collection-section,
+  html.js-pages .order-section,
+  html.js-pages .intro-section,
+  html.js-pages .service-section { padding-top: 26px; }
+  html.js-pages .intro-section { padding-bottom: 40px; }
+  html.js-pages .process-section { padding-top: 0; padding-bottom: 56px; }
+}
+
+/* 框型預覽新排版的細部 */
+html.js-pages .preview-section { overflow-x: clip; }
+.preview-section:has(.pv2) .preview-heading { gap: 10px 60px; }
+.preview-section:has(.pv2) .preview-heading h2 { font-size: clamp(24px, 2.4vw, 32px); }
+.preview-section:has(.pv2) .preview-heading h2 br { display: none; }
+.preview-section:has(.pv2) .preview-heading p { line-height: 1.8; margin: 0; }
+.preview-workspace.pv2 { margin-top: 22px; }
+.pv2 .preview-side { grid-template-columns: minmax(0, 1fr); }
+.pv2 .preview-side > * { min-width: 0; }
+.pv2 .frame-picker .standard-bar { display: block; margin: 10px 0 0; }
+.pv2 .frame-picker .standard-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.pv2 .frame-picker.is-standard .standard-list { display: grid; }
+.pv2 .frame-picker:not(.is-standard) .standard-list { display: none; }
+.pv2 .standard-size { flex-direction: column; align-items: flex-start; gap: 1px; padding: 8px 10px; text-align: left; min-width: 0; }
+.pv2 .standard-size b { font-size: 13px; white-space: nowrap; }
+.pv2 .frame-picker.is-standard .frame-options { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 12px; }
+.pv2 .frame-picker.is-standard .frame-option { min-height: 0; }
+.pv2 .frame-picker.is-standard .frame-option-info { flex-direction: column; align-items: flex-start; gap: 0; }
+.pv2 .frame-picker.is-standard .frame-option-info b { overflow: visible; white-space: normal; }
+.pv2 .frame-picker .standard-more { width: 100%; margin-top: 12px; background: none; color: #2f2a25; border: 1px solid #2f2a25; }
+.pv2 .frame-picker .standard-more:hover { background: #2f2a25; color: #fff; }
+.pv2 .frame-picker.is-standard .standard-bar { display: flex; flex-direction: column; }
+.pv2 .frame-picker.is-standard { display: flex; flex-direction: column; }
+.pv2 .frame-picker.is-standard .standard-bar { display: contents; }
+.pv2 .frame-picker.is-standard .picker-label { order: 1; }
+.pv2 .frame-picker.is-standard .standard-list { order: 2; margin-top: 12px; }
+.pv2 .frame-picker.is-standard .frame-options { order: 3; }
+.pv2 .frame-picker.is-standard .standard-more { order: 4; }
+.pv2 .frame-picker.is-standard > * + * { margin-top: 0; }
+@media (max-width: 850px) {
+  .preview-workspace.pv2 { margin-top: 16px; }
+  .pv2 .frame-picker.is-standard .frame-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pv2 .frame-picker.is-standard .frame-option-info small { display: none; }
+}
+@media (max-width: 400px) { .pv2 .standard-size b { font-size: 12px; } }
