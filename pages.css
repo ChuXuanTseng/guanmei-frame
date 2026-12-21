@@ -45,3 +45,7 @@ html.js-pages .process-section { padding-top: 40px; }
 }
 
 html.js-pages { scrollbar-gutter: stable; }
+
+/* 訂購清單移到選框區下面 */
+.cart-box.is-below-picker { margin: 26px 0 0; max-width: 640px; }
+@media (max-width: 850px) { .cart-box.is-below-picker { max-width: none; margin-top: 20px; } }

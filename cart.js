@@ -25,7 +25,8 @@
   box.innerHTML = '<button class="button cart-add" type="button">加入訂購清單 <span>＋</span></button>'
     + '<div class="cart-panel" hidden><p class="cart-title">訂購清單</p><ul class="cart-list"></ul><p class="cart-total"></p>'
     + '<a class="button cart-go" href="#order">填聯絡資料並送出 <span>→</span></a></div>';
-  summary.after(box);
+  // 放在選框區下面：選完框往下就是「加入訂購清單」和清單，不用再往上滑
+  if (picker) { box.classList.add('is-below-picker'); picker.after(box); } else summary.after(box);
   const panel = box.querySelector('.cart-panel');
   const list = box.querySelector('.cart-list');
   const total = box.querySelector('.cart-total');
