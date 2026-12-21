@@ -28,7 +28,7 @@ function webglAvailable() {
 async function start() {
   const [THREE, core] = await Promise.all([
     import('./assets/vendor/three.module.min.js'),
-    import(`./frame3d.js?v=${REV}`)
+    import(`./frame3d.js?v=20261221-fit`)
   ]);
   core.registerFrames(window.GUANMEI_FRAMES);
   const grainUrl = (id) => (window.guanmeiGrainUrl && core.GRAIN_FRAMES[id]?.lazy ? window.guanmeiGrainUrl(id) : `assets/frames/grain/${id}-grain.jpg?v=${REV}`);
@@ -114,7 +114,7 @@ async function start() {
     preview.update({
       frameId, faceMm, depthMm, artW, artH, matMm,
       image: hasImage ? { width: artworkImage.naturalWidth, height: artworkImage.naturalHeight, source: artworkImage } : null,
-      imageKey: hasImage ? artworkImage.currentSrc || artworkImage.src : ''
+      imageKey: hasImage ? (artworkImage.currentSrc || artworkImage.src) + '|' + (window.guanmeiFitMode || '') : ''
     });
     const outerW = artW + 2 * faceMm;
     preview.setView({
@@ -204,7 +204,7 @@ async function start() {
     if (!kind || !active) return;
     const r = canvas.getBoundingClientRect();
     if (kind === 'reset') zoomTo(1, 0, 0);
-    else zoomTo(zoom.tz * (kind === 'in' ? 1.6 : 1 / 1.6), r.width / 2, r.height / 2);
+    else { const step = document.querySelector('.preview-workspace.pv3') ? 1.25 : 1.6; zoomTo(zoom.tz * (kind === 'in' ? step : 1 / step), r.width / 2, r.height / 2); }
   });
   canvas.addEventListener('wheel', (event) => {
     // 平常讓頁面照常捲動；已經放大，或是觸控板雙指開合（ctrl + 滾輪）時才縮放

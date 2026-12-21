@@ -27,7 +27,9 @@
     + '<a class="button cart-go" href="#order">填聯絡資料並送出 <span>→</span></a></div>';
   // 放在選框區下面：選完框往下就是「加入訂購清單」和清單，不用再往上滑
   // 新版排版（pv2）：清單跟著預覽放；舊排版維持放在選框區下面
-  if (document.querySelector('.preview-workspace.pv2') || !picker) summary.after(box);
+  const stepsSide = document.querySelector('.preview-workspace.pv3 .preview-side');
+  if (stepsSide) stepsSide.append(box);
+  else if (document.querySelector('.preview-workspace.pv2') || !picker) summary.after(box);
   else { box.classList.add('is-below-picker'); picker.after(box); }
   const panel = box.querySelector('.cart-panel');
   const list = box.querySelector('.cart-list');
@@ -85,7 +87,7 @@
     const h = Number(heightInput?.value) || 0;
     const mat = Number(matInput?.value) || 0;
     const match = picker?.classList.contains('is-standard')
-      ? standard.find((entry) => (code === entry.match || code.startsWith(`${entry.match}・`)) && entry.w === w && entry.h === h)
+      ? standard.find((entry) => (code === entry.match || code.startsWith(`${entry.match}・`)) && ((entry.w === w && entry.h === h) || (entry.w === h && entry.h === w)))
       : null;
     return { code, spec: `W${selected.dataset.width} × H${selected.dataset.height} mm`, w, h, mat, price: match ? match.price : 0, qty: 1 };
   }
@@ -122,6 +124,7 @@
     formNote.textContent = cart.length ? `訂購清單：${count} 個框${priced && !unpriced ? `，共 ${priced} 元` : ''}，會跟這張單一起送出。${unpriced && priced ? '清單裡有需要報價的款式，所以用詢價單送出。' : ''}` : '';
   }
 
+  window.guanmeiCart = { current };
   addButton.addEventListener('click', () => {
     const item = current();
     if (!item || !item.w || !item.h) return;

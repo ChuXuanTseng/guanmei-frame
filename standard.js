@@ -56,8 +56,9 @@
     const item = itemOf.get(option);
     if (!item || !picker.classList.contains('is-standard')) return;
     if (widthInput && heightInput) {
-      widthInput.value = item.w;
-      heightInput.value = item.h;
+      const landscape = window.guanmeiOrientation === 'landscape';
+      widthInput.value = landscape ? item.h : item.w;
+      heightInput.value = landscape ? item.w : item.h;
       widthInput.dispatchEvent(new Event('input', { bubbles: true }));
     }
     if (sizeSelect) {
@@ -99,6 +100,7 @@
   bar.querySelectorAll('.standard-size').forEach((button) => {
     button.addEventListener('click', () => { active = usable[Number(button.dataset.index)]; setMode(true); });
   });
+  window.guanmeiStandardRefresh = () => { if (picker.classList.contains('is-standard')) applyItem(options.querySelector('.frame-option.is-selected')); };
   bar.querySelector('.standard-more').addEventListener('click', () => setMode(false));
   bar.querySelector('.standard-back').addEventListener('click', () => setMode(true));
   document.querySelector('#new-order')?.addEventListener('click', () => setTimeout(() => setMode(true), 0));

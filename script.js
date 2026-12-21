@@ -170,11 +170,17 @@ function drawTexturedFramePreview() {
     const targetRatio = artBoxWidth / artBoxHeight;
     let drawWidth = artBoxWidth;
     let drawHeight = artBoxHeight;
-    if (imageRatio > targetRatio) drawHeight = artBoxWidth / imageRatio;
+    const fill = window.guanmeiFitMode === 'cover';
+    if ((imageRatio > targetRatio) !== fill) drawHeight = artBoxWidth / imageRatio;
     else drawWidth = artBoxHeight * imageRatio;
     const drawX = artX + (artBoxWidth - drawWidth) / 2;
     const drawY = artY + (artBoxHeight - drawHeight) / 2;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(artX, artY, artBoxWidth, artBoxHeight);
+    ctx.clip();
     ctx.drawImage(previewArtworkImage, drawX, drawY, drawWidth, drawHeight);
+    ctx.restore();
   } else {
     ctx.fillStyle = '#8c8175';
     ctx.textAlign = 'center';
@@ -339,6 +345,13 @@ let fitArtworkSizeOnLoad = false;
 previewArtworkImage?.addEventListener('load', () => {
   // 第一次載入照片時，保留目前的寬度，把高度換成照片本身的比例，
   // 讓框內開口跟照片一樣比例，照片不會被拉伸也不會留大片空白。
+  if (fitArtworkSizeOnLoad && document.querySelector('.preview-workspace.pv3 .frame-picker.is-standard')) {
+    // 新版排版：制式尺寸是固定的，上傳照片不改尺寸，照片放進這個尺寸裡
+    fitArtworkSizeOnLoad = false;
+    if (uploadStatus) uploadStatus.textContent += '　制式尺寸固定不變，照片會放進這個尺寸裡。';
+    updatePreviewDimensions();
+    return;
+  }
   if (fitArtworkSizeOnLoad && artworkWidthInput && artworkHeightInput && previewArtworkImage.naturalWidth > 0) {
     fitArtworkSizeOnLoad = false;
     const widthCm = clampArtworkDimension(artworkWidthInput, 40);

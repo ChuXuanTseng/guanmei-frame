@@ -1,0 +1,108 @@
+/* 框型預覽：五個步驟的新排版（pv3）。只有頁面上有 .pv3 時才會生效。 */
+.preview-section:has(.pv3) .preview-heading { gap: 10px 60px; }
+.preview-section:has(.pv3) .preview-heading h2 { font-size: clamp(24px, 2.4vw, 32px); }
+.preview-section:has(.pv3) .preview-heading h2 br { display: none; }
+.preview-section:has(.pv3) .preview-heading p { line-height: 1.8; margin: 0; }
+
+.preview-workspace.pv3 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 26px; margin-top: 20px; align-items: start; }
+.pv3 .live-preview-panel { position: sticky; top: 100px; padding: 18px 20px 16px; }
+.pv3 .preview-stage { min-height: 0; height: clamp(250px, 48vh, 460px); grid-template-rows: minmax(0, 1fr) 26px; }
+.pv3 .preview-disclaimer { margin-top: 8px; }
+.pv3-big { display: none; }
+
+.pv3 .preview-side { display: flex; flex-direction: column; min-width: 0; padding: 4px 22px 22px; background: #faf7f1; }
+.preview-workspace.pv3 .frame-picker,
+.preview-workspace.pv3 .frame-picker.is-standard,
+.preview-workspace.pv3 .upload-column,
+.preview-workspace.pv3 .standard-bar { display: contents; }
+.pv3 .preview-side > *, .pv3 .frame-picker > *, .pv3 .upload-column > *, .pv3 .standard-bar > * { min-width: 0; }
+
+/* 步驟標題 */
+.pv3-h { display: flex; align-items: center; gap: 10px; margin: 18px 0 10px; padding-top: 16px; border-top: 1px solid rgba(100, 79, 59, .2); font: 600 16px/1.3 var(--serif); color: var(--ink); letter-spacing: .04em; }
+.pv3-h[data-step="1"] { border-top: 0; margin-top: 4px; }
+.pv3-h i { display: grid; place-items: center; flex: 0 0 26px; width: 26px; height: 26px; border-radius: 50%; background: var(--clay); color: #fff; font: 600 13px/1 var(--sans); font-style: normal; }
+.pv3-h small { margin-left: auto; color: var(--muted); font: 400 11px var(--sans); letter-spacing: .02em; }
+.pv3-h[data-step="1"] { order: 10; } .pv3-h[data-step="2"] { order: 20; } .pv3-h[data-step="3"] { order: 30; } .pv3-h[data-step="4"] { order: 40; } .pv3-h[data-step="5"] { order: 50; }
+
+/* 1 上傳 */
+.pv3 .upload-dropzone { order: 11; min-height: 0; flex-direction: row; justify-content: flex-start; gap: 14px; padding: 14px 16px; text-align: left; }
+.pv3 .upload-dropzone .upload-icon { margin: 0; flex: 0 0 40px; }
+.pv3 .upload-dropzone b { font-size: 16px; }
+.pv3 .upload-dropzone small { margin-left: auto; }
+.pv3-sample { order: 12; align-self: flex-start; margin-top: 10px; padding: 0 0 2px; border: 0; border-bottom: 1px solid currentColor; background: none; color: #a0623f; font-size: 13px; cursor: pointer; }
+.pv3 .upload-status { order: 13; min-height: 0; margin: 8px 0 0; }
+
+/* 2 尺寸 */
+.pv3 .standard-list { order: 21; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; flex: none; width: 100%; }
+.pv3 .frame-picker:not(.is-standard) .standard-list { display: none; }
+.pv3 .standard-size { flex-direction: column; align-items: flex-start; gap: 1px; padding: 9px 10px; text-align: left; position: relative; }
+.pv3 .standard-size b { font-size: 13px; white-space: nowrap; }
+.pv3 .standard-size em { font-size: 14px; }
+.pv3 .standard-size > span { display: none; }
+.pv3-orient { order: 22; display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; color: var(--muted); }
+.pv3-seg { display: inline-flex; border: 1px solid #d5c8ba; background: #f4ede4; padding: 3px; gap: 3px; }
+.pv3-seg button { padding: 6px 14px; border: 0; background: none; color: #5d5248; font-size: 13px; cursor: pointer; }
+.pv3-seg button[aria-pressed="true"] { background: var(--clay); color: #fff; }
+.pv3 .preview-size-controls:not(.preview-mat-controls) { order: 23; margin-top: 10px; }
+.pv3 .frame-picker.is-standard ~ .upload-column .preview-size-controls:not(.preview-mat-controls) { display: none; }
+.pv3 .standard-more, .pv3 .standard-back { order: 24; align-self: flex-start; margin-top: 12px; }
+.pv3 .standard-more { padding: 8px 14px; background: none; color: #2f2a25; border: 1px solid #2f2a25; font-size: 12px; }
+.pv3 .standard-more:hover { background: #2f2a25; color: #fff; }
+
+/* 3 框款 */
+.pv3 .picker-label { display: none; }
+.pv3 .frame-filter { order: 32; width: fit-content; }
+.pv3 .frame-tools { order: 33; margin-top: 10px; flex-wrap: wrap; }
+.preview-workspace.pv3 .frame-picker .frame-options { order: 34; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; max-height: none; margin-top: 4px; padding: 2px; }
+.preview-workspace.pv3 .frame-picker:not(.is-standard) .frame-options { grid-template-columns: repeat(3, minmax(0, 1fr)); max-height: 46vh; overflow-y: auto; margin-top: 10px; }
+.pv3 .frame-option { position: relative; min-height: 0; }
+.pv3 .frame-option.is-selected { outline: 2px solid #a0623f; outline-offset: -2px; }
+.pv3 .frame-option.is-selected::after { content: "✓"; position: absolute; top: 5px; right: 5px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #a0623f; color: #fff; font: 700 13px/1 var(--sans); }
+.pv3 .frame-option-info { flex-direction: column; align-items: flex-start; gap: 0; }
+.pv3 .frame-option-info b { overflow: visible; white-space: normal; font-size: 13px; }
+.pv3 .frame-option-info small, .preview-workspace.pv3 .frame-picker.is-standard .frame-standard-tag { display: none; }
+.pv3-spec { order: 35; margin-top: 10px; font-size: 12px; color: var(--muted); }
+.pv3-spec summary { cursor: pointer; color: #5d5248; }
+.pv3-spec p { margin: 6px 0 0; }
+
+/* 4 留白 */
+.pv3-mat { order: 41; display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; align-items: center; }
+.pv3-mat svg { width: 92px; height: 70px; display: block; }
+.pv3-mat p { margin: 0; font-size: 12px; line-height: 1.7; color: #5d5248; }
+.pv3-mat p b { color: var(--ink); font-weight: 600; }
+.pv3-mat-none { order: 42; align-self: flex-start; margin-top: 10px; padding: 6px 14px; border: 1px solid #d5c8ba; background: #fffdf9; color: #2f2a25; font-size: 13px; cursor: pointer; }
+.pv3-mat-none[aria-pressed="true"] { border-color: #a0623f; box-shadow: inset 0 0 0 1px #a0623f; background: #f7ede6; }
+.pv3 .preview-mat-controls { order: 43; margin-top: 6px; }
+.pv3-mat-std { order: 43; margin: 10px 0 0; font-size: 12px; color: var(--muted); }
+.pv3 .preview-side.is-std .preview-mat-controls, .pv3 .preview-side.is-std .pv3-mat-none { display: none; }
+.pv3 .preview-side:not(.is-std) .pv3-mat-std { display: none; }
+.pv3-fit { order: 44; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; font-size: 12px; color: var(--muted); }
+.pv3-fit[hidden] { display: none; }
+.pv3-fit p { flex: 1 1 100%; margin: 0; font-size: 11px; }
+.pv3 .catalog-hint { display: none; }
+
+/* 5 確認 */
+.pv3-summary { order: 51; margin: 0; padding: 12px 14px; border: 1px solid #d5c8ba; background: #fffdf9; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; font-size: 13px; }
+.pv3-summary dt { color: var(--muted); font-size: 12px; }
+.pv3-summary dd { margin: 0; color: var(--ink); }
+.pv3-summary dd.pv3-price { font-weight: 700; color: #a0623f; font-size: 15px; }
+.pv3 .cart-box { order: 52; margin: 12px 0 0; }
+.pv3-after { order: 53; margin: 8px 0 0; font-size: 11px; color: var(--muted); }
+
+@media (max-width: 850px) {
+  /* 手機：上下排列，預覽放在第 1 步下面，不固定在畫面上 */
+  .preview-workspace.pv3 { display: flex; flex-direction: column; gap: 0; margin-top: 16px; padding: 4px 14px 18px; background: #faf7f1; align-items: stretch; }
+  .pv3 .preview-side { display: contents; }
+  .pv3 .live-preview-panel { order: 15; position: static; padding: 0; margin-top: 14px; background: none; }
+  .pv3 .preview-stage { height: min(34vh, 290px); }
+  .preview-workspace.pv3.is-big .preview-stage { height: 70vh; }
+  .pv3-big { display: block; margin: 8px auto 0; padding: 6px 14px; border: 1px solid #d5c8ba; background: #fffdf9; color: #2f2a25; font-size: 12px; cursor: pointer; }
+  .pv3 .preview-disclaimer { display: none; }
+  .preview-workspace.pv3 .frame-picker .frame-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .preview-workspace.pv3 .frame-picker:not(.is-standard) .frame-options { max-height: 60vh; }
+  .pv3 .upload-dropzone small { display: none; }
+}
+@media (max-width: 400px) {
+  .pv3 .standard-size b { font-size: 12px; }
+  .pv3 .standard-size { padding: 8px 7px; }
+}

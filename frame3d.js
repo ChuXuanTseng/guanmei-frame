@@ -415,10 +415,15 @@ export function createFramePreview3D(THREE, options) {
     }
     const img = state.image;
     if (img && img.width > 0) {
-      const r = Math.min(bw / img.width, bh / img.height);
+      const r = (window.guanmeiFitMode === 'cover' ? Math.max : Math.min)(bw / img.width, bh / img.height);
       const w = img.width * r;
       const h = img.height * r;
+      c.save();
+      c.beginPath();
+      c.rect(mat, mat, bw, bh);
+      c.clip();
       c.drawImage(img.source || img, (cw - w) / 2, (ch - h) / 2, w, h);
+      c.restore();
     } else {
       c.fillStyle = '#efebe3';
       c.fillRect(mat, mat, bw, bh);
