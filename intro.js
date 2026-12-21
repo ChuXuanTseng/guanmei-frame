@@ -19,6 +19,23 @@
   try { sessionStorage.setItem('gm-intro-seen', '1'); } catch (error) {}
 
   var base = script && script.src ? script.src.replace(/[^/]*$/, '') : '';
+  // <html class="gm-brand">：結尾改放品牌標誌（assets/brand/），沒有這個 class 就維持原本的店名文字
+  var branded = root.classList.contains('gm-brand');
+  var logo = null, logoReady = Promise.resolve();
+  if (branded) {
+    logo = new Image();
+    logo.alt = '冠美相框 Kuànbí Framing';
+    logo.className = 'gm-intro__logo';
+    logo.width = 611; logo.height = 261;
+    logoReady = new Promise(function (resolve) {
+      logo.onload = resolve;
+      logo.onerror = function () {
+        if (/\.webp$/.test(logo.src)) logo.src = base + 'assets/brand/logo-h.png';
+        else resolve();
+      };
+    });
+    logo.src = base + 'assets/brand/logo-h-2x.webp';
+  }
   // 都是網站「相框案例」裡的實拍照，裁近一點、縮小給動畫用（assets/intro/）
   var photos = [
     { id: 'cat-puzzle', w: 438, h: 539 },
@@ -88,6 +105,11 @@
     element('div', 'gm-intro__veil', overlay);
 
     var brand = element('div', 'gm-intro__brand', overlay);
+    if (branded) {
+      brand.appendChild(logo);
+      finishBuild();
+      return;
+    }
     var frame = element('span', 'gm-intro__frame', brand);
     frame.setAttribute('aria-hidden', 'true');
     frame.innerHTML = '<i></i><i></i><i></i><i></i><b></b>';
@@ -100,7 +122,10 @@
       span.style.setProperty('--gm-c', index);
     });
     element('p', 'gm-intro__en', brand).textContent = 'GUAN MEI FRAME';
+    finishBuild();
+  }
 
+  function finishBuild() {
     document.body.insertBefore(overlay, document.body.firstChild);
     root.classList.remove('gm-intro-on');
     root.classList.add('gm-intro-run');
@@ -173,7 +198,8 @@
   function showBrand() {
     if (finished) return;
     var fontReady = Promise.resolve();
-    try { fontReady = document.fonts.load('600 60px "Noto Serif TC"', '冠美相框'); } catch (error) {}
+    if (branded) fontReady = logoReady;
+    else try { fontReady = document.fonts.load('600 60px "Noto Serif TC"', '冠美相框'); } catch (error) {}
     var started = false;
     function start() {
       if (started || finished) return;

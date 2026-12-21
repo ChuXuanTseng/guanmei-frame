@@ -1,0 +1,181 @@
+/* 冠美相框品牌識別：依《品牌識別應用規範》(Version 1.0-26.10.08) 的標誌與色彩系統。
+   只有 <html class="gm-brand"> 的頁面會套用；拿掉這個 class 或這份檔案，網站就回到原本的樣子。
+   標準色：穩重深咖 #2d251a、質樸棕 #b38967、木藝棕 #956235、灰棕 #7a6a56
+   輔助色：冠美橘 #c45c1b、淺棕 #d4c7ad、亮棕 #f5f1df
+   相框商品照、框色色票、LINE 的綠色不在這裡改。 */
+html.gm-brand {
+  --gm-dark: #2d251a; --gm-tan: #b38967; --gm-wood: #956235; --gm-taupe: #7a6a56;
+  --gm-orange: #c45c1b; --gm-sand: #d4c7ad; --gm-cream: #f5f1df; --gm-white: #fffdf8;
+  --ink: #2d251a; --muted: #7a6a56; --cream: #f5f1df; --paper: #fdfbf4;
+  --clay: #c45c1b; --deep-clay: #956235; --line: rgba(45, 37, 26, .16);
+}
+
+/* ── 標誌 ─────────────────────────────────────────── */
+html.gm-brand .brand { gap: 0; }
+html.gm-brand .brand-logo { display: block; width: auto; height: 58px; }
+html.gm-brand .site-bar { border-top: 4px solid var(--gm-orange); border-bottom-color: rgba(45, 37, 26, .12); }
+html.gm-brand .main-nav > a:not(.nav-order)::after { background: var(--gm-orange); }
+html.gm-brand .nav-order { color: #fff; background: var(--gm-dark); font-weight: 600; }
+html.gm-brand .main-nav > a.nav-order.is-current { background: var(--gm-orange); }
+html.gm-brand .skip-link { background: var(--gm-dark); }
+
+/* ── 首頁 ─────────────────────────────────────────── */
+html.gm-brand .hero { position: relative; }
+html.gm-brand .eyebrow, html.gm-brand .section-kicker { font-size: 12px; }
+html.gm-brand .button-primary { background: var(--gm-orange); color: #fff; font-size: 15px; }
+html.gm-brand .button-primary:hover, html.gm-brand .button-primary:focus-visible { background: var(--gm-dark); }
+html.gm-brand .hero-art { background: var(--gm-sand); }
+html.gm-brand .arch-light { background: #e6ddc7; }
+html.gm-brand .hero-frame { background: var(--gm-dark); box-shadow: 18px 23px 30px rgba(45, 37, 26, .22); }
+html.gm-brand .frame-portrait { background: var(--gm-tan); }
+html.gm-brand .hero-caption { color: rgba(45, 37, 26, .78); }
+html.gm-brand .plant::after { background: var(--gm-taupe); }
+html.gm-brand .plant span { background: var(--gm-wood); }
+/* 手冊封面左側的深咖細條＋冠美橘色帶＋皇冠 */
+@media (min-width: 851px) {
+  html.gm-brand .hero::before {
+    content: ""; position: absolute; z-index: 1; left: 0; top: 0; bottom: 0; width: 66px;
+    border-left: 10px solid var(--gm-dark);
+    background: var(--gm-orange) url("assets/brand/crown-cream.png") center 44px / 38px auto no-repeat;
+  }
+  html.gm-brand .hero-copy { padding-left: 116px; }
+}
+
+/* ── 裝裱項目 ─────────────────────────────────────── */
+html.gm-brand .service-card:hover > span, html.gm-brand .service-card:focus-visible > span,
+html.gm-brand .service-card:hover small, html.gm-brand .service-card:focus-visible small { color: #fff; }
+html.gm-brand .service-card-gift { background: var(--gm-cream); }
+html.gm-brand .service-card-photo { background: radial-gradient(circle at 50% 34%, #f5f1df 0, #d4c7ad 58%, #7a6a56 100%); }
+html.gm-brand .service-card-photo:hover, html.gm-brand .service-card-photo:focus-visible { background: radial-gradient(circle at 50% 34%, #f8f5e8 0, #dbcfb8 58%, #7a6a56 100%); }
+html.gm-brand .service-card-photo > .service-card-content { color: #fff; background: linear-gradient(180deg, rgba(45, 37, 26, .06), transparent 46%, rgba(45, 37, 26, .9)); }
+html.gm-brand .service-card-photo > .service-card-content .service-number { color: var(--gm-cream); }
+html.gm-brand .service-card-photo > .service-card-content small { color: var(--gm-cream); }
+
+/* ── 框型預覽 ─────────────────────────────────────── */
+html.gm-brand .preview-section { background: var(--gm-cream); }
+html.gm-brand .upload-column, html.gm-brand .live-preview-panel,
+html.gm-brand .pv2 .frame-picker, html.gm-brand .pv3 .preview-side { background: var(--paper); }
+html.gm-brand .upload-dropzone { border-color: var(--gm-tan); }
+html.gm-brand .upload-dropzone:hover { background: var(--gm-cream); border-color: var(--gm-orange); }
+html.gm-brand .preview-label b { color: var(--gm-wood); }
+html.gm-brand .preview-stage { background: radial-gradient(circle at 48% 44%, #f9f6ea 0, #e6ddc7 57%, #d4c7ad 100%); }
+html.gm-brand .preview-placeholder, html.gm-brand .preview-disclaimer, html.gm-brand .preview-measure,
+html.gm-brand .preview-size-summary, html.gm-brand .preview-size-controls em, html.gm-brand .preview-size-controls > b,
+html.gm-brand .frame-count, html.gm-brand .frame-search, html.gm-brand .frame-filter-button,
+html.gm-brand .frame-option-info small, html.gm-brand .cart-item-text small, html.gm-brand .cart-qty .cart-remove,
+html.gm-brand .standard-size span, html.gm-brand .form-footnote, html.gm-brand .privacy { color: var(--gm-taupe); }
+html.gm-brand .line-send-note { color: var(--gm-taupe) !important; }
+html.gm-brand .preview-measure::before, html.gm-brand .preview-measure::after { background: rgba(45, 37, 26, .5); }
+html.gm-brand .preview-size-controls label, html.gm-brand .pv3-seg button, html.gm-brand .pv3-spec summary,
+html.gm-brand .pv3-mat p, html.gm-brand .standard-list li, html.gm-brand .standard-size, html.gm-brand .cart-total,
+html.gm-brand label, html.gm-brand legend { color: var(--gm-dark); }
+html.gm-brand .preview-size-controls input, html.gm-brand .frame-search input { border-color: var(--gm-sand); background: var(--gm-white); }
+html.gm-brand .frame-picker { border-top-color: rgba(45, 37, 26, .2); }
+html.gm-brand .frame-option { border-color: var(--gm-sand); background: var(--gm-white); }
+html.gm-brand .frame-option:hover { border-color: var(--gm-tan); }
+html.gm-brand .frame-option.is-selected { border-color: var(--gm-orange); background: var(--gm-cream); }
+html.gm-brand .pv3 .frame-option.is-selected { outline-color: var(--gm-orange); }
+html.gm-brand .pv3 .frame-option.is-selected::after { background: var(--gm-orange); color: #fff; }
+html.gm-brand .frame-catalog figure { background: var(--gm-cream); }
+html.gm-brand .frame-filter, html.gm-brand .pv3-seg { border-color: var(--gm-sand); background: var(--gm-cream); }
+html.gm-brand .frame-filter-button.is-active { color: #fff; }
+html.gm-brand .pv3-seg button[aria-pressed="true"] { color: #fff; }
+html.gm-brand .frame-options { scrollbar-color: var(--gm-tan) transparent; }
+html.gm-brand .frame-search input:focus { outline-color: var(--gm-orange); }
+html.gm-brand .preview-zoom button { border-color: var(--gm-sand); color: var(--gm-dark); background: rgba(253, 251, 244, .92); }
+html.gm-brand .preview-zoom button:hover, html.gm-brand .preview-zoom button:focus-visible { color: #fff; background: var(--gm-orange); border-color: var(--gm-orange); }
+html.gm-brand .frame-lightbox { background: rgba(45, 37, 26, .95); color: var(--gm-cream); }
+html.gm-brand .frame-lightbox-bar small, html.gm-brand .frame-lightbox-hint { color: var(--gm-sand); }
+html.gm-brand .frame-lightbox-actions button { border-color: rgba(245, 241, 223, .45); }
+html.gm-brand .standard-list li, html.gm-brand .standard-size, html.gm-brand .cart-panel, html.gm-brand .pv3-summary,
+html.gm-brand .pv3-mat-none, html.gm-brand .cart-qty button { border-color: var(--gm-sand); }
+html.gm-brand .standard-list li, html.gm-brand .standard-size, html.gm-brand .cart-panel, html.gm-brand .pv3-summary, html.gm-brand .pv3-mat-none { background: var(--gm-white); }
+html.gm-brand .standard-list b, html.gm-brand .standard-size b, html.gm-brand .cart-item-text b, html.gm-brand .cart-qty button, html.gm-brand .pv3-mat-none { color: var(--gm-dark); }
+html.gm-brand .standard-list em, html.gm-brand .standard-size em, html.gm-brand .frame-picker.is-standard .frame-standard-tag,
+html.gm-brand .cart-title, html.gm-brand .pv3-sample, html.gm-brand .pv3-summary dd.pv3-price, html.gm-brand .success-message .line-qr-short { color: var(--gm-wood); }
+html.gm-brand .standard-size.is-active, html.gm-brand .pv3-mat-none[aria-pressed="true"] { border-color: var(--gm-orange); box-shadow: inset 0 0 0 1px var(--gm-orange); background: var(--gm-cream); }
+html.gm-brand .standard-more, html.gm-brand .cart-go { color: #fff; background: var(--gm-dark); }
+html.gm-brand .pv2 .frame-picker .standard-more, html.gm-brand .pv3 .standard-more { color: var(--gm-dark); background: none; border-color: var(--gm-dark); }
+html.gm-brand .pv2 .frame-picker .standard-more:hover, html.gm-brand .pv3 .standard-more:hover { background: var(--gm-dark); color: #fff; }
+html.gm-brand .cart-add { color: #fff; background: var(--gm-orange); }
+html.gm-brand .cart-add:hover { background: var(--gm-dark); }
+html.gm-brand .cart-list li { border-top-color: rgba(45, 37, 26, .12); }
+html.gm-brand .pv3-h { border-top-color: rgba(45, 37, 26, .18); }
+html.gm-brand .pv3-h i { color: #fff; }
+html.gm-brand .line-qr-canvas { border-color: var(--gm-sand); }
+@media (max-width: 850px) {
+  html.gm-brand .pv2 .preview-label, html.gm-brand .pv2 .preview-size-summary, html.gm-brand .preview-workspace.pv3 { background: var(--paper); }
+  html.gm-brand .pv3-big { border-color: var(--gm-sand); background: var(--gm-white); color: var(--gm-dark); }
+  html.gm-brand .preview-workspace.pv3.pv3m .pv3-swipe { color: var(--gm-taupe); }
+}
+
+/* ── 相框案例（深色底）────────────────────────────── */
+html.gm-brand .collection-section { color: var(--gm-cream); background: var(--gm-dark); }
+html.gm-brand .collection-section .section-kicker.light { color: var(--gm-tan); }
+html.gm-brand .heading-row p, html.gm-brand .collection-footer p { color: var(--gm-sand); }
+html.gm-brand .case-image { background: #3d3427; }
+html.gm-brand .select-case { background: rgba(45, 37, 26, .86); }
+html.gm-brand .case-info p { color: var(--gm-sand); }
+html.gm-brand .collection-footer { border-top-color: rgba(245, 241, 223, .18); }
+html.gm-brand .button-outline { color: var(--gm-cream); border-color: var(--gm-tan); }
+html.gm-brand .case-filter-button { border-color: rgba(245, 241, 223, .4); color: var(--gm-cream); }
+html.gm-brand .case-filter-button:hover { border-color: var(--gm-cream); }
+html.gm-brand .case-filter-button.is-active { background: var(--gm-cream); border-color: var(--gm-cream); color: var(--gm-dark); }
+html.gm-brand .case-filter-note { background: rgba(245, 241, 223, .08); color: var(--gm-cream); }
+
+/* ── 關於冠美 ─────────────────────────────────────── */
+html.gm-brand .image-tag { color: #fff; }
+
+/* ── 立即詢價（冠美橘底，文字統一白色）─────────────── */
+html.gm-brand .order-section { color: #fff; background: var(--gm-orange); }
+html.gm-brand .order-section .section-kicker.light { color: #fff; }
+html.gm-brand .order-copy > p { color: #fff; font-size: 14px; }
+html.gm-brand .contact-card { border-top-color: rgba(255, 255, 255, .45); }
+html.gm-brand .contact-icon { border-color: rgba(255, 255, 255, .7); color: #fff; }
+html.gm-brand .contact-card span { color: #fff; font-size: 12px; }
+html.gm-brand .order-form, html.gm-brand .success-message { background: var(--gm-white); }
+html.gm-brand input:not([type="radio"]):not([type="checkbox"]), html.gm-brand select, html.gm-brand textarea { border-bottom-color: var(--gm-sand); }
+html.gm-brand .preview-size-controls input { border-color: var(--gm-sand); }
+html.gm-brand input:focus, html.gm-brand select:focus, html.gm-brand textarea:focus { border-color: var(--gm-orange); }
+html.gm-brand select { background-image: linear-gradient(45deg, transparent 50%, #7a6a56 50%), linear-gradient(135deg, #7a6a56 50%, transparent 50%); }
+html.gm-brand ::placeholder { color: #a39780; }
+html.gm-brand .choice-pills span { border-color: var(--gm-sand); }
+html.gm-brand .reference-note { color: var(--gm-dark); background: var(--gm-cream); }
+html.gm-brand .privacy input { border-color: var(--gm-tan); }
+html.gm-brand .button-cream { color: #fff; background: var(--gm-dark); }
+html.gm-brand .button-cream:hover, html.gm-brand .button-cream:focus-visible { background: var(--gm-wood); }
+html.gm-brand .success-message b { color: var(--gm-wood); }
+html.gm-brand .success-message .subtle { border-left-color: var(--gm-sand); background: var(--gm-cream); color: var(--gm-taupe); }
+
+/* ── 頁尾（深咖底：標誌用白字、相框保留原色）────────── */
+html.gm-brand .site-footer { color: var(--gm-cream); background: var(--gm-dark); box-shadow: 0 0 0 100vmax var(--gm-dark); clip-path: inset(0 -100vmax); padding-top: 34px; padding-bottom: 34px; }
+html.gm-brand .site-footer .brand-logo { height: 64px; }
+html.gm-brand .site-footer p { color: var(--gm-sand); }
+html.gm-brand .back-top { color: var(--gm-cream); border-bottom-color: var(--gm-tan); }
+
+/* ── 手機 ─────────────────────────────────────────── */
+@media (max-width: 850px) {
+  html.gm-brand .site-bar { top: -84px; }
+  html.gm-brand .site-header .brand { height: 80px; }
+  html.gm-brand .brand-logo { height: 57px; }
+  html.gm-brand .main-nav, html.gm-brand .main-nav.open { border-top-color: rgba(45, 37, 26, .12); }
+  html.gm-brand .main-nav > a.nav-order { color: #fff; }
+  html.gm-brand .site-footer { flex-wrap: wrap; gap: 14px 20px; }
+}
+
+/* ── 開場動畫 ─────────────────────────────────────── */
+html.gm-brand.gm-intro-on::before { background: #f5f1df; }
+html.gm-brand .gm-intro {
+  --gm-ink: #2d251a; --gm-muted: #7a6a56; --gm-clay: #c45c1b;
+  background: radial-gradient(120% 90% at 50% 38%, #fdfbf4 0, #f5f1df 55%, #e6ddc7 100%);
+}
+html.gm-brand .gm-intro__skip { background: rgba(253, 251, 244, .94); border-color: rgba(45, 37, 26, .55); box-shadow: 0 4px 14px rgba(45, 37, 26, .12); }
+html.gm-brand .gm-intro__skip:focus-visible { box-shadow: 0 0 0 3px rgba(196, 92, 27, .55); }
+html.gm-brand .gm-intro__tile { background: #d4c7ad; box-shadow: 0 12px 26px rgba(45, 37, 26, .2), 0 2px 6px rgba(45, 37, 26, .16); }
+html.gm-brand .gm-intro__veil { background: #f5f1df; }
+html.gm-brand .gm-intro.is-brand .gm-intro__veil { opacity: .9; }
+/* 結尾直接放品牌標誌（橫式），四周留白不放其他東西 */
+html.gm-brand .gm-intro__brand { padding: 0; top: 50%; }
+.gm-intro__logo { display: block; width: min(72vw, 500px); height: auto; opacity: 0; }
+.gm-intro.is-brand .gm-intro__logo { animation: gm-intro-rise .9s cubic-bezier(.2, .7, .2, 1) .35s both; }
+@media (orientation: landscape) and (max-height: 480px) { .gm-intro__logo { width: min(52vw, 420px); } }
