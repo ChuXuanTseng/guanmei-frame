@@ -75,6 +75,7 @@
     itemNote.textContent = list && askShop ? '選的是另外請店家推薦的那件作品，會帶到詢價單。'
       : list ? '加入清單時會記在那一框。已經在清單裡的，到詢價單逐框修改。'
         : works.length > 1 ? '會帶到詢價單的第 1 件，之後還能改。' : '會自動帶到詢價單，之後還能改。';
+    syncWorks();
   }
   function itemSelect(label, value) {
     const select = el('select', 'item-select');
@@ -186,6 +187,7 @@
     works.forEach((work, index) => {
       const name = `第 ${index + 1} 件`;
       work.title.textContent = name;
+      if (work.item.value && work.size.value) work.box.classList.remove('is-missing');
       work.box.setAttribute('role', 'group');
       work.box.setAttribute('aria-label', name);
       work.remove.hidden = works.length < 2;
