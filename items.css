@@ -15,14 +15,13 @@
 .order-form .order-list-item select.is-empty { border-color: var(--clay); color: var(--clay); }
 .many-hint { margin: 10px 0 0; font-size: 12px; line-height: 1.7; color: var(--muted); }
 .many-hint[hidden] { display: none; }
-.list-ask .order-list-item { margin-top: 6px; }
 
 /* 直接詢價：一件一件加作品 */
 .order-form .form-row.is-single { grid-template-columns: 1fr; }
 .works { min-width: 0; margin: 5px 0 20px; padding: 0; border: 0; }
-.works[hidden], .works [hidden], .list-extra[hidden] { display: none; }
+.works[hidden], .works [hidden], .order-list [hidden] { display: none; }
 .works legend { margin-bottom: 8px; }
-.work { margin-bottom: 10px; padding: 12px 14px; border: 1px solid var(--gm-sand, #d5c8ba); background: var(--gm-cream, #f7ede6); }
+.work { min-width: 0; margin: 0 0 10px; padding: 12px 14px; border: 1px solid var(--gm-sand, #d5c8ba); background: var(--gm-cream, #f7ede6); }
 .work.is-missing { border-color: var(--clay); box-shadow: inset 0 0 0 1px var(--clay); }
 .work-head { display: flex; align-items: center; justify-content: space-between; min-height: 32px; }
 .work-head b { font-size: 14px; font-weight: 600; color: var(--ink); }
@@ -37,6 +36,25 @@
 .work-qty input::-webkit-inner-spin-button, .work-qty input::-webkit-outer-spin-button { margin: 0; -webkit-appearance: none; }
 .work .custom-size { margin-top: 8px; padding: 10px 12px; background: #fffdf9; }
 .works-add { width: 100%; min-height: 44px; border: 1px dashed var(--clay); background: transparent; color: var(--clay); font-size: 14px; font-weight: 600; cursor: pointer; }
-.list-extra { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid rgba(45, 37, 26, .16); font-size: 13px; line-height: 1.7; color: var(--ink); }
-.order-list .list-extra p { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 0 0; }
-.list-extra .text-link { flex: 0 0 auto; padding: 6px 0; font-size: 13px; }
+.work-frame, .works-hint { display: none; }
+.work-line:has(> .work-frame) { display: none; }
+
+/* 有訂購清單：制式和客製分兩段，加的作品放在客製那一段 */
+.order-list .list-head { margin: 14px 0 6px; font-size: 14px; font-weight: 600; color: var(--clay); }
+.order-list .list-total { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 0 10px; margin: 10px 0 0; padding: 9px 0; border-top: 1px solid rgba(45, 37, 26, .16); font-size: 13px; color: var(--ink); }
+.order-list .list-total b { font-size: 16px; }
+.order-list .list-total small { margin: 0; }
+.works.in-list { margin: 12px 0 0; }
+.works.in-list .work { background: #fffdf9; }
+.works.in-list .work .custom-size { background: var(--gm-cream, #f7ede6); }
+.works.in-list .work-line:has(> .work-frame) { display: flex; }
+.works.in-list .work-frame { display: block; flex: 0 1 260px; font-size: 14px; }
+.works.in-list .works-hint { display: block; margin: 8px 0 0; font-size: 12px; line-height: 1.7; color: var(--muted); }
+.works-hint a { display: inline-block; padding: 4px 2px; color: var(--clay); text-decoration: underline; text-underline-offset: 3px; }
+/* 詢價單上的清單：每一框都能改數量、移除 */
+.order-list-tools { grid-column: 2 / -1; display: flex; align-items: center; gap: 10px; font-size: 12px; white-space: nowrap; color: var(--muted); }
+.order-list-tools > .row-qty { display: flex; align-items: center; margin-left: 24px; }
+.row-qty button { flex: 0 0 44px; height: 40px; border: 1px solid var(--gm-sand, #d5c8ba); background: #fffdf9; color: var(--ink); font-size: 16px; cursor: pointer; }
+.row-qty button:disabled { color: #b9afa3; cursor: default; }
+.order-list .row-qty b { min-width: 38px; text-align: center; }
+.order-list-tools .text-link { min-height: 40px; margin-left: auto; padding: 6px 4px; font-size: 13px; }

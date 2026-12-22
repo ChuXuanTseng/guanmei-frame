@@ -55,21 +55,43 @@
   // 項目改成逐件選（items-inquiry.js），表單原本的單選鈕只留著記錄，不再必填
   form.querySelectorAll('.item-selector input[required]').forEach((input) => { input.required = false; });
 
-  // 清單裡全是制式款 → 用精簡的「制式尺寸訂單」；有需要報價的款式或沒用清單 → 原本的客製詢價單
-  function setOrderMode(standardOrder) {
-    form.classList.toggle('is-standard-order', standardOrder);
-    typeField.value = standardOrder ? '制式尺寸訂單' : '';
-    if (heading) heading.textContent = standardOrder ? '制式尺寸訂單' : customText.heading;
-    if (submitButton) submitButton.innerHTML = standardOrder ? '送出訂單（用 LINE 傳送）<span>→</span>' : customText.submit;
-    if (footnote) footnote.textContent = standardOrder ? '制式尺寸為固定價格；送出後我們會與您確認訂單與取件或寄送方式。' : customText.footnote;
+  // standard：全是制式款，用精簡的「制式尺寸訂單」；custom：全部要報價，或沒用清單；
+  // mixed：制式和客製都有（客製也包含在詢價單上加的作品），一張單分兩段
+  function orderKind() {
+    const fixed = cart.some((item) => item.price);
+    const quoted = cart.some((item) => !item.price) || (window.guanmeiFormWorks?.() || 0) > 0;
+    return fixed && quoted ? 'mixed' : fixed ? 'standard' : 'custom';
+  }
+  const modeText = {
+    standard: { heading: '制式尺寸訂單', submit: '送出訂單（用 LINE 傳送）<span>→</span>', footnote: '制式尺寸為固定價格；送出後我們會與您確認訂單與取件或寄送方式。', done: '訂單已建立', number: '感謝您的訂購！您的訂單編號是 ' },
+    mixed: { heading: '制式訂單＋客製詢價', submit: '送出訂單和詢價（用 LINE 傳送）<span>→</span>', footnote: '制式框照固定價格；客製作品會先提供報價，再開始製作。', done: '訂單和詢價已建立', number: '感謝您的填寫！您的編號是 ' },
+    custom: customText
+  };
+  let shownKind = '';
+  function setOrderMode() {
+    const kind = orderKind();
+    const count = cart.reduce((sum, item) => sum + item.qty, 0);
+    const priced = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    formNote.hidden = cart.length === 0;
+    formNote.textContent = !cart.length ? ''
+      : kind === 'mixed' ? '這張單分兩段，送一次就好。制式框是固定價格，客製作品由門市報價。'
+        : `訂購清單：${count} 個框${kind === 'standard' ? `，共 ${priced} 元` : ''}，會跟這張單一起送出。`;
+    if (kind === shownKind) return;
+    shownKind = kind;
+    form.classList.toggle('is-standard-order', kind === 'standard');
+    form.classList.toggle('is-mixed-order', kind === 'mixed');
+    typeField.value = kind === 'standard' ? '制式尺寸訂單' : '';
+    if (heading) heading.textContent = modeText[kind].heading;
+    if (submitButton) submitButton.innerHTML = modeText[kind].submit;
+    if (footnote) footnote.textContent = modeText[kind].footnote;
   }
 
   form.addEventListener('submit', () => {
-    const standardOrder = form.classList.contains('is-standard-order');
+    const text = modeText[orderKind()];
     const title = success?.querySelector('h3');
     const numberText = success?.querySelector('h3 + p')?.firstChild;
-    if (title) title.textContent = standardOrder ? '訂單已建立' : customText.done;
-    if (numberText) numberText.textContent = standardOrder ? '感謝您的訂購！您的訂單編號是 ' : customText.number;
+    if (title) title.textContent = text.done;
+    if (numberText) numberText.textContent = text.number;
   });
 
   const formNote = document.createElement('p');
@@ -120,14 +142,18 @@
     total.textContent = `共 ${count} 個框${priced ? `，制式款小計 ${priced} 元` : ''}${unpriced ? `${priced ? '；其他' : '，'}款式由門市報價` : ''}。運費等其他費用由門市確認。`;
     field.value = cart.map(lineText).join('\n');
     if (sizeSelect) sizeSelect.required = cart.length === 0;
-    setOrderMode(cart.length > 0 && cart.every((item) => item.price));
-    formNote.hidden = cart.length === 0;
-    formNote.textContent = cart.length ? `訂購清單：${count} 個框${priced && !unpriced ? `，共 ${priced} 元` : ''}，會跟這張單一起送出。${unpriced && priced ? '清單裡有需要報價的款式，所以用詢價單送出。' : ''}` : '';
+    setOrderMode();
   }
 
   window.guanmeiCart = {
     current,
     items: () => cart,
+    line: lineText,
+    kind: orderKind,
+    refreshMode: setOrderMode,
+    // 詢價單上的清單也能改數量和移除，改的是同一份清單
+    setQty(index, qty) { if (cart[index] && qty > 0) { cart[index].qty = qty; render(); } },
+    remove(index) { if (cart[index]) { cart.splice(index, 1); render(); } },
     setType(index, type) { if (cart[index]) { cart[index].type = type; render(); } }
   };
   addButton.addEventListener('click', () => {
