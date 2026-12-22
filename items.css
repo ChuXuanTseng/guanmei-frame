@@ -41,7 +41,7 @@
 
 /* 有訂購清單：制式和客製分兩段，加的作品放在客製那一段 */
 .order-list .list-head { margin: 14px 0 6px; font-size: 14px; font-weight: 600; color: var(--clay); }
-.order-list .list-total { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 0 10px; margin: 10px 0 0; padding: 9px 0; border-top: 1px solid rgba(45, 37, 26, .16); font-size: 13px; color: var(--ink); }
+.order-list .list-total:not([hidden]) { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 0 10px; margin: 10px 0 0; padding: 9px 0; border-top: 1px solid rgba(45, 37, 26, .16); font-size: 13px; color: var(--ink); }
 .order-list .list-total b { font-size: 16px; }
 .order-list .list-total small { margin: 0; }
 .works.in-list { margin: 12px 0 0; }
