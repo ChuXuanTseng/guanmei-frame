@@ -22,6 +22,7 @@
     <link rel="stylesheet" href="intro.css?v=20261221-i2" />
     <link rel="stylesheet" href="brand.css?v=20261221-f2" />
     <link rel="stylesheet" href="inquiry.css?v=20261222-q5" />
+    <link rel="stylesheet" href="items.css?v=20261222-r1" />
     <script src="intro.js?v=20261221-b1"></script>
     <script>(function(){var m={about:"about",process:"about",services:"services","frame-preview":"preview",collection:"cases",order:"order"},h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}var d=document.documentElement;d.classList.add("js-pages");d.setAttribute("data-page",m[h]||"home")})();</script>
   </head>
@@ -35,8 +36,8 @@
         <nav class="main-nav" aria-label="主要選單">
           <a href="#top" data-tab="home">首頁</a>
           <a href="#services" data-tab="services"><span class="tab-long">裝裱</span>項目</a>
-          <a href="#frame-preview" data-tab="preview"><span class="tab-long">框型</span>預覽</a>
           <a href="#collection" data-tab="cases"><span class="tab-long">相框</span>案例</a>
+          <a href="#frame-preview" data-tab="preview"><span class="tab-long">框型</span>預覽</a>
           <a href="#about" data-tab="about">關於<span class="tab-long">冠美</span></a>
           <a class="nav-order" href="#order" data-tab="order"><span class="tab-long">立即</span>詢價</a>
         </nav>
@@ -102,7 +103,7 @@
       <section class="preview-section" id="frame-preview" data-page="preview">
         <div class="section-shell">
           <div class="preview-heading">
-            <div class="section-kicker"><span>03</span> 線上框型預覽</div>
+            <div class="section-kicker"><span>04</span> 線上框型預覽</div>
             <h2>先看一眼，<br />作品掛上牆的樣子。</h2>
             <p>上傳你的照片或作品圖，輸入作品長寬並選擇框型，就能立即查看接近成品比例的示意。<br />W 為框面寬、H 為框條厚度，單位皆為 mm。</p>
           </div>
@@ -190,7 +191,7 @@
 
       <section class="collection-section" id="collection" data-page="cases">
         <div class="section-shell collection-heading">
-          <div class="section-kicker light"><span>04</span> 相框實作案例</div>
+          <div class="section-kicker light"><span>03</span> 相框實作案例</div>
           <div class="heading-row">
             <h2>每一框，<br />都有自己的故事。</h2>
             <p>這些是冠美近期完成的裝裱案例。框材、尺寸與裱褙方式，都能依作品與空間量身搭配。</p>
@@ -274,7 +275,7 @@
             <div class="form-row">
               <label>電子信箱 <input name="email" type="email" autocomplete="email" placeholder="name@example.com" /></label>
             </div>
-            <fieldset class="item-selector"><legend>想要裝裱的項目 <i>*</i></legend><div class="choice-pills item-pills"><label><input type="radio" name="itemType" value="海報" required /><span>海報</span></label><label><input type="radio" name="itemType" value="拼圖" /><span>拼圖</span></label><label><input type="radio" name="itemType" value="照片" /><span>照片</span></label><label><input type="radio" name="itemType" value="美術作品" /><span>美術作品</span></label><label><input type="radio" name="itemType" value="宣紙裱褙" /><span>宣紙裱褙</span></label><label><input type="radio" name="itemType" value="捲軸" /><span>捲軸</span></label><label><input type="radio" name="itemType" value="恭賀送禮／紀念禮品" /><span>恭賀送禮</span></label><label><input type="radio" name="itemType" value="證書框" /><span>證書框</span></label></div><p class="item-hint" hidden>清單裡的框要裱不同東西時，請在補充需求寫明哪一框裱什麼。</p></fieldset>
+            <fieldset class="item-selector"><legend>想要裝裱的項目 <i>*</i></legend><div class="choice-pills item-pills"><label><input type="radio" name="itemType" value="海報" required /><span>海報</span></label><label><input type="radio" name="itemType" value="拼圖" /><span>拼圖</span></label><label><input type="radio" name="itemType" value="照片" /><span>照片</span></label><label><input type="radio" name="itemType" value="美術作品" /><span>美術作品</span></label><label><input type="radio" name="itemType" value="宣紙裱褙" /><span>宣紙裱褙</span></label><label><input type="radio" name="itemType" value="捲軸" /><span>捲軸</span></label><label><input type="radio" name="itemType" value="恭賀送禮／紀念禮品" /><span>恭賀送禮</span></label><label><input type="radio" name="itemType" value="證書框" /><span>證書框</span></label><label><input type="radio" name="itemType" value="其他／不確定" /><span>其他／不確定</span></label></div></fieldset>
             <fieldset class="style-selector"><legend>希望門市推薦的風格<small>（選填）</small></legend><div class="choice-pills"><label><input type="radio" name="style" value="" checked /><span>不指定</span></label><label><input type="radio" name="style" value="北歐淺木框" /><span>北歐淺木</span></label><label><input type="radio" name="style" value="霧黑細鋁框" /><span>霧黑細鋁</span></label><label><input type="radio" name="style" value="復古金飾框" /><span>復古金飾</span></label></div><p class="style-hint">還沒選框也可以詢價。選一個喜歡的方向，門市會照這個推薦框型。</p></fieldset>
             <input id="reference-example" type="hidden" name="reference" />
             <input id="frame-code" type="hidden" name="frameCode" value="101 小・紅" />
@@ -305,13 +306,13 @@
     <script src="script.js?v=20261221-f1"></script>
     <script src="assets/frames/standard.js?v=20261218-std3"></script>
     <script src="standard.js?v=20261221-s1"></script>
-    <script src="cart.js?v=20261221-s1"></script>
+    <script src="items-cart.js?v=20261222-r1"></script>
     <script src="vendor/qrcode.js?v=20261218-std3"></script>
     <script src="line-send.js?v=20261218-std3"></script>
     <script type="module" src="preview3d.js?v=20261221-s1"></script>
     <script src="pages.js?v=20261221-tabs"></script>
     <script src="cases.js?v=20261221-cases"></script>
     <script src="steps.js?v=20261221-s2"></script>
-    <script src="inquiry.js?v=20261222-q5"></script>
+    <script src="items-inquiry.js?v=20261222-r1"></script>
   </body>
 </html>

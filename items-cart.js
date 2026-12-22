@@ -1,4 +1,4 @@
-// 預覽版（先選裝裱項目）用的 cart.js：每一框多記一個裝裱項目 type。
+// 取代 cart.js：每一框多記一個裝裱項目 type。
 // 訂購清單：預覽時喜歡就按一下加入，可以一次訂多個框；送出時一起帶進 LINE（之後也帶進 Email 訂單）。
 (() => {
   const summary = document.querySelector('#preview-size-summary');

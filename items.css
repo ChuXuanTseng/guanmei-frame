@@ -1,4 +1,4 @@
-/* 預覽版：先選裝裱項目（搭配 items-cart.js、items-inquiry.js，疊在 inquiry.css 上） */
+/* 先選裝裱項目、逐件加作品、制式和客製同一張單（搭配 items-cart.js、items-inquiry.js，疊在 inquiry.css 上） */
 .item-pick { order: 14; margin-top: 14px; }
 .item-pick p { margin: 0; }
 .item-pick-title { font-size: 14px; font-weight: 600; color: var(--ink); }
