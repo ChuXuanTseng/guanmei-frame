@@ -1,0 +1,49 @@
+/* 詢價與門市資訊改善（搭配 inquiry.js） */
+
+/* 1 詢價頁逐框列出 */
+.order-list { margin: 0 0 17px; padding: 12px 14px; border: 1px solid var(--gm-sand, #d5c8ba); background: var(--gm-cream, #f7ede6); }
+.order-list[hidden] { display: none; }
+.order-list .reference-note.cart-form-note, .order-form.is-standard-order .order-list .cart-form-note { margin: 0 0 6px; padding: 0; background: none; color: var(--ink); font-size: 12px; line-height: 1.6; }
+.order-list ol { margin: 0; padding: 0; list-style: none; counter-reset: frame; }
+.order-list li { counter-increment: frame; display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 9px 0; border-top: 1px solid rgba(45, 37, 26, .16); }
+.order-list li:last-child { padding-bottom: 0; }
+.order-list li::before { content: counter(frame) "."; font-size: 13px; color: var(--muted); }
+.order-list b { display: block; font-size: 14px; font-weight: 600; color: var(--ink); }
+.order-list small { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
+.order-list-amount { text-align: right; white-space: nowrap; }
+.order-form.has-order-list label:has(> select[name="size"]) { display: none; }
+.order-form.has-order-list .form-row:has(select[name="size"]) { grid-template-columns: 1fr; }
+
+/* 2 自訂尺寸：電腦排在「作品尺寸／取件方式」下面一整列，手機緊接在作品尺寸後面 */
+.custom-size { grid-column: 1 / -1; order: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; padding: 12px 14px; background: var(--gm-cream, #f7ede6); }
+.custom-size[hidden] { display: none; }
+.custom-size p { grid-column: 1 / -1; margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+@media (max-width: 500px) { .custom-size { order: 0; } }
+
+/* 3 窄螢幕的框型預覽分頁：收起浮牌，改成頁面最下面的官方 LINE 連結 */
+.preview-line { display: none; }
+@media (max-width: 850px) {
+  html[data-page="preview"] .line-float { display: none; }
+  .preview-line { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; margin-top: 18px; padding: 8px 14px; border: 1px solid #05ad49; background: #fff; color: #0a5a2d; font-size: 14px; font-weight: 600; text-decoration: none; }
+  .preview-line small { font-size: 12px; font-weight: 400; }
+}
+
+/* 4 照片顯示方式：選中的按鈕加勾號；兩個按鈕都先留好勾號的位置，切換時不會跳動 */
+.pv3-fit .pv3-seg button::before { content: "✓"; margin-right: 5px; font-weight: 700; visibility: hidden; }
+.pv3-fit .pv3-seg button[aria-pressed="true"] { font-weight: 600; }
+.pv3-fit .pv3-seg button[aria-pressed="true"]::before { visibility: visible; }
+.pv3 .pv3-fit p { font-size: 12px; line-height: 1.7; color: var(--ink); }
+@media (max-width: 400px) { .pv3-fit .pv3-seg button { padding: 6px 9px 6px 7px; } }
+
+/* 5 門市資訊 */
+.contact-card.has-shop { align-items: flex-start; }
+.contact-card.has-shop > .contact-icon { flex: 0 0 34px; }
+.contact-card.has-shop b { font-size: 15px; font-weight: 600; }
+.shop-info { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 7px 14px; margin: 12px 0 0; font-size: 14px; line-height: 1.7; }
+.shop-info dt { white-space: nowrap; opacity: .85; }
+.shop-info dd { margin: 0; }
+.contact-card.has-shop a { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.shop-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 10px 0 0; font-size: 14px; }
+.shop-links a, .shop-info a { display: inline-block; padding: 6px 0; }
+.shop-info dt.is-link { padding: 6px 0; }
+.shop-links small { font-size: 12px; opacity: .9; }
