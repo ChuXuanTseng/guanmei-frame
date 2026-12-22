@@ -1,0 +1,18 @@
+/* 預覽版：先選裝裱項目（搭配 items-cart.js、items-inquiry.js，疊在 inquiry.css 上） */
+.item-pick { order: 14; margin-top: 14px; }
+.item-pick p { margin: 0; }
+.item-pick-title { font-size: 14px; font-weight: 600; color: var(--ink); }
+.item-pick-title small { font-size: 12px; font-weight: 400; color: var(--muted); }
+.item-pick-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 9px 0 8px; }
+.item-pick-list button { min-height: 36px; padding: 6px 12px; border: 1px solid var(--gm-sand, #d5c8ba); background: #fffdf9; color: var(--ink); font-size: 13px; cursor: pointer; }
+.item-pick-list button[aria-pressed="true"] { border-color: var(--clay); background: var(--clay); color: #fff; }
+.item-pick-list button[aria-pressed="true"]::before { content: "✓ "; font-weight: 700; }
+.item-pick .item-pick-note { font-size: 12px; line-height: 1.7; color: var(--muted); }
+/* 有清單時項目跟著每一框，整張單的項目收起來 */
+.order-form.has-order-list .item-selector { display: none; }
+.order-form .order-list-item { grid-column: 2 / -1; display: flex; align-items: center; gap: 10px; margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+.order-form .order-list-item select { flex: 0 1 170px; width: auto; min-width: 0; height: 36px; margin: 0; padding: 0 26px 0 10px; border: 1px solid var(--gm-sand, #d5c8ba); background-color: #fffdf9; font-size: 14px; color: var(--ink); }
+.order-form .order-list-item select.is-empty { border-color: var(--clay); color: var(--clay); }
+.many-hint { margin: 10px 0 0; font-size: 12px; line-height: 1.7; color: var(--muted); }
+.many-hint[hidden] { display: none; }
+.list-ask .order-list-item { margin-top: 6px; }
