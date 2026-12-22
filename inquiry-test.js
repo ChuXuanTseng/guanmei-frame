@@ -211,13 +211,16 @@
   if (stepSummary) new MutationObserver(() => {
     if (!askShop) return;
     const texts = { 框款顏色: '請店家推薦', 含框外尺寸: '依店家推薦的框型而定', 價格: '待報價（門市推薦框型後報價）' };
-    if (!sizeFrom) texts.作品尺寸 = '尺寸待確認（在第 2 步點選尺寸就會帶入）';
+    if (form.classList.contains('has-order-list')) texts.作品尺寸 = '請寫在詢價單的補充需求';
+    else if (!sizeFrom) texts.作品尺寸 = '尺寸待確認（在第 2 步點選尺寸就會帶入）';
     else if (sizeFrom === 'form') texts.作品尺寸 = `${sizeSelect.selectedOptions[0].textContent}（在詢價單選的）`;
     stepSummary.querySelectorAll('dt').forEach((dt) => { if (texts[dt.textContent]) dt.nextElementSibling.textContent = texts[dt.textContent]; });
   }).observe(stepSummary, { childList: true });
   const matText = document.querySelector('.pv3-mat p');
   if (matText) new MutationObserver(() => {
-    if (askShop && matText.lastChild?.textContent.startsWith(' 約')) matText.lastChild.textContent = ' 依店家推薦的框型而定';
+    if (!askShop || !matText.lastChild?.textContent.startsWith(' 約')) return;
+    matText.lastChild.textContent = ' 依店家推薦的框型而定';
+    if (sizeFrom !== 'preview' || form.classList.contains('has-order-list')) matText.childNodes[1].textContent = ' 還沒選，畫面先用示意尺寸';
   }).observe(matText, { childList: true });
 
   form.addEventListener('reset', () => { chosenSize = ''; picked.frame = null; picked.size = false; sizeFrom = ''; autoSize = false; askShop = false; setTimeout(() => { syncCustomSize(); paintAsk(); }, 0); });
