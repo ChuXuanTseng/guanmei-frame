@@ -28,7 +28,7 @@
 .work-head b { font-size: 14px; font-weight: 600; color: var(--ink); }
 .work-head .text-link { padding: 6px 0; font-size: 13px; }
 .work-line { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 8px; font-size: 13px; color: var(--ink); }
-.work-line > span:first-child { flex: 0 0 auto; }
+.work-line > span:first-child { flex: 0 0 42px; }
 .order-form .work-line select { flex: 0 1 260px; width: auto; min-width: 0; height: 40px; margin: 0; padding: 0 28px 0 11px; border: 1px solid var(--gm-sand, #d5c8ba); background-color: #fffdf9; font-size: 14px; text-overflow: ellipsis; }
 .work-qty { display: flex; flex: 0 1 260px; }
 .work-qty button { flex: 0 0 44px; height: 40px; border: 1px solid var(--gm-sand, #d5c8ba); background: #fffdf9; color: var(--ink); font-size: 16px; cursor: pointer; }
