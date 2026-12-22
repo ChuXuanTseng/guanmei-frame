@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>暫時測試頁</title>
 <style>body{margin:0;background:#efe9df;font:14px sans-serif}#g{display:grid;grid-template-columns:repeat(3,640px)}.c{position:relative;height:330px;width:640px}.c canvas{position:absolute;top:22px;width:316px;height:304px}.c b{position:absolute;left:6px;top:2px}</style></head>
-<body><div id="g"></div><p id="s">busy</p>
+<body><div id="g"></div><p id="s">busy</p><script>const E=(m)=>{document.querySelector("#s").textContent="done err "+m};addEventListener("error",(e)=>E(e.message+" "+e.lineno),true);addEventListener("unhandledrejection",(e)=>E(e.reason?.stack||e.reason))</script>
 <script src="assets/frames/catalog.js"></script><script src="assets/frames/hd.js"></script>
 <script>window.guanmeiGrainUrl=(id)=>`assets/frames/grain/${id}-grain.jpg`;</script><script src="grain-clean.js"></script>
 <script type="module">
