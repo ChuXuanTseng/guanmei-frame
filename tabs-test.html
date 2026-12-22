@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>test</title>
+<style>body{margin:8px;font:12px monospace}#f{display:flex;gap:8px}iframe{border:1px solid;height:560px}</style><div id="f"></div><pre id="o">running</pre>
+<script>
+const wait=(t)=>new Promise(r=>setTimeout(r,t)),o=document.getElementById('o'),out=[];
+const load=(f,u)=>new Promise(r=>{f.onload=()=>r();f.src=u});
+const base='item-preview.html?t='+Date.now();
+const shown=(d)=>[...d.querySelectorAll('main > [data-page]')].filter(e=>e.getBoundingClientRect().height>0).map(e=>e.id||'home').join('+');
+const cur=(d)=>[...d.querySelectorAll('.main-nav a[aria-current]')].map(a=>a.innerText.replace(/\s/g,'')).join('+');
+(async()=>{
+ for(const w of [1180,360,378,390]){
+  const f=document.createElement('iframe');f.style.width=w+'px';document.getElementById('f').append(f);
+  await load(f,base+w+'#services');await wait(900);
+  const d=f.contentDocument,W=f.contentWindow;
+  const tabs=[...d.querySelectorAll('.main-nav a')].sort((a,b)=>a.getBoundingClientRect().left-b.getBoundingClientRect().left);
+  out.push(w+' 順序 '+tabs.map(a=>a.innerText.replace(/\s/g,'')).join(' / ')+' | 選單右緣 '+Math.round(Math.max(...tabs.map(a=>a.getBoundingClientRect().right)))+' 橫向超出 '+(d.documentElement.scrollWidth-d.documentElement.clientWidth));
+  for(const a of tabs){const r=a.getBoundingClientRect(),h=d.elementFromPoint(r.left+r.width/2,r.top+r.height/2);a.click();await wait(250);
+   const k=[...d.querySelectorAll('main .section-kicker')].filter(e=>e.getBoundingClientRect().height>0).map(e=>e.innerText.replace(/\s+/g,'')).join(',');
+   out.push('  按 '+a.innerText.replace(/\s/g,'')+(a.contains(h)?'':' [被蓋住]')+' → '+shown(d)+' 標示 '+cur(d)+' '+k);}
+  o.textContent=out.join('\n');
+  for(const h of ['','#top','#services','#frame-preview','#collection','#about','#process','#order']){await load(f,'about:blank');await load(f,base+w+h);await wait(500);out.push('  開 '+(h||'(無)')+' → '+shown(f.contentDocument)+' 標示 '+cur(f.contentDocument));}
+  await load(f,'about:blank');await load(f,base+w+'#collection');await wait(400);if(w===1180)f.style.display='none';
+  o.textContent=out.join('\n');
+ }
+ out.push('DONE');o.textContent=out.join('\n');
+})();
+</script>
