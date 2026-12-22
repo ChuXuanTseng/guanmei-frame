@@ -129,6 +129,7 @@
   askGo.href = '#order';
   askGo.append(el('span', '', '→'));
   const askAfter = el('p', 'ask-after');
+  const stepTitle = document.querySelector('.pv3-h[data-step="5"] span');
   document.querySelector('.cart-add')?.after(askGo, askAfter);
 
   // 詢價單最上面：現在的框型是什麼、可以改
@@ -183,6 +184,7 @@
     // 預覽要有一款框才畫得出來，所以框留著當示意，但不算選中
     document.querySelectorAll('.frame-option.is-selected').forEach((option) => option.setAttribute('aria-pressed', String(!askShop)));
     askAfter.textContent = list ? '清單照舊，這件會另外寫進詢價單。請在補充需求寫明是哪一件。' : '不用加入清單，填好詢價單就能送出，門市推薦框型後再報價。';
+    if (stepTitle) stepTitle.textContent = !askShop ? '確認後加入清單' : '確認後填詢價單';
     frameRow.hidden = list;
     frameText.replaceChildren('框型：', el('b', '', askShop ? '✓ 請店家推薦' : picked.frame ? picked.frame.code : '還沒選'), askShop || !picked.frame ? '' : '（只在預覽看過，還沒加入清單）');
     frameAsk.hidden = askShop;
