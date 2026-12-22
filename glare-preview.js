@@ -7,13 +7,15 @@
   const bar = document.querySelector('#glare-bar');
   const pick = list.some(([id]) => id === params.get('f')) ? params.get('f') : '';
   const css = document.createElement('style');
-  css.textContent = '.glare-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 18px;padding:12px 16px;border:1px solid #d4c7ad;border-radius:12px;background:#f5f1df;color:#2d251a;font-size:15px}.glare-bar select{font:inherit;padding:8px 10px;border:1px solid #b38967;border-radius:8px;background:#fff;color:inherit;min-height:44px}.glare-bar div{display:flex;border:1px solid #b38967;border-radius:8px;overflow:hidden}.glare-bar button{font:inherit;border:0;padding:8px 16px;min-height:44px;background:#fff;color:inherit;cursor:pointer}.glare-bar button[aria-pressed=true]{background:#956235;color:#fff}';
+  css.textContent = '.glare-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:24px 0 0;padding:12px 16px;border:1px solid #d4c7ad;border-radius:12px;background:#f5f1df;color:#2d251a;font-size:15px}.glare-bar label{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:15px;color:inherit}.glare-bar label select{appearance:auto;width:auto;min-width:150px;font-size:16px;padding:8px 10px;border:1px solid #b38967;border-radius:8px;background:#fff;color:#2d251a;min-height:44px}.glare-bar + .preview-workspace{margin-top:18px}.glare-bar div{display:flex;border:1px solid #b38967;border-radius:8px;overflow:hidden}.glare-bar button{font:inherit;border:0;padding:8px 16px;min-height:44px;background:#fff;color:inherit;cursor:pointer}.glare-bar button[aria-pressed=true]{background:#956235;color:#fff}';
   document.head.append(css);
   bar.innerHTML = `<label>預覽版：修過反光的 ${list.length} 款 <select><option value="">選一款來看</option>${list.map(([id, name]) => `<option value="${id}"${id === pick ? ' selected' : ''}>${name}</option>`).join('')}</select></label><div role="group" aria-label="對照"><button type="button" data-v="new" aria-pressed="${!old}">修掉後</button><button type="button" data-v="old" aria-pressed="${old}">現在</button></div>`;
   const select = bar.querySelector('select');
   const choose = (id) => {
     const option = document.querySelector(`.frame-option[data-frame="${id}"]`);
     if (!option) return;
+    // 這些款式不是制式框，先切到完整款式，免得帶著制式價格
+    if (document.querySelector('.frame-picker')?.classList.contains('is-standard')) document.querySelector('.standard-more')?.click();
     document.querySelector(`[data-frame-filter="${option.dataset.category}"]`)?.click();
     option.click();
   };
