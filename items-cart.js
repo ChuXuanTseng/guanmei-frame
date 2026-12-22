@@ -64,7 +64,7 @@
   }
   const modeText = {
     standard: { heading: '制式尺寸訂單', submit: '送出訂單（用 LINE 傳送）<span>→</span>', footnote: '制式尺寸為固定價格；送出後我們會與您確認訂單與取件或寄送方式。', done: '訂單已建立', number: '感謝您的訂購！您的訂單編號是 ' },
-    mixed: { heading: '制式訂單＋客製詢價', submit: '送出訂單和詢價（用 LINE 傳送）<span>→</span>', footnote: '制式框照固定價格；客製作品會先提供報價，再開始製作。', done: '訂單和詢價已建立', number: '感謝您的填寫！您的編號是 ' },
+    mixed: { heading: '制式訂單＋客製詢價', submit: '一起送出（用 LINE 傳送）<span>→</span>', footnote: '制式框照固定價格；客製作品會先提供報價，再開始製作。', done: '訂單和詢價已建立', number: '感謝您的填寫！您的編號是 ' },
     custom: customText
   };
   let shownKind = '';
