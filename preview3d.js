@@ -140,7 +140,7 @@ async function start() {
   function sharpen(id) {
     if (!hdSet.has(id) || hdAsked.has(id) || !preview.isGrainReady(id)) return;
     hdAsked.add(id);
-    loader.loadAsync(`assets/frames/grain-hd/${id}-grain.jpg?v=${REV}`).then((texture) => preview.upgrade(id, texture)).catch(() => {});
+    loader.loadAsync(window.guanmeiHdUrl?.(id) || `assets/frames/grain-hd/${id}-grain.jpg?v=${REV}`).then((texture) => preview.upgrade(id, texture)).catch(() => {});
   }
 
   function request() {
