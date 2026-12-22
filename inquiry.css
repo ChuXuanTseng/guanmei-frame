@@ -52,3 +52,30 @@
 .item-hint, .style-hint { margin: 8px 0 0; font-size: 12px; line-height: 1.7; color: var(--muted); }
 .item-hint[hidden] { display: none; }
 .style-selector legend small { margin-left: 4px; font-size: 12px; color: var(--muted); }
+
+/* 7 不知道，請店家推薦：在分類按鈕下面、框款圖片上面 */
+.ask-shop { order: 33; display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 10px; padding: 11px 14px; border: 1px solid var(--clay); background: #fffdf9; color: var(--ink); text-align: left; cursor: pointer; }
+.ask-shop i { display: grid; place-items: center; flex: 0 0 22px; height: 22px; border: 1.5px solid var(--clay); background: #fff; font: 700 14px/1 var(--sans); }
+.ask-shop[aria-pressed="true"] { background: var(--gm-cream, #f7ede6); box-shadow: inset 0 0 0 1px var(--clay); }
+.ask-shop[aria-pressed="true"] i { background: var(--clay); color: #fff; }
+.ask-shop[aria-pressed="true"] i::before { content: "✓"; }
+.ask-shop b { display: block; font-size: 15px; font-weight: 600; }
+.ask-shop small { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
+.ask-name, .ask-preview-note, .ask-go, .ask-after { display: none; }
+.pv3.is-ask-shop .frame-option.is-selected { border-color: var(--line); background: #fffdf9; box-shadow: none; }
+.pv3.is-ask-shop .frame-option.is-selected:not(:focus-visible) { outline: 0; }
+.pv3.is-ask-shop .frame-option.is-selected::after { content: none; }
+.is-ask-shop #selected-frame-name, .is-ask-shop #frame-detail-button, .is-ask-shop .pv3-spec, .is-ask-shop .cart-add, .is-ask-shop .pv3-after, .is-ask-shop .preview-size-summary { display: none; }
+.is-ask-shop .preview-measure { visibility: hidden; }
+.is-ask-shop .ask-name { display: inline; }
+.is-ask-shop .ask-preview-note { display: block; margin: 6px 0; font-size: 13px; line-height: 1.6; color: var(--ink); }
+.is-ask-shop:not(.has-list) .ask-go { display: flex; width: 100%; background: var(--clay); color: #fff; text-decoration: none; font-size: 14px; }
+.is-ask-shop .ask-after { display: block; margin: 8px 0 0; font-size: 12px; line-height: 1.7; color: var(--muted); }
+
+.frame-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; margin: 0 0 18px; padding: 10px 14px; border: 1px solid var(--gm-sand, #d5c8ba); background: var(--gm-cream, #f7ede6); font-size: 14px; }
+.frame-row[hidden], .frame-row [hidden], .list-ask[hidden] { display: none; }
+.frame-row p { margin: 0; line-height: 1.7; }
+.frame-row span { display: flex; gap: 18px; }
+.frame-row .text-link, .list-ask .text-link { padding: 6px 0; font-size: 13px; }
+.list-ask { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid rgba(45, 37, 26, .16); font-size: 12px; line-height: 1.7; color: var(--muted); }
+.list-ask .text-link { margin-left: 10px; }
