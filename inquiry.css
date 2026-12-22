@@ -47,3 +47,8 @@
 .shop-links a, .shop-info a { display: inline-block; padding: 6px 0; }
 .shop-info dt.is-link { padding: 6px 0; }
 .shop-links small { font-size: 12px; opacity: .9; }
+
+/* 6 裝裱項目和風格的說明 */
+.item-hint, .style-hint { margin: 8px 0 0; font-size: 12px; line-height: 1.7; color: var(--muted); }
+.item-hint[hidden] { display: none; }
+.style-selector legend small { margin-left: 4px; font-size: 12px; color: var(--muted); }
