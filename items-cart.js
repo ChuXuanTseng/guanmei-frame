@@ -52,14 +52,13 @@
     done: success?.querySelector('h3')?.textContent,
     number: success?.querySelector('h3 + p')?.firstChild?.textContent
   };
-  const requiredInputs = [...form.querySelectorAll('.item-selector input[required], .style-selector input[required]')];
+  // 項目改成逐件選（items-inquiry.js），表單原本的單選鈕只留著記錄，不再必填
+  form.querySelectorAll('.item-selector input[required]').forEach((input) => { input.required = false; });
 
   // 清單裡全是制式款 → 用精簡的「制式尺寸訂單」；有需要報價的款式或沒用清單 → 原本的客製詢價單
   function setOrderMode(standardOrder) {
     form.classList.toggle('is-standard-order', standardOrder);
     typeField.value = standardOrder ? '制式尺寸訂單' : '';
-    // 有清單時項目跟著每一框，整張單的項目就不用再選
-    requiredInputs.forEach((input) => { input.required = cart.length === 0; });
     if (heading) heading.textContent = standardOrder ? '制式尺寸訂單' : customText.heading;
     if (submitButton) submitButton.innerHTML = standardOrder ? '送出訂單（用 LINE 傳送）<span>→</span>' : customText.submit;
     if (footnote) footnote.textContent = standardOrder ? '制式尺寸為固定價格；送出後我們會與您確認訂單與取件或寄送方式。' : customText.footnote;

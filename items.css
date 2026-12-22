@@ -8,11 +8,35 @@
 .item-pick-list button[aria-pressed="true"] { border-color: var(--clay); background: var(--clay); color: #fff; }
 .item-pick-list button[aria-pressed="true"]::before { content: "✓ "; font-weight: 700; }
 .item-pick .item-pick-note { font-size: 12px; line-height: 1.7; color: var(--muted); }
-/* 有清單時項目跟著每一框，整張單的項目收起來 */
-.order-form.has-order-list .item-selector { display: none; }
+/* 項目改成逐件或逐框選，原本整張單的單選鈕收起來 */
+.order-form .item-selector { display: none; }
 .order-form .order-list-item { grid-column: 2 / -1; display: flex; align-items: center; gap: 10px; margin: 2px 0 0; font-size: 12px; white-space: nowrap; color: var(--muted); }
 .order-form .order-list-item select { flex: 1 1 0; width: auto; max-width: 170px; min-width: 0; height: 36px; margin: 0; padding: 0 26px 0 10px; border: 1px solid var(--gm-sand, #d5c8ba); background-color: #fffdf9; font-size: 14px; color: var(--ink); }
 .order-form .order-list-item select.is-empty { border-color: var(--clay); color: var(--clay); }
 .many-hint { margin: 10px 0 0; font-size: 12px; line-height: 1.7; color: var(--muted); }
 .many-hint[hidden] { display: none; }
 .list-ask .order-list-item { margin-top: 6px; }
+
+/* 直接詢價：一件一件加作品 */
+.order-form .form-row.is-single { grid-template-columns: 1fr; }
+.works { min-width: 0; margin: 5px 0 20px; padding: 0; border: 0; }
+.works[hidden], .works [hidden], .list-extra[hidden] { display: none; }
+.works legend { margin-bottom: 8px; }
+.work { margin-bottom: 10px; padding: 12px 14px; border: 1px solid var(--gm-sand, #d5c8ba); background: var(--gm-cream, #f7ede6); }
+.work.is-missing { border-color: var(--clay); box-shadow: inset 0 0 0 1px var(--clay); }
+.work-head { display: flex; align-items: center; justify-content: space-between; min-height: 32px; }
+.work-head b { font-size: 14px; font-weight: 600; color: var(--ink); }
+.work-head .text-link { padding: 6px 0; font-size: 13px; }
+.work-line { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 8px; font-size: 13px; color: var(--ink); }
+.work-line > span:first-child { flex: 0 0 auto; }
+.order-form .work-line select { flex: 0 1 260px; width: auto; min-width: 0; height: 40px; margin: 0; padding: 0 28px 0 11px; border: 1px solid var(--gm-sand, #d5c8ba); background-color: #fffdf9; font-size: 14px; text-overflow: ellipsis; }
+.work-qty { display: flex; flex: 0 1 260px; }
+.work-qty button { flex: 0 0 44px; height: 40px; border: 1px solid var(--gm-sand, #d5c8ba); background: #fffdf9; color: var(--ink); font-size: 16px; cursor: pointer; }
+.work-qty button:disabled { color: #b9afa3; cursor: default; }
+.order-form .work-qty input { flex: 1 1 auto; width: 40px; min-width: 0; height: 40px; padding: 0; border: 1px solid var(--gm-sand, #d5c8ba); border-width: 1px 0; background: #fffdf9; font-size: 14px; text-align: center; appearance: textfield; -moz-appearance: textfield; }
+.work-qty input::-webkit-inner-spin-button, .work-qty input::-webkit-outer-spin-button { margin: 0; -webkit-appearance: none; }
+.work .custom-size { margin-top: 8px; padding: 10px 12px; background: #fffdf9; }
+.works-add { width: 100%; min-height: 44px; border: 1px dashed var(--clay); background: transparent; color: var(--clay); font-size: 14px; font-weight: 600; cursor: pointer; }
+.list-extra { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid rgba(45, 37, 26, .16); font-size: 13px; line-height: 1.7; color: var(--ink); }
+.order-list .list-extra p { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 0 0; }
+.list-extra .text-link { flex: 0 0 auto; padding: 6px 0; font-size: 13px; }

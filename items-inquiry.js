@@ -1,4 +1,4 @@
-// 預覽版（先選裝裱項目）用的 inquiry.js：框型預覽就能選裝裱項目，詢價單逐框帶入、可以改。
+// 預覽版（先選裝裱項目）用的 inquiry.js：框型預覽就能選裝裱項目，詢價單逐框帶入、可以改；直接詢價可以一件一件加作品。
 // 詢價與門市資訊改善：詢價頁逐框列出、自訂尺寸選填欄位、風格改成選填的推薦方向、選框處可以請店家推薦、換圖回到完整顯示。
 // 要放在 cart.js、standard.js、steps.js 之後載入；沒有載入這支檔案的頁面不受影響。
 (() => {
@@ -28,6 +28,11 @@
   let draftUsed = false; // 已經記到清單的某一框了
   let heldItem = '';
   let wasAsk = false;
+  // 客人真的點過的框和尺寸（頁面自己預選的不算），直接詢價時才不會帶出沒選過的東西
+  const picked = { frame: null, size: false };
+  let sizeFrom = ''; // 尺寸最後是在哪裡選的：preview（框型預覽）、form（詢價單），空的代表還沒選
+  let chosenSize = '';
+  let autoSize = false;
   window.guanmeiItemType = () => draftItem;
   const itemPick = el('div', 'item-pick');
   const itemTitle = el('p', 'item-pick-title', '要裝裱什麼？');
@@ -63,11 +68,13 @@
     const list = form.classList.contains('has-order-list');
     itemRadios.forEach((radio) => { radio.checked = radio.value === draftItem; });
     itemPills.querySelectorAll('button').forEach((pill) => pill.setAttribute('aria-pressed', String(pill.dataset.item === draftItem)));
+    works[0].item.value = draftItem;
+    works[0].item.classList.toggle('is-empty', !draftItem);
     listAskItem.value = draftItem;
     listAskItem.classList.toggle('is-empty', !draftItem);
     itemNote.textContent = list && askShop ? '選的是另外請店家推薦的那件作品，會帶到詢價單。'
       : list ? '加入清單時會記在那一框。已經在清單裡的，到詢價單逐框修改。'
-        : '會自動帶到詢價單，之後還能改。';
+        : works.length > 1 ? '會帶到詢價單的第 1 件，之後還能改。' : '會自動帶到詢價單，之後還能改。';
   }
   function itemSelect(label, value) {
     const select = el('select', 'item-select');
@@ -79,11 +86,141 @@
   }
   const listAskItem = itemSelect('請店家推薦的那件作品要裝裱什麼', '');
 
-  // 客人真的點過的框和尺寸（頁面自己預選的不算），直接詢價時才不會帶出沒選過的東西
-  const picked = { frame: null, size: false };
-  let sizeFrom = ''; // 尺寸最後是在哪裡選的：preview（框型預覽）、form（詢價單），空的代表還沒選
+  // 0b 直接詢價（沒有訂購清單）：作品一件一件加，每件有自己的項目、尺寸和數量。
+  // 第 1 件用表單原本的「作品尺寸」選單，框型預覽選好的項目和尺寸都帶到這一件
+  const works = [];
+  const spareSize = sizeSelect.cloneNode(true);
+  spareSize.removeAttribute('name');
+  spareSize.querySelector('option[data-standard]')?.remove();
+  const spareCustom = customBox.cloneNode(true);
+  const worksBox = el('fieldset', 'works');
+  worksBox.append(el('legend', '', '要裝裱的作品'));
+  const worksRows = el('div');
+  const worksAdd = el('button', 'works-add', '＋ 再加一件作品');
+  worksAdd.type = 'button';
+  worksBox.append(worksRows, worksAdd);
+  const hasList = () => form.classList.contains('has-order-list');
+
+  function makeWork(size, custom) {
+    const work = { box: el('div', 'work'), title: el('b'), remove: el('button', 'text-link', '移除'), item: itemSelect('', ''), size, custom, qty: el('input') };
+    const line = (tag, text, control) => { const node = el(tag, 'work-line'); const label = el('span', '', text); if (tag === 'label') label.append(el('i', '', '*')); node.append(label, control); return node; };
+    work.remove.type = 'button';
+    work.item.removeAttribute('aria-label');
+    work.item.required = true;
+    size.selectedIndex = 0;
+    size.required = true;
+    Object.assign(work.qty, { type: 'number', min: '1', step: '1', required: true, inputMode: 'numeric' });
+    work.qty.defaultValue = '1';
+    const steps = [-1, 1].map((step) => {
+      const button = el('button', '', step < 0 ? '−' : '＋');
+      button.type = 'button';
+      button.setAttribute('aria-label', step < 0 ? '減少一件' : '增加一件');
+      button.addEventListener('click', () => { work.qty.value = Math.max(1, qtyOf(work) + step); syncWorks(); });
+      return button;
+    });
+    const stepper = el('span', 'work-qty');
+    stepper.append(steps[0], work.qty, steps[1]);
+    const head = el('div', 'work-head');
+    head.append(work.title, work.remove);
+    work.box.append(head, line('label', '項目', work.item), line('label', '尺寸', size), custom, line('div', '數量', stepper));
+    work.box.addEventListener('change', () => { work.box.classList.remove('is-missing'); syncCustomSize(); });
+    work.qty.addEventListener('change', () => { work.qty.value = qtyOf(work); });
+    work.remove.addEventListener('click', () => removeWork(work));
+    works.push(work);
+    worksRows.append(work.box);
+    return work;
+  }
+  const qtyOf = (work) => Math.max(1, Math.round(Number(work.qty.value)) || 1);
+  const inputsOf = (work) => [...work.custom.querySelectorAll('input')];
+  const optionOf = (select, text) => [...select.options].find((option) => option.textContent === text);
+  const sizeText = (work) => {
+    const option = work.size.selectedOptions[0];
+    return !option?.value ? '尺寸未填' : option.textContent === '還不確定' ? '尺寸待確認' : option.value;
+  };
+  const workText = (work) => `${work.item.value || '項目未填'}｜${sizeText(work)}｜${qtyOf(work)} 件`;
+  // 先填了好幾件、後來又把框加入清單：第 1 件已經是清單的框，第 2 件以後照樣留在單子上，不會不見
+  const extraWorks = () => (hasList() ? works.slice(1).filter((work) => work.item.value || work.size.value || qtyOf(work) > 1) : []);
+
+  function addWork() {
+    const size = spareSize.cloneNode(true);
+    const work = makeWork(size, spareCustom.cloneNode(true));
+    work.item.addEventListener('change', () => work.item.classList.toggle('is-empty', !work.item.value));
+    inputsOf(work).forEach((input) => input.addEventListener('input', syncCustomSize));
+    syncCustomSize();
+    paintItem();
+    return work;
+  }
+  function removeWork(work) {
+    if (works.length < 2) return;
+    const index = works.indexOf(work);
+    let gone = work;
+    if (index === 0) {
+      // 第 1 件連著框型預覽，所以把第 2 件的內容搬上來，再拿掉第 2 件的格子
+      const [first, next] = works;
+      gone = next;
+      const text = next.size.selectedOptions[0]?.textContent;
+      first.size.selectedIndex = 0;
+      if (next.size.value) optionOf(first.size, text).selected = true;
+      inputsOf(first).forEach((input, i) => { input.value = inputsOf(next)[i].value; });
+      first.qty.value = qtyOf(next);
+      first.box.classList.remove('is-missing');
+      picked.size = false;
+      sizeFrom = next.size.value ? 'form' : '';
+      chosenSize = next.size.value ? text : '';
+      autoSize = false;
+      dropUnpickedSize();
+      chooseItem(next.item.value);
+    }
+    works.splice(works.indexOf(gone), 1);
+    gone.box.remove();
+    syncCustomSize();
+    syncAskSize();
+    paintItem();
+    const near = works[Math.min(index, works.length - 1)];
+    (hasList() ? null : works.length > 1 ? near.remove : worksAdd)?.focus();
+  }
+  worksAdd.addEventListener('click', () => addWork().item.focus());
+  form.addEventListener('invalid', (event) => event.target.closest('.work')?.classList.add('is-missing'), true);
+
+  function syncWorks() {
+    works.forEach((work, index) => {
+      const name = `第 ${index + 1} 件`;
+      work.title.textContent = name;
+      work.box.setAttribute('role', 'group');
+      work.box.setAttribute('aria-label', name);
+      work.remove.hidden = works.length < 2;
+      work.remove.setAttribute('aria-label', `移除${name}`);
+      work.qty.setAttribute('aria-label', `${name}的數量`);
+      work.qty.previousElementSibling.disabled = qtyOf(work) < 2;
+      work.item.setCustomValidity(work.item.value ? '' : `請選${name}要裝裱什麼，不確定可以選「其他／不確定」`);
+      work.size.setCustomValidity(work.size.value ? '' : `請選${name}的尺寸，不知道可以選「還不確定」`);
+    });
+    worksBox.hidden = hasList();
+    worksBox.disabled = hasList();
+    paintExtras();
+  }
+  const extraBox = el('div', 'list-extra');
+  function paintExtras() {
+    const extras = extraWorks();
+    extraBox.hidden = !extras.length;
+    extraBox.replaceChildren(el('b', '', '你另外填的作品，也會一起送出'), ...extras.map((work) => {
+      const row = el('p', '', workText(work));
+      const button = el('button', 'text-link', '移除');
+      button.type = 'button';
+      button.setAttribute('aria-label', `移除 ${workText(work)}`);
+      button.addEventListener('click', () => removeWork(work));
+      row.append(button);
+      return row;
+    }));
+  }
+  form.querySelector('.item-selector').before(worksBox);
+  const sizeRow = sizeSelect.closest('.form-row');
+  const sizeLabel = sizeSelect.closest('label');
+  makeWork(sizeSelect, customBox).item.addEventListener('change', () => chooseItem(works[0].item.value));
+  sizeLabel.remove();
+  sizeRow.classList.add('is-single');
+
   let askShop = false; // 客人選了「不知道，請店家推薦」
-  let chosenSize = '';
   let hadCart = false;
   const framePicker = document.querySelector('.frame-picker');
   // 先記下來（capture），因為選尺寸時表單的選單會馬上跟著換；畫面等框型換好再更新
@@ -150,17 +287,20 @@
 
   // 2 自訂尺寸：寬、高都選填，只擋負數和非數字；結果直接寫進「作品尺寸」
   function syncCustomSize() {
-    if (!customBox || !customOption) return;
-    const open = customOption.selected && !form.classList.contains('has-order-list');
-    customBox.hidden = !open;
-    const [width, height] = customInputs.map((input) => {
-      input.disabled = !open;
-      const bad = input.validity.badInput || Number(input.value) < 0;
-      input.setCustomValidity(bad ? '請填 0 以上的數字，不確定可以留空' : '');
-      return !bad && Number(input.value) > 0 ? Number(input.value) : 0;
+    works.forEach((work) => {
+      const option = optionOf(work.size, '自訂尺寸');
+      const open = option.selected;
+      work.custom.hidden = !open;
+      const [width, height] = inputsOf(work).map((input) => {
+        input.disabled = !open;
+        const bad = input.validity.badInput || Number(input.value) < 0;
+        input.setCustomValidity(bad ? '請填 0 以上的數字，不確定可以留空' : '');
+        return !bad && Number(input.value) > 0 ? Number(input.value) : 0;
+      });
+      const part = (label, value) => (value ? `${label} ${value} 公分` : `${label}待確認`);
+      option.value = width || height ? `自訂尺寸，${part('寬', width)} × ${part('高', height)}` : '自訂尺寸，尺寸待確認';
     });
-    const part = (label, value) => (value ? `${label} ${value} 公分` : `${label}待確認`);
-    customOption.value = width || height ? `自訂尺寸，${part('寬', width)} × ${part('高', height)}` : '自訂尺寸，尺寸待確認';
+    syncWorks();
   }
 
   sizeSelect?.addEventListener('change', () => {
@@ -214,9 +354,8 @@
   listAskPick.append(listAskItem);
   listAsk.append(listAskPick);
   listAskItem.addEventListener('change', () => chooseItem(listAskItem.value));
-  box.append(listAsk);
+  box.append(extraBox, listAsk);
 
-  let autoSize = false;
   const selectSize = (option) => { if (option) option.selected = true; syncCustomSize(); };
   // 請店家推薦時的尺寸：客人選過才帶進詢價單（不帶制式價格），沒選就是「還不確定，尺寸待確認」
   function syncAskSize() {
@@ -303,7 +442,7 @@
     if (sizeFrom !== 'preview' || form.classList.contains('has-order-list')) matText.childNodes[1].textContent = ' 還沒選，畫面先用示意尺寸';
   }).observe(matText, { childList: true });
 
-  form.addEventListener('reset', () => { chosenSize = ''; picked.frame = null; picked.size = false; sizeFrom = ''; autoSize = false; askShop = false; wasAsk = false; draftItem = ''; draftUsed = false; heldItem = ''; setTimeout(() => { syncCustomSize(); paintAsk(); }, 0); });
+  form.addEventListener('reset', () => { works.splice(1).forEach((work) => work.box.remove()); works[0].box.classList.remove('is-missing'); chosenSize = ''; picked.frame = null; picked.size = false; sizeFrom = ''; autoSize = false; askShop = false; wasAsk = false; draftItem = ''; draftUsed = false; heldItem = ''; setTimeout(() => { syncCustomSize(); paintAsk(); }, 0); });
   // 在框型預覽選制式尺寸時，選單的選項會被程式換掉
   if (sizeSelect) new MutationObserver(() => { dropUnpickedSize(); syncCustomSize(); syncAskSize(); }).observe(sizeSelect, { childList: true });
   if (cartList) new MutationObserver(renderList).observe(cartList, { childList: true });
@@ -318,6 +457,10 @@
       list += `\n另有作品（${draftItem || '項目未填'}）想請店家推薦框型`;
       formData.set('cartSummary', list);
     }
+    if (list) {
+      extraWorks().forEach((work) => { list += `\n另有作品（還沒選框型）：${workText(work)}`; });
+      formData.set('cartSummary', list);
+    }
     const style = formData.get('style');
     if (formData.get('orderType')) {
       formData.set('itemType', formData.get('orderType'));
@@ -329,7 +472,13 @@
       formData.set('frameCode', `以訂購清單為準\n${list}`);
       ['frameSpec', 'size'].forEach((name) => formData.set(name, '見訂購清單'));
       formData.set('previewMat', '');
-    } else if (askShop) {
+    } else {
+      // 直接詢價：一件一行，項目、尺寸和數量都在這裡，不另外寫一個整張單的尺寸
+      formData.set('itemType', `共 ${works.reduce((sum, work) => sum + qtyOf(work), 0)} 件\n${works.map((work, index) => `${index + 1}. ${workText(work)}`).join('\n')}`);
+      formData.set('size', '見裝裱項目');
+    }
+    if (list) return;
+    if (askShop) {
       formData.set('frameCode', '請店家推薦');
       formData.set('frameSpec', '');
       formData.set('previewMat', String(formData.get('previewMat') || '').replace(/（.*$/, ''));
@@ -345,6 +494,7 @@
   if (originalMessage) {
     window.createLineOrderMessage = (quote, data) => originalMessage(quote, data)
       .replace('\n裝裱項目：見訂購清單', '')
+      .replace('\n作品尺寸：見裝裱項目', '')
       .replace('\n喜好風格：', '\n希望推薦風格：')
       .replace('\n訂購清單：\n', '\n訂購清單（以此為準）：\n')
       .replace('\n選擇框型：請店家推薦', '\n框型：請店家推薦')
