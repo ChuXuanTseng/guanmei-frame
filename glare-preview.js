@@ -1,14 +1,14 @@
 // 只給預覽版用：列出修過反光的框條，並可切換「修掉後／現在」對照。
 (() => {
-  const list = [["c718-189d1", "718・咖"], ["c719-4c660", "719・咖"], ["c719-4c661", "719・紅"], ["c723-e8070", "723・紅"], ["c655-423a1", "655・咖"], ["c655-423a0", "655・咖金"], ["c416-bb9f0", "416・咖"], ["c680-b37a0", "680・咖"], ["cv061-0a290", "V061・咖"], ["cd921-657f0", "D921・寶藍"], ["c679-bc1d0", "679・咖"], ["c950-d5bf1", "950・紅"], ["c440-75761", "440・咖"], ["ca01-7d5d3", "A01・咖啡"], ["ca01-7d5d2", "A01・紅"], ["ca01-7d5d0", "A01・寶藍"]];
+  const list = [["c718-189d1", "718・咖"], ["c719-4c660", "719・咖"], ["c719-4c661", "719・紅"], ["c723-e8070", "723・紅"], ["c655-423a1", "655・咖"], ["c655-423a0", "655・咖金"], ["c416-bb9f0", "416・咖"], ["c680-b37a0", "680・咖"], ["cv061-0a290", "V061・咖"], ["cd921-657f0", "D921・寶藍"], ["c679-bc1d0", "679・咖"], ["c950-d5bf1", "950・紅"], ["c440-75761", "440・咖"], ["ca01-7d5d3", "A01・咖啡"], ["ca01-7d5d2", "A01・紅"], ["ca01-7d5d0", "A01・寶藍"], ["c415-98001", "415・紅"], ["c415-c9001", "415 大・紅"], ["c668-d5131", "668・咖"], ["c682-7be80", "682 大・咖"], ["c721-29c00", "721・灰"], ["c725-2ca60", "725・咖"], ["c888-35960", "888・咖"], ["cd01-fe7d0", "D01・咖"]];
   const params = new URLSearchParams(location.search);
   const old = params.get('v') === 'old';
   if (!old) {
     const ids = new Set(list.map(([id]) => id));
     const grain = window.guanmeiGrainUrl;
     const hd = window.guanmeiHdUrl;
-    window.guanmeiGrainUrl = (id) => (ids.has(id) ? `assets/frames/grain-veil/${id}-grain.jpg?v=20261223-g6` : grain(id));
-    window.guanmeiHdUrl = (id) => (ids.has(id) ? `assets/frames/grain-hd-veil/${id}-grain.jpg?v=20261223-g6` : hd(id));
+    window.guanmeiGrainUrl = (id) => (ids.has(id) ? `assets/frames/grain-veil/${id}-grain.jpg?v=20261223-g7` : grain(id));
+    window.guanmeiHdUrl = (id) => (ids.has(id) ? `assets/frames/grain-hd-veil/${id}-grain.jpg?v=20261223-g7` : hd(id));
   }
   const bar = document.querySelector('#glare-bar');
   const pick = list.some(([id]) => id === params.get('f')) ? params.get('f') : '';
