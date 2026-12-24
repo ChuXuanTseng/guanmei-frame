@@ -220,7 +220,7 @@ h2 { font-size: clamp(30px, 3.25vw, 47px); line-height: 1.45; }
 .preview-measure { position: relative; display: grid; place-items: center; color: #766a5f; font-size: 10px; letter-spacing: .02em; }
 .preview-measure::before, .preview-measure::after { content: ""; position: absolute; background: rgba(92,73,56,.52); }
 .preview-measure-height { grid-column: 1; grid-row: 1; }
-.preview-measure-height span { writing-mode: vertical-rl; transform: rotate(180deg); }
+.preview-measure-height span { writing-mode: vertical-rl; text-orientation: mixed; white-space: nowrap; font-size: 12px; }
 .preview-measure-height::before, .preview-measure-height::after { width: 1px; height: 16px; left: 15px; }
 .preview-measure-height::before { top: 12px; }.preview-measure-height::after { bottom: 12px; }
 .preview-measure-width { grid-column: 2; grid-row: 2; }

@@ -34,7 +34,7 @@
   bar.className = 'standard-bar';
   bar.innerHTML = '<div class="standard-list" role="group" aria-label="選擇制式尺寸">' + usable.map((item, index) => `<button type="button" class="standard-size" data-index="${index}" aria-pressed="false"><b>${item.w} × ${item.h} 公分</b><em>${item.price} 元</em><span>${item.match}</span></button>`).join('') + '</div>'
     + '<button class="button standard-more" type="button">需要其他尺寸或框款 <span>→</span></button>'
-    + '<button class="text-link standard-back" type="button">← 回到制式尺寸</button>';
+    + '<button class="text-link standard-back" type="button">← 切換至制式尺寸</button>';
   picker.querySelector('.picker-label').after(bar);
 
   function showActive() {
@@ -105,5 +105,5 @@
   bar.querySelector('.standard-back').addEventListener('click', () => setMode(true));
   document.querySelector('#new-order')?.addEventListener('click', () => setTimeout(() => setMode(true), 0));
 
-  setMode(true);
+  setMode(false);
 })();

@@ -1,0 +1,30 @@
+#frame-preview[data-mode=choose] :is(.preview-heading,.preview-workspace,.size-status),#frame-preview:not([data-mode=choose]) .size-choice{display:none!important}
+.size-choice{max-width:840px;margin:0 auto;padding:12px 0 42px}
+.size-choice h2{font-size:clamp(25px,3vw,34px);margin:12px 0 26px;letter-spacing:.04em}
+.size-pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.size-pair button{font:inherit;background:#fffdf8;color:#30271e;text-align:left;padding:26px 32px;display:grid;gap:9px;border:1px solid #d9cdb9;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.size-pair button:hover,.size-pair button:focus-visible{border-color:#ad5d2a;box-shadow:0 6px 16px #70491c12}
+.size-pair svg{color:#a65420;margin:0 0 8px}
+.size-pair strong{font-size:24px;font-weight:600}
+.size-pair button>span{font-size:15px;line-height:1.65;color:#65584a}
+.size-list{display:grid;gap:5px;padding:14px 0;margin:5px 0 9px;border-top:1px solid #e5ddce}
+.size-list span{display:flex;justify-content:space-between}
+.size-list b{font-weight:500;color:#3e3023}
+.size-pair em{font-style:normal;text-align:center;background:#a85422;color:white;font-size:16px;padding:12px}
+.size-pair button:hover em{background:#884019}
+.size-status{display:flex;align-items:center;gap:18px;margin:0 0 18px}
+.size-status button{background:none;border:0;border-bottom:1px solid currentColor;cursor:pointer;color:#904717;font:inherit;font-size:14px;padding:5px 0}
+@media(max-width:700px){
+.size-choice{padding:0 0 20px}.size-choice h2{margin:6px 0 15px}
+.size-pair{grid-template-columns:1fr;gap:12px}
+.size-pair button{padding:15px 18px;gap:4px;position:relative}
+.size-pair strong{font-size:20px}.size-pair svg{width:54px;height:38px;position:absolute;right:16px;top:8px}
+.size-pair button>span{font-size:14px}.size-list{padding:7px 0 3px;margin:4px 0;gap:1px}
+.size-pair em{padding:10px;font-size:15px}
+}
+#preview-stage .preview-measure{position:absolute;z-index:5;grid-area:auto;pointer-events:none}
+#preview-stage .preview-measure::before,#preview-stage .preview-measure::after{display:none}
+#preview-stage .preview-measure-height{left:3px;top:50%;transform:translateY(-50%)}
+#preview-stage .preview-measure-width{bottom:2px;left:50%;transform:translateX(-50%)}
+#preview-stage .preview-measure span{padding:2px 5px;background:rgba(255,252,244,.94);font-size:12px;color:#42362a;line-height:1.25;border-radius:3px;white-space:nowrap}
+#preview-stage .preview-measure-height span{padding:5px 2px}
