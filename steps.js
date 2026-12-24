@@ -77,10 +77,9 @@
   const mat = el('div', 'pv3-mat', '<svg viewBox="0 0 92 70" aria-hidden="true"><rect x="1" y="1" width="90" height="68" fill="#b98a5e" stroke="#8a623d"/><rect x="9" y="9" width="74" height="52" fill="#fbfaf6" stroke="#cdbfae"/><rect x="21" y="19" width="50" height="32" fill="#d9c4ad"/><text x="46" y="38" text-anchor="middle" font-size="8" fill="#5d5248">作品</text><text x="46" y="16.5" text-anchor="middle" font-size="6.5" fill="#8b8075">留白</text></svg><p></p>');
   const matNone = el('button', 'pv3-mat-none', '不留白');
   matNone.type = 'button';
-  const matStd = el('p', 'pv3-mat-std', '制式尺寸不含留白。想加留白請選「切換至特殊尺寸」，由門市報價。');
   const fit = el('div', 'pv3-fit', '<span>照片顯示方式</span><span class="pv3-seg" role="group" aria-label="照片顯示方式"><button type="button" data-fit="contain">完整顯示</button><button type="button" data-fit="cover">填滿（會裁到邊）</button></span><p>照片比例和作品尺寸不同時，完整顯示會留下空白；這只是預覽，實際怎麼裝由門市和你確認。</p>');
   fit.hidden = true;
-  side.append(mat, matNone, matStd, fit);
+  side.append(mat, matNone, fit);
   const setMat = (value) => { if (!matRange) return; matRange.value = value; matRange.dispatchEvent(new Event('input', { bubbles: true })); };
   matNone.addEventListener('click', () => { setMat(0); refreshSoon(); });
   fit.addEventListener('click', (event) => {
@@ -106,13 +105,15 @@
     setTimeout(redraw, 30);
   });
   const intro = document.querySelector('.preview-section .preview-heading p');
-  if (intro) intro.textContent = '照 1 到 5 的順序選，預覽會馬上跟著變。每一步都可以隨時回頭改。';
+  const finalNumber = side.querySelector('.pv3-h[data-step="5"] i');
   const disclaimer = workspace.querySelector('.preview-disclaimer');
   if (disclaimer) disclaimer.textContent = '可拖曳轉動看厚度；＋／－只是放大預覽看細節，不會改變尺寸。實際色澤與尺寸以門市樣品和報價為準。';
 
   function refresh() {
     const standard = !!picker?.classList.contains('is-standard');
     side.classList.toggle('is-std', standard);
+    finalNumber.textContent = standard ? '4' : '5';
+    if (intro) intro.textContent = `照 1 到 ${finalNumber.textContent} 的順序選，預覽會馬上跟著變。每一步都可以隨時回頭改。`;
     if (standard && Number(matInput?.value) > 0) setMat(0);
     const selected = side.querySelector('.frame-option.is-selected');
     const w = Number(widthInput?.value) || 0, h = Number(heightInput?.value) || 0, m = standard ? 0 : (Number(matInput?.value) || 0);
@@ -129,7 +130,7 @@
     const item = window.guanmeiCart?.current?.();
     const price = item?.price ? `${item.price} 元（制式尺寸）` : '待報價（送出後由門市用 LINE 報價）';
     summary.innerHTML = '';
-    [['作品尺寸', `${num(w)} × ${num(h)} 公分・${w === h ? '正方' : landscape ? '橫放' : '直放'}`], ['框款顏色', selected?.dataset.code || '尚未選擇'], ['留白', m > 0 ? `每邊 ${num(m)} 公分` : '不留白'], ['含框外尺寸', `約 ${outer}`], ['價格', price]].forEach(([label, value], index, all) => {
+    [['作品尺寸', `${num(w)} × ${num(h)} 公分・${w === h ? '正方' : landscape ? '橫放' : '直放'}`], ['框款顏色', selected?.dataset.code || '尚未選擇'], ...(standard ? [] : [['留白', m > 0 ? `每邊 ${num(m)} 公分` : '不留白']]), ['含框外尺寸', `約 ${outer}`], ['價格', price]].forEach(([label, value], index, all) => {
       const dt = document.createElement('dt'); dt.textContent = label;
       const dd = document.createElement('dd'); dd.textContent = value;
       if (index === all.length - 1) dd.className = 'pv3-price';

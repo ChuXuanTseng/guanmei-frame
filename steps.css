@@ -73,9 +73,9 @@
 .pv3-mat-none { order: 42; align-self: flex-start; margin-top: 10px; padding: 6px 14px; border: 1px solid #d5c8ba; background: #fffdf9; color: #2f2a25; font-size: 13px; cursor: pointer; }
 .pv3-mat-none[aria-pressed="true"] { border-color: #a0623f; box-shadow: inset 0 0 0 1px #a0623f; background: #f7ede6; }
 .pv3 .preview-mat-controls { order: 43; margin-top: 6px; }
-.pv3-mat-std { order: 43; margin: 10px 0 0; font-size: 12px; color: var(--muted); }
+.pv3 .preview-side.is-std .pv3-h[data-step="4"],
+.pv3 .preview-side.is-std .pv3-mat,
 .pv3 .preview-side.is-std .preview-mat-controls, .pv3 .preview-side.is-std .pv3-mat-none { display: none; }
-.pv3 .preview-side:not(.is-std) .pv3-mat-std { display: none; }
 .pv3-fit { order: 44; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; font-size: 12px; color: var(--muted); }
 .pv3-fit[hidden] { display: none; }
 .pv3-fit p { flex: 1 1 100%; margin: 0; font-size: 11px; }
