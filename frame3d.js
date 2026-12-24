@@ -104,7 +104,9 @@ export function frameProfile(frameId, W, H) {
   const pts = [];
   const push = (list, mat) => list.forEach(([u, z]) => pts.push([u, z, mat]));
   if (info.family === 'carved') {
-    const shape = smoothShape(CARVED_SHAPES[info.shape], 3);
+    // 這三款正面為平面，沿用各自型錄面寬與厚度，不更動共用 GB 曲線。
+    const flat = frameId === 'c440-75761' || frameId === 'c440-75762' || frameId === 'c668-d5131';
+    const shape = flat ? [[0, 1], [1, 1]] : smoothShape(CARVED_SHAPES[info.shape], 3);
     const lipZ = shape[shape.length - 1][1] * H;
     const carvedArtZ = Math.max(1.5, lipZ - 5);
     push([[0, 0]], MAT_WOOD);

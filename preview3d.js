@@ -28,7 +28,7 @@ function webglAvailable() {
 async function start() {
   const [THREE, core] = await Promise.all([
     import('./assets/vendor/three.module.min.js'),
-    import(`./frame3d.js?v=20261221-fit`)
+    import(`./frame3d.js?v=20261224-r3`)
   ]);
   core.registerFrames(window.GUANMEI_FRAMES);
   const grainUrl = (id) => (window.guanmeiGrainUrl && core.GRAIN_FRAMES[id]?.lazy ? window.guanmeiGrainUrl(id) : `assets/frames/grain/${id}-grain.jpg?v=${REV}`);
